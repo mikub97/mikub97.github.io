@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Powtórka z regresji liniowej: suwaki a i b, reszty, kwadraty reszt i metoda najmniejszych kwadratów — na danych sklepu internetowego.">
+<meta name="color-scheme" content="light dark">
+<title>Dopasuj prostą</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{color-scheme:light dark;}
+
+:root{
+  --bg:#f6f1e6; --surface:#ffffff; --surface-2:#eef1e3; --surface-3:#e6ead8;
+  --text:#1c2620; --text-muted:#5c6a60;
+  --accent:#2f6b52; --accent-soft:#dcece2; --accent-line:#bcdac8;
+  --warm:#c96a1f; --warm-soft:#f6e2c8;
+  --up:#c1432f; --up-soft:rgba(193,67,47,.16);
+  --down:#3d6fa3; --down-soft:rgba(61,111,163,.16);
+  --good:#2f8f5b; --good-soft:#e1f3e8;
+  --border:#ddd5bf; --shadow:0 3px 14px rgba(35,40,25,.09);
+  --grid:#e4ddc9;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a16; --surface:#16241e; --surface-2:#1b2a23; --surface-3:#213229;
+    --text:#eaf1ec; --text-muted:#93a89c;
+    --accent:#5fcf9e; --accent-soft:#163227; --accent-line:#245240;
+    --warm:#f0a35a; --warm-soft:#2e2213;
+    --up:#f2796a; --up-soft:rgba(242,121,106,.20);
+    --down:#7fb3e0; --down-soft:rgba(127,179,224,.20);
+    --good:#5fcf9e; --good-soft:#15281f;
+    --border:#2a3a32; --shadow:0 3px 18px rgba(0,0,0,.35);
+    --grid:#24352d;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a16; --surface:#16241e; --surface-2:#1b2a23; --surface-3:#213229;
+  --text:#eaf1ec; --text-muted:#93a89c;
+  --accent:#5fcf9e; --accent-soft:#163227; --accent-line:#245240;
+  --warm:#f0a35a; --warm-soft:#2e2213;
+  --up:#f2796a; --up-soft:rgba(242,121,106,.20);
+  --down:#7fb3e0; --down-soft:rgba(127,179,224,.20);
+  --good:#5fcf9e; --good-soft:#15281f;
+  --border:#2a3a32; --shadow:0 3px 18px rgba(0,0,0,.35);
+  --grid:#24352d;
+}
+
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.6;
+  padding:24px 16px 64px;
+}
+.wrap{max-width:860px; margin:0 auto;}
+
+h1,h2,h3{font-family:'Baloo 2','Inter',sans-serif; line-height:1.2; margin:0 0 .4em;}
+h1{font-size:clamp(1.8rem,5vw,2.6rem); font-weight:800;}
+h2{font-size:clamp(1.3rem,3.6vw,1.7rem); font-weight:700; margin-top:0;}
+h3{font-size:1.08rem; font-weight:700;}
+p{margin:0 0 .9em;}
+a{color:var(--accent);}
+
+header.top{margin-bottom:26px;}
+header.top .lead{color:var(--text-muted); max-width:62ch;}
+.kicker{
+  display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--accent);
+  background:var(--accent-soft); border:1px solid var(--accent-line);
+  padding:4px 11px; border-radius:999px; margin-bottom:12px;
+}
+
+section.card{
+  background:var(--surface); border:1px solid var(--border); border-radius:16px;
+  padding:clamp(16px,3vw,26px); margin-bottom:22px; box-shadow:var(--shadow);
+}
+
+/* --- przypomnienie --- */
+.formula{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:clamp(1.3rem,4.5vw,1.9rem); font-weight:600; text-align:center;
+  background:var(--surface-2); border:1px solid var(--border); border-radius:12px;
+  padding:14px; margin:4px 0 18px;
+}
+.formula b{color:var(--accent);} .formula i{color:var(--warm); font-style:normal;}
+.defs{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); margin:0; padding:0;}
+.def{background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:12px 14px;}
+.def dt{font-weight:700; font-family:ui-monospace,Menlo,monospace; color:var(--accent); margin-bottom:2px;}
+.def dd{margin:0; font-size:.94rem; color:var(--text-muted);}
+
+/* --- laboratorium --- */
+.chart-box{position:relative; background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:6px;}
+svg.chart{display:block; width:100%; height:auto; touch-action:manipulation; cursor:crosshair;}
+.axis-line{stroke:var(--text-muted); stroke-width:1.1;}
+.grid-line{stroke:var(--grid); stroke-width:1;}
+.tick{fill:var(--text-muted); font-size:11px; font-family:'Inter',sans-serif;}
+.axis-label{fill:var(--text-muted); font-size:12px; font-weight:600;}
+.pt{fill:var(--text); stroke:var(--surface); stroke-width:1.5;}
+.pt.added{fill:var(--warm); stroke:var(--surface); stroke-width:2;}
+.fitline{stroke:var(--accent); stroke-width:3; stroke-linecap:round;}
+.bestline{stroke:var(--warm); stroke-width:2.5; stroke-dasharray:7 5; stroke-linecap:round;}
+
+.controls{display:grid; gap:14px; margin-top:18px;}
+.slider-row label{display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-weight:600; margin-bottom:4px;}
+.slider-row .val{font-family:ui-monospace,Menlo,monospace; font-size:1.05rem; color:var(--accent); background:var(--accent-soft); border:1px solid var(--accent-line); border-radius:8px; padding:1px 9px;}
+.slider-row .hint{font-weight:400; font-size:.85rem; color:var(--text-muted);}
+input[type=range]{width:100%; accent-color:var(--accent); height:28px; margin:0;}
+
+.btns{display:flex; flex-wrap:wrap; gap:9px; margin-top:4px;}
+button{
+  font:inherit; font-weight:600; cursor:pointer;
+  background:var(--surface-3); color:var(--text);
+  border:1px solid var(--border); border-radius:10px; padding:9px 14px;
+  transition:transform .08s ease, background .15s ease;
+}
+button:hover{background:var(--accent-soft);}
+button:active{transform:translateY(1px);}
+button.primary{background:var(--accent); color:var(--surface); border-color:var(--accent);}
+button.primary:hover{filter:brightness(1.08); background:var(--accent);}
+.toggle{display:inline-flex; align-items:center; gap:8px; font-weight:600; cursor:pointer; user-select:none;}
+.toggle input{width:18px; height:18px; accent-color:var(--accent); cursor:pointer;}
+
+.scoreboard{display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin-top:16px;}
+.score{background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:11px 14px;}
+.score .lab{font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); font-weight:700;}
+.score .num{font-family:ui-monospace,Menlo,monospace; font-size:1.5rem; font-weight:700; line-height:1.25;}
+.score.main{background:var(--accent-soft); border-color:var(--accent-line);}
+.score.main .num{color:var(--accent);}
+.verdict{margin-top:12px; padding:11px 14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); font-weight:600;}
+.verdict.hot{background:var(--good-soft); border-color:var(--good); color:var(--good);}
+.note{font-size:.9rem; color:var(--text-muted);}
+.reveal-box{margin-top:14px; padding:13px 15px; border-radius:12px; background:var(--warm-soft); border:1px solid var(--warm);}
+.reveal-box h3{margin-top:0; color:var(--warm);}
+.reveal-box[hidden]{display:none;}
+
+/* --- tabela --- */
+.table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+table{border-collapse:collapse; width:100%; font-size:.93rem; min-width:460px;}
+th,td{padding:7px 10px; text-align:right; border-bottom:1px solid var(--border);}
+th:first-child,td:first-child{text-align:left;}
+thead th{font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted);}
+tbody td{font-family:ui-monospace,Menlo,monospace;}
+tfoot td{font-weight:700; font-family:ui-monospace,Menlo,monospace; border-top:2px solid var(--border); border-bottom:none;}
+td.pos{color:var(--up);} td.neg{color:var(--down);}
+
+/* --- trening rachunkowy --- */
+.calc-task{background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px;}
+.answer-row{display:flex; flex-wrap:wrap; gap:9px; align-items:center;}
+input[type=number]{
+  font:inherit; font-family:ui-monospace,Menlo,monospace; width:175px;
+  padding:9px 11px; border-radius:10px; border:1px solid var(--border);
+  background:var(--surface); color:var(--text);
+}
+.feedback{font-weight:700; margin-top:10px;}
+.feedback.ok{color:var(--good);} .feedback.no{color:var(--up);}
+
+/* --- quiz --- */
+.q{border-top:1px solid var(--border); padding:14px 0;}
+.q:first-of-type{border-top:none; padding-top:4px;}
+.q p.question{font-weight:600; margin-bottom:8px;}
+.q .ans{margin-top:10px; padding:11px 14px; border-radius:11px; background:var(--accent-soft); border:1px solid var(--accent-line); font-size:.95rem;}
+.q .ans[hidden]{display:none;}
+.q .ans p:last-child{margin-bottom:0;}
+
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92em; background:var(--surface-2); border:1px solid var(--border); border-radius:6px; padding:1px 5px;}
+pre{background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:14px; overflow-x:auto; font-size:.88rem; line-height:1.55;}
+pre code{background:none; border:none; padding:0;}
+.cheat-comment{color:var(--text-muted);}
+
+footer{text-align:center; color:var(--text-muted); font-size:.88rem; margin-top:30px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <span class="kicker">Lekcja 5 · powtórka</span>
+  <h1>Dopasuj prostą 📈</h1>
+  <p class="lead">Te same dane sklepu co w notatniku: 12 miesięcy, budżet na reklamę i przychód.
+  Przesuwaj suwaki <code>a</code> i <code>b</code> i szukaj prostej, która myli się najmniej.
+  Na dole powtórka pojęć i trening liczenia błędu na kartce.</p>
+</header>
+
+<section class="card">
+  <h2>1. Trzy rzeczy, które trzeba pamiętać</h2>
+  <div class="formula">y = <b>a</b> · x + <i>b</i></div>
+  <dl class="defs">
+    <div class="def"><dt>a — nachylenie</dt><dd>o ile rośnie <code>y</code>, gdy <code>x</code> rośnie o 1. Tu: o ile tysięcy złotych przychodu dokłada każdy kolejny tysiąc wydany na reklamę.</dd></div>
+    <div class="def"><dt>b — wyraz wolny</dt><dd>ile wynosi <code>y</code> przy <code>x</code> = 0, czyli w którym miejscu prosta przecina oś Y. Tu: przychód bez żadnej reklamy.</dd></div>
+    <div class="def"><dt>reszta</dt><dd><code>reszta = y prawdziwe − y z prostej</code>. Pionowa kreska od punktu do prostej. Nad prostą — dodatnia, pod prostą — ujemna.</dd></div>
+    <div class="def"><dt>suma kwadratów reszt</dt><dd>każdą resztę podnosimy do kwadratu i sumujemy. Im mniej, tym lepsza prosta. Najlepsza prosta = najmniejsza suma. To jest <strong>MNK</strong>.</dd></div>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>2. Twoja prosta 🎚️</h2>
+  <p class="note">Kreski od punktów do prostej to reszty: <span style="color:var(--up);font-weight:700">czerwone</span> — punkt nad prostą, <span style="color:var(--down);font-weight:700">niebieskie</span> — pod prostą. Włącz kwadraty, a zobaczysz dokładnie to, co minimalizuje MNK: łączną powierzchnię.</p>
+
+  <div class="chart-box">
+    <svg class="chart" id="chart" viewBox="0 0 660 430" role="img" aria-label="Wykres punktowy: budżet na reklamę a przychód, z twoją prostą i resztami"></svg>
+  </div>
+
+  <div class="controls">
+    <div class="slider-row">
+      <label for="sa"><span>a — nachylenie <span class="hint">(ile dokłada 1 tys. reklamy)</span></span><span class="val" id="va">1.00</span></label>
+      <input type="range" id="sa" min="-1" max="6" step="0.01" value="1">
+    </div>
+    <div class="slider-row">
+      <label for="sb"><span>b — wyraz wolny <span class="hint">(przychód przy zerowej reklamie)</span></span><span class="val" id="vb">30.00</span></label>
+      <input type="range" id="sb" min="0" max="50" step="0.05" value="30">
+    </div>
+    <div class="btns">
+      <label class="toggle"><input type="checkbox" id="sq"> kwadraty reszt</label>
+      <button type="button" id="btn-best" class="primary">Pokaż najlepszą prostą (MNK)</button>
+      <button type="button" id="btn-reset">Reset suwaków</button>
+      <button type="button" id="btn-clear" hidden>Usuń dodane punkty</button>
+    </div>
+    <p class="note">💡 Kliknij gdziekolwiek na wykresie, żeby dorzucić własny punkt — np. jeden daleko od reszty (punkt odstający). Potem zobacz, jak bardzo przesunie najlepszą prostą.</p>
+  </div>
+
+  <div class="scoreboard">
+    <div class="score main"><div class="lab">Suma kwadratów reszt</div><div class="num" id="m-ssr">—</div></div>
+    <div class="score"><div class="lab">Suma reszt</div><div class="num" id="m-sr">—</div></div>
+    <div class="score"><div class="lab">Twój rekord</div><div class="num" id="m-best">—</div></div>
+  </div>
+  <div class="verdict" id="verdict">Przesuń suwaki.</div>
+
+  <div class="reveal-box" id="best-box" hidden>
+    <h3>Najlepsza prosta dla tych danych</h3>
+    <p id="best-text"></p>
+    <p class="note" id="best-note"></p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Reszty co do punktu</h2>
+  <p class="note">Tabela liczy się na żywo dla twoich <code>a</code> i <code>b</code> — dokładnie to, co w notatniku robiłaś w pandasie.</p>
+  <div class="table-scroll">
+    <table id="tbl">
+      <thead><tr>
+        <th>miesiąc</th><th>reklama x</th><th>przychód y</th><th>prognoza a·x+b</th><th>reszta</th><th>reszta²</th>
+      </tr></thead>
+      <tbody></tbody>
+      <tfoot><tr><td colspan="4">suma</td><td id="f-sr"></td><td id="f-ssr"></td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>4. Policz błąd na kartce ✏️</h2>
+  <p>Cztery punkty i gotowa prosta. Policz sumę kwadratów reszt sama (kartka + kalkulator), wpisz wynik i sprawdź.</p>
+  <div class="calc-task">
+    <p style="margin-bottom:10px">Prosta: <code id="c-line"></code></p>
+    <div class="table-scroll">
+      <table id="c-tbl">
+        <thead><tr><th>x</th><th>y</th><th>prognoza</th><th>reszta</th><th>reszta²</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="answer-row">
+    <input type="number" id="c-input" step="0.01" placeholder="suma kwadratów" aria-label="Twoja odpowiedź: suma kwadratów reszt">
+    <button type="button" class="primary" id="c-check">Sprawdź</button>
+    <button type="button" id="c-steps">Pokaż rozwiązanie</button>
+    <button type="button" id="c-new">Nowe zadanie</button>
+  </div>
+  <p class="feedback" id="c-feedback"></p>
+</section>
+
+<section class="card">
+  <h2>5. Pytania na powtórkę</h2>
+  <div id="quiz"></div>
+</section>
+
+<section class="card">
+  <h2>6. Ściąga</h2>
+<pre><code><span class="cheat-comment"># reszty dla dowolnej prostej</span>
+prognoza = a * df['x'] + b
+reszty   = df['y'] - prognoza
+suma_kw  = (reszty ** 2).sum()        <span class="cheat-comment"># im mniej, tym lepiej</span>
+
+<span class="cheat-comment"># najlepsza prosta — metoda najmniejszych kwadratów</span>
+a, b = np.polyfit(df['x'], df['y'], 1)   <span class="cheat-comment"># 1 = prosta, najpierw a, potem b</span>
+
+<span class="cheat-comment"># jak dobra jest prosta</span>
+r2 = df['x'].corr(df['y']) ** 2       <span class="cheat-comment"># 0 = nic, 1 = idealnie</span>
+
+<span class="cheat-comment"># prognoza — tylko w zakresie danych!</span>
+a * nowe_x + b
+
+<span class="cheat-comment"># wykres z prostą jednym strzałem</span>
+px.scatter(df, x='x', y='y', trendline='ols')</code></pre>
+</section>
+
+<footer>Dane sklepu są wymyślone na potrzeby lekcji. · <a href="../">mikub97.github.io</a></footer>
+
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- dane sklepu (te same co w notatniku) ---------- */
+var BASE = [[1,24],[2,27],[2.5,31],[3,28],[4,33],[4.5,36],[5,34],[6,39],[7,43],[7.5,41],[8.5,47],[9.5,49]];
+var added = [];
+var revealed = false;
+var record = null;
+
+var X0=0, X1=10, Y0=10, Y1=60;
+var VW=660, VH=430, ML=58, MR=16, MT=16, MB=46;
+var PW = VW-ML-MR, PH = VH-MT-MB;
+
+var sx = function(x){ return ML + (x-X0)/(X1-X0)*PW; };
+var sy = function(y){ return MT + (Y1-y)/(Y1-Y0)*PH; };
+var ix = function(px){ return X0 + (px-ML)/PW*(X1-X0); };
+var iy = function(py){ return Y1 - (py-MT)/PH*(Y1-Y0); };
+
+var $ = function(id){ return document.getElementById(id); };
+var pts = function(){ return BASE.concat(added); };
+var fmt = function(v,n){ return v.toFixed(n===undefined?2:n).replace('.',','); };
+
+/* ---------- metoda najmniejszych kwadratów ---------- */
+function mnk(P){
+  var n=P.length, mx=0, my=0, i;
+  for(i=0;i<n;i++){ mx+=P[i][0]; my+=P[i][1]; }
+  mx/=n; my/=n;
+  var num=0, den=0;
+  for(i=0;i<n;i++){ num+=(P[i][0]-mx)*(P[i][1]-my); den+=(P[i][0]-mx)*(P[i][0]-mx); }
+  var a = den===0 ? 0 : num/den;
+  return {a:a, b:my-a*mx, mx:mx, my:my};
+}
+function ssrOf(P,a,b){
+  var s=0; for(var i=0;i<P.length;i++){ var r=P[i][1]-(a*P[i][0]+b); s+=r*r; } return s;
+}
+function r2Of(P){
+  var f=mnk(P), sst=0, i;
+  for(i=0;i<P.length;i++){ sst += (P[i][1]-f.my)*(P[i][1]-f.my); }
+  if(sst===0) return 1;
+  return 1 - ssrOf(P,f.a,f.b)/sst;
+}
+
+/* ---------- rysowanie ---------- */
+var svg = $('chart');
+
+function esc(s){ return String(s); }
+
+function render(){
+  var a = parseFloat($('sa').value), b = parseFloat($('sb').value);
+  var P = pts(), i, o = [];
+
+  /* siatka + osie */
+  for(i=X0;i<=X1;i++){
+    o.push('<line class="grid-line" x1="'+sx(i)+'" y1="'+MT+'" x2="'+sx(i)+'" y2="'+(MT+PH)+'"/>');
+    o.push('<text class="tick" x="'+sx(i)+'" y="'+(MT+PH+18)+'" text-anchor="middle">'+i+'</text>');
+  }
+  for(i=Y0;i<=Y1;i+=10){
+    o.push('<line class="grid-line" x1="'+ML+'" y1="'+sy(i)+'" x2="'+(ML+PW)+'" y2="'+sy(i)+'"/>');
+    o.push('<text class="tick" x="'+(ML-9)+'" y="'+(sy(i)+4)+'" text-anchor="end">'+i+'</text>');
+  }
+  o.push('<line class="axis-line" x1="'+ML+'" y1="'+(MT+PH)+'" x2="'+(ML+PW)+'" y2="'+(MT+PH)+'"/>');
+  o.push('<line class="axis-line" x1="'+ML+'" y1="'+MT+'" x2="'+ML+'" y2="'+(MT+PH)+'"/>');
+  o.push('<text class="axis-label" x="'+(ML+PW/2)+'" y="'+(VH-8)+'" text-anchor="middle">budżet na reklamę (tys. zł)</text>');
+  o.push('<text class="axis-label" transform="translate(14,'+(MT+PH/2)+') rotate(-90)" text-anchor="middle">przychód (tys. zł)</text>');
+
+  /* kwadraty reszt */
+  var showSq = $('sq').checked;
+  if(showSq){
+    o.push('<clipPath id="plotclip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath>');
+    o.push('<g clip-path="url(#plotclip)">');
+    for(i=0;i<P.length;i++){
+      var px=sx(P[i][0]), py=sy(P[i][1]), pp=sy(a*P[i][0]+b);
+      var side=Math.abs(py-pp); if(side<0.5) continue;
+      var left = px + side > ML+PW ? px-side : px;
+      var top = Math.min(py,pp);
+      var col = P[i][1] >= a*P[i][0]+b ? 'var(--up-soft)' : 'var(--down-soft)';
+      var st  = P[i][1] >= a*P[i][0]+b ? 'var(--up)' : 'var(--down)';
+      o.push('<rect x="'+left+'" y="'+top+'" width="'+side+'" height="'+side+'" fill="'+col+'" stroke="'+st+'" stroke-width="1" opacity=".85"/>');
+    }
+    o.push('</g>');
+  }
+
+  /* reszty */
+  for(i=0;i<P.length;i++){
+    var x=P[i][0], y=P[i][1], yp=a*x+b;
+    var c = y>=yp ? 'var(--up)' : 'var(--down)';
+    o.push('<line x1="'+sx(x)+'" y1="'+sy(y)+'" x2="'+sx(x)+'" y2="'+sy(yp)+'" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"/>');
+  }
+
+  /* prosta MNK (po odsłonięciu) */
+  if(revealed){
+    var f = mnk(P);
+    o.push('<line class="bestline" x1="'+sx(X0)+'" y1="'+sy(f.a*X0+f.b)+'" x2="'+sx(X1)+'" y2="'+sy(f.a*X1+f.b)+'"/>');
+  }
+
+  /* twoja prosta */
+  o.push('<line class="fitline" x1="'+sx(X0)+'" y1="'+sy(a*X0+b)+'" x2="'+sx(X1)+'" y2="'+sy(a*X1+b)+'"/>');
+
+  /* punkty */
+  for(i=0;i<P.length;i++){
+    var cls = i>=BASE.length ? 'pt added' : 'pt';
+    o.push('<circle class="'+cls+'" cx="'+sx(P[i][0])+'" cy="'+sy(P[i][1])+'" r="5.5"><title>reklama '+fmt(P[i][0],1)+', przychód '+fmt(P[i][1],1)+'</title></circle>');
+  }
+
+  svg.innerHTML = o.join('');
+  updateNumbers(a,b,P);
+}
+
+/* ---------- liczby ---------- */
+function updateNumbers(a,b,P){
+  $('va').textContent = fmt(a);
+  $('vb').textContent = fmt(b);
+
+  var sr=0, ssr=0, rows=[];
+  for(var i=0;i<P.length;i++){
+    var x=P[i][0], y=P[i][1], yp=a*x+b, r=y-yp;
+    sr+=r; ssr+=r*r;
+    rows.push('<tr><td>'+(i<BASE.length?(i+1):'+')+'</td><td>'+fmt(x,1)+'</td><td>'+fmt(y,1)+'</td><td>'+fmt(yp)+'</td>'+
+      '<td class="'+(r>=0?'pos':'neg')+'">'+(r>=0?'+':'')+fmt(r)+'</td><td>'+fmt(r*r)+'</td></tr>');
+  }
+  $('m-ssr').textContent = fmt(ssr,1);
+  $('m-sr').textContent  = (sr>=0?'+':'')+fmt(sr,1);
+  $('tbl').tBodies[0].innerHTML = rows.join('');
+  $('f-sr').textContent = (sr>=0?'+':'')+fmt(sr,1);
+  $('f-ssr').textContent = fmt(ssr,1);
+
+  /* rekord tylko dla oryginalnych 12 punktów */
+  if(added.length===0){
+    if(!revealed && (record===null || ssr<record)){ record=ssr; saveRecord(ssr); }
+    $('m-best').textContent = fmt(record,1);
+  } else {
+    $('m-best').textContent = '—';
+  }
+
+  var f = mnk(P), bestSsr = ssrOf(P,f.a,f.b);
+  var ratio = bestSsr>0 ? ssr/bestSsr : (ssr<0.01?1:99);
+  var v = $('verdict'), txt, hot=false;
+  if(ratio<=1.02){ txt='🎯 To już praktycznie najlepsza prosta — mniejszej sumy nie da się uzyskać.'; hot=true; }
+  else if(ratio<=1.2){ txt='🔥 Bardzo blisko. Pokombinuj jeszcze drobnymi ruchami.'; hot=true; }
+  else if(ratio<=2){ txt='☀️ Ciepło — kierunek dobry, ale da się wyraźnie lepiej.'; }
+  else if(ratio<=8){ txt='🌤️ Średnio. Popatrz, czy kreski są dłuższe na lewo, czy na prawo — to podpowiada, w którą stronę kręcić a.'; }
+  else { txt='❄️ Zimno. Prosta mija się z chmurą punktów.'; }
+  v.textContent = txt;
+  v.className = hot ? 'verdict hot' : 'verdict';
+}
+
+function saveRecord(v){ try{ localStorage.setItem('regresja-rekord', String(v)); }catch(e){} }
+function loadRecord(){ try{ var v=localStorage.getItem('regresja-rekord'); if(v!==null) record=parseFloat(v); }catch(e){} }
+
+/* ---------- interakcje ---------- */
+$('sa').addEventListener('input', render);
+$('sb').addEventListener('input', render);
+$('sq').addEventListener('change', render);
+
+$('btn-reset').addEventListener('click', function(){
+  $('sa').value=1; $('sb').value=30; render();
+});
+
+$('btn-best').addEventListener('click', function(){
+  var P=pts(), f=mnk(P);
+  $('sa').value = Math.max(-1, Math.min(6, Math.round(f.a*100)/100));
+  $('sb').value = Math.max(0, Math.min(50, Math.round(f.b*20)/20));
+  revealed = true;
+  var r2 = r2Of(P);
+  $('best-box').hidden = false;
+  $('best-text').innerHTML = 'przychód = <strong>'+fmt(f.a)+'</strong> · reklama + <strong>'+fmt(f.b)+'</strong>'+
+    ' &nbsp;·&nbsp; suma kwadratów reszt = <strong>'+fmt(ssrOf(P,f.a,f.b),1)+'</strong>'+
+    ' &nbsp;·&nbsp; R² = <strong>'+fmt(r2,3)+'</strong>';
+  $('best-note').textContent = added.length>0
+    ? 'Liczone razem z twoimi dodanymi punktami ('+added.length+'). Usuń je i kliknij jeszcze raz, żeby zobaczyć, ile prosta przez nie przeskoczyła.'
+    : 'Każdy dodatkowy 1 tys. zł na reklamę to średnio ok. '+fmt(f.a)+' tys. zł większego przychodu. Przy zerowej reklamie prosta przewiduje ok. '+fmt(f.b)+' tys. zł. R² mówi, że reklama tłumaczy ok. '+Math.round(r2*100)+'% różnic między miesiącami.';
+  render();
+});
+
+$('btn-clear').addEventListener('click', function(){
+  added=[]; $('btn-clear').hidden=true; render();
+});
+
+svg.addEventListener('click', function(ev){
+  var rect = svg.getBoundingClientRect();
+  var px = (ev.clientX-rect.left)/rect.width*VW;
+  var py = (ev.clientY-rect.top)/rect.height*VH;
+  if(px<ML || px>ML+PW || py<MT || py>MT+PH) return;
+  var x = Math.round(ix(px)*10)/10;
+  var y = Math.round(iy(py)*2)/2;
+  added.push([x,y]);
+  $('btn-clear').hidden=false;
+  render();
+});
+
+/* ---------- trening rachunkowy ---------- */
+var task = null;
+function newTask(){
+  var a = [2,3,4,-2,1.5][Math.floor(Math.random()*5)];
+  var b = [4,6,8,10,12][Math.floor(Math.random()*5)];
+  var xs = [], pool=[1,2,3,4,5,6,7,8];
+  while(xs.length<4){ var k=pool.splice(Math.floor(Math.random()*pool.length),1)[0]; xs.push(k); }
+  xs.sort(function(p,q){return p-q;});
+  var rows=[], ssr=0;
+  for(var i=0;i<4;i++){
+    var res = [-3,-2,-1,1,2,3][Math.floor(Math.random()*6)];
+    var y = a*xs[i]+b+res;
+    rows.push({x:xs[i], y:y, yp:a*xs[i]+b, r:res});
+    ssr += res*res;
+  }
+  task = {a:a,b:b,rows:rows,ssr:ssr};
+  $('c-line').textContent = 'y = '+String(a).replace('.',',')+' · x + '+b;
+  $('c-tbl').tBodies[0].innerHTML = rows.map(function(r){
+    return '<tr><td>'+fmt(r.x,0)+'</td><td>'+fmt(r.y,1)+'</td><td>?</td><td>?</td><td>?</td></tr>';
+  }).join('');
+  $('c-input').value='';
+  $('c-feedback').textContent='';
+  $('c-feedback').className='feedback';
+}
+function showSteps(){
+  $('c-tbl').tBodies[0].innerHTML = task.rows.map(function(r){
+    return '<tr><td>'+fmt(r.x,0)+'</td><td>'+fmt(r.y,1)+'</td><td>'+fmt(r.yp,1)+'</td>'+
+           '<td class="'+(r.r>=0?'pos':'neg')+'">'+(r.r>0?'+':'')+fmt(r.r,1)+'</td><td>'+fmt(r.r*r.r,1)+'</td></tr>';
+  }).join('') + '<tr><td colspan="4" style="font-weight:700">suma kwadratów</td><td style="font-weight:700">'+fmt(task.ssr,1)+'</td></tr>';
+}
+$('c-new').addEventListener('click', newTask);
+$('c-steps').addEventListener('click', function(){
+  showSteps();
+  $('c-feedback').textContent = 'Suma kwadratów reszt = '+fmt(task.ssr,1)+'.';
+  $('c-feedback').className='feedback';
+});
+$('c-check').addEventListener('click', function(){
+  var v = parseFloat(String($('c-input').value).replace(',','.'));
+  var f = $('c-feedback');
+  if(isNaN(v)){ f.textContent='Wpisz liczbę.'; f.className='feedback'; return; }
+  if(Math.abs(v-task.ssr)<0.01){
+    f.textContent='✅ Dokładnie tak — '+fmt(task.ssr,1)+'.';
+    f.className='feedback ok'; showSteps();
+  } else {
+    f.textContent='❌ Nie to. Sprawdź znaki reszt (y prawdziwe minus prognoza) i czy każdą podniosłaś do kwadratu.';
+    f.className='feedback no';
+  }
+});
+
+/* ---------- quiz ---------- */
+var QUIZ = [
+ ['Dla danych sklepu wyszło <code>a = 2,90</code>. Powiedz to jednym zdaniem po ludzku.',
+  '<p>Każdy dodatkowy 1 tys. zł wydany na reklamę wiąże się <em>średnio</em> z ok. 2,9 tys. zł większego przychodu.</p><p class="note">„Wiąże się”, nie „powoduje” — regresja opisuje, jak dwie rzeczy chodzą razem, nie dowodzi przyczyny.</p>'],
+ ['A co znaczy <code>b = 21,36</code>?',
+  '<p>Gdyby sklep nie wydał na reklamę ani złotówki (<code>x = 0</code>), prosta przewiduje ok. 21,4 tys. zł przychodu. To miejsce, w którym prosta przecina oś Y.</p>'],
+ ['Prosta przewiduje dla jakiegoś miesiąca 38 tys. zł, a naprawdę było 43 tys. zł. Ile wynosi reszta, jaki ma znak i gdzie leży punkt?',
+  '<p><code>reszta = 43 − 38 = +5</code>. Dodatnia, więc punkt leży <strong>nad</strong> prostą — prosta doszacowała za mało. Do sumy kwadratów wejdzie <code>5² = 25</code>.</p>'],
+ ['Dlaczego nie wystarczy zsumować samych reszt? Po co kwadraty?',
+  '<p>Bo plusy i minusy się znoszą: prosta, która raz myli się o +10, a raz o −10, miałaby sumę reszt 0 i udawała idealną. Kwadrat zawsze jest dodatni, więc nic się nie znosi — a dodatkowo duże pomyłki kosztują dużo bardziej niż małe (2 → kara 4, ale 10 → kara 100).</p><p class="note">Sprawdź to na suwakach: ustaw prostą tak, żeby „suma reszt” była blisko zera, a mimo to suma kwadratów była duża.</p>'],
+ ['Co to znaczy, że prosta MNK jest „najlepsza”? Czy inna prosta może mieć mniejszą sumę kwadratów?',
+  '<p>Nie może — to jest definicja. MNK to prosta, dla której suma kwadratów reszt jest najmniejsza ze wszystkich możliwych prostych. W Pythonie liczy ją <code>np.polyfit(x, y, 1)</code>.</p>'],
+ ['R² wyszło 0,97. Co to znaczy? A gdyby wyszło 0,05?',
+  '<p>0,97 — reklama „wyjaśnia” ok. 97% tego, czym miesiące różnią się przychodem; punkty leżą bardzo blisko prostej. 0,05 — prosta nie mówi prawie nic ponad zwykłą średnią <code>y</code>; wykres byłby chmurą bez kierunku.</p><p class="note">W regresji z jedną zmienną R² to po prostu korelacja do kwadratu.</p>'],
+ ['Sklep wydaje 20 tys. zł na reklamę. Prosta mówi 79 tys. przychodu. Ufać?',
+  '<p>Nie bardzo. Dane obejmują wydatki od 1 do 9,5 tys. zł — 20 tys. jest daleko poza nimi. To <strong>ekstrapolacja</strong>: nie wiemy, czy przy takim budżecie zależność dalej jest prostą (zwykle nie jest — klientów w końcu zabraknie).</p>'],
+ ['Dwa zupełnie różne zestawy danych dają tę samą prostą i to samo R². Jak to wykryć?',
+  '<p>Narysować wykres. To kwartet Anscombe’a: ta sama prosta opisuje łuk, chmurę z jednym punktem odstającym i dane skupione w jednym <code>x</code>. Żadna liczba tego nie pokaże — najpierw wykres, potem regresja.</p><p class="note">Kliknij w wykresie wyżej jeden punkt daleko od reszty i zobacz, jak przekrzywia najlepszą prostą.</p>'],
+ ['Masz w pandasie kolumny <code>x</code> i <code>y</code>. Napisz z głowy kod, który policzy najlepszą prostą i sumę kwadratów reszt.',
+  '<pre><code>a, b = np.polyfit(df[\'x\'], df[\'y\'], 1)\nprognoza = a * df[\'x\'] + b\nreszty = df[\'y\'] - prognoza\nprint((reszty ** 2).sum())</code></pre>']
+];
+(function(){
+  var box = $('quiz');
+  QUIZ.forEach(function(item, i){
+    var d = document.createElement('div');
+    d.className='q';
+    d.innerHTML = '<p class="question">'+(i+1)+'. '+item[0]+'</p>'+
+      '<button type="button" data-i="'+i+'">Pokaż odpowiedź</button>'+
+      '<div class="ans" id="ans-'+i+'" hidden>'+item[1]+'</div>';
+    box.appendChild(d);
+  });
+  box.addEventListener('click', function(ev){
+    var btn = ev.target.closest('button[data-i]');
+    if(!btn) return;
+    var ans = $('ans-'+btn.getAttribute('data-i'));
+    ans.hidden = !ans.hidden;
+    btn.textContent = ans.hidden ? 'Pokaż odpowiedź' : 'Ukryj odpowiedź';
+  });
+})();
+
+/* ---------- start ---------- */
+loadRecord();
+newTask();
+render();
+
+})();
+</script>
+</body>
+</html>
