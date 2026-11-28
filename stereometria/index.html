@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Powtórka ze stereometrii: nazwy brył, dopasowywanie nazw i szukanie kątów w bryłach. Wszystkie bryły rysowane kodem i obracane palcem.">
+<meta name="color-scheme" content="light dark">
+<title>Stereometria</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%8A%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{color-scheme:light dark;}
+
+:root{
+  --bg:#f6f1e6; --surface:#ffffff; --surface-2:#eef1e3; --surface-3:#e6ead8;
+  --text:#1c2620; --text-muted:#5c6a60;
+  --accent:#2f6b52; --accent-soft:#dcece2; --accent-line:#bcdac8;
+  --warm:#c96a1f; --warm-soft:#f6e2c8;
+  --up:#c1432f; --up-soft:#fbe6e1;
+  --down:#3d6fa3; --down-soft:#dde9f4;
+  --good:#2f8f5b; --good-soft:#e1f3e8;
+  --border:#ddd5bf; --shadow:0 3px 14px rgba(35,40,25,.09);
+  padding-top:env(safe-area-inset-top, 0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a16; --surface:#16241e; --surface-2:#1b2a23; --surface-3:#213229;
+    --text:#eaf1ec; --text-muted:#93a89c;
+    --accent:#5fcf9e; --accent-soft:#163227; --accent-line:#245240;
+    --warm:#f0a35a; --warm-soft:#2e2213;
+    --up:#f2796a; --up-soft:#331e1a;
+    --down:#7fb3e0; --down-soft:#182636;
+    --good:#5fcf9e; --good-soft:#15281f;
+    --border:#2a3a32; --shadow:0 3px 18px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a16; --surface:#16241e; --surface-2:#1b2a23; --surface-3:#213229;
+  --text:#eaf1ec; --text-muted:#93a89c;
+  --accent:#5fcf9e; --accent-soft:#163227; --accent-line:#245240;
+  --warm:#f0a35a; --warm-soft:#2e2213;
+  --up:#f2796a; --up-soft:#331e1a;
+  --down:#7fb3e0; --down-soft:#182636;
+  --good:#5fcf9e; --good-soft:#15281f;
+  --border:#2a3a32; --shadow:0 3px 18px rgba(0,0,0,.35);
+}
+
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.6;
+  padding:20px 16px 56px;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:880px; margin:0 auto;}
+h1,h2,h3{font-family:'Baloo 2','Inter',sans-serif; line-height:1.2; margin:0 0 .4em;}
+h1{font-size:clamp(1.8rem,6vw,2.5rem); font-weight:800;}
+h2{font-size:clamp(1.25rem,4.4vw,1.6rem); font-weight:700; margin-top:0;}
+h3{font-size:1.05rem; font-weight:700; margin-top:1.4em;}
+p{margin:0 0 .85em;}
+a{color:var(--accent);}
+[hidden]{display:none!important;}
+
+header.top{margin-bottom:20px;}
+header.top .lead{color:var(--text-muted); max-width:60ch;}
+.kicker{
+  display:inline-block; font-size:.76rem; font-weight:700; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--accent);
+  background:var(--accent-soft); border:1px solid var(--accent-line);
+  padding:4px 11px; border-radius:999px; margin-bottom:10px;
+}
+.note{font-size:.9rem; color:var(--text-muted);}
+.note.podglad{border-left:3px solid var(--warm); padding-left:10px;}
+
+nav.spis{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;}
+nav.spis a{
+  text-decoration:none; font-weight:600; font-size:.92rem;
+  background:var(--surface); border:1px solid var(--border); border-radius:999px;
+  padding:7px 14px; color:var(--text);
+}
+section.card{
+  background:var(--surface); border:1px solid var(--border); border-radius:16px;
+  padding:clamp(14px,3vw,24px); margin-bottom:20px; box-shadow:var(--shadow);
+  scroll-margin-top:12px;
+}
+
+button{
+  font:inherit; font-weight:600; cursor:pointer;
+  background:var(--surface-3); color:var(--text);
+  border:1px solid var(--border); border-radius:10px; padding:10px 14px;
+  min-height:44px; transition:transform .08s ease, background .15s ease;
+}
+button:hover{background:var(--accent-soft);}
+button:active{transform:translateY(1px);}
+button.primary{background:var(--accent); color:var(--surface); border-color:var(--accent);}
+button.mini{padding:8px 12px; min-height:40px; font-size:.86rem; font-weight:600;}
+.btns{display:flex; flex-wrap:wrap; gap:9px; margin-top:12px;}
+
+/* ---------- rysunki brył ---------- */
+svg.solid{display:block; width:100%; height:auto; touch-action:none; user-select:none;}
+svg.solid.grab{cursor:grab;}
+svg.solid.grab:active{cursor:grabbing;}
+.edge{stroke:var(--text); stroke-width:var(--kreska,1.9); stroke-linecap:round; fill:none;}
+.hidden-edge{stroke-dasharray:6 5; stroke-width:1.3; opacity:.6;}
+.vtx{fill:var(--text);}
+/* bez font-size: rozmiar liter ustawia moduł rysujący, w pikselach ekranu */
+.vlab{fill:var(--text); font-weight:700; font-family:'Inter',system-ui,sans-serif; text-anchor:middle;}
+.leader{stroke:var(--text-muted); stroke-width:.9;}
+.plane{fill:var(--accent-soft); stroke:var(--accent-line); stroke-width:1.4; opacity:.8;}
+.hl{stroke:var(--warm); stroke-width:3.6; stroke-linecap:round; fill:none;}
+.hl2{stroke:var(--down); stroke-width:3.2; stroke-linecap:round; fill:none;}
+.rzut{stroke:var(--warm); stroke-width:2.6; stroke-dasharray:6 4; stroke-linecap:round; fill:none;}
+.arc{stroke:var(--up); stroke-width:2.8; fill:none;}
+.arc2{stroke:var(--down); stroke-width:2.4; stroke-dasharray:4 3; fill:none;}
+.sel{fill:none; stroke:var(--accent); stroke-width:3;}
+.hit-seg{stroke:transparent; stroke-width:24; fill:none;}
+.hit-vtx{fill:transparent;}
+g.hit{cursor:pointer;}
+
+.rysunek{background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:4px;}
+.rysunek.duzy{padding:6px;}
+
+/* ---------- moduł 1 ---------- */
+/* na telefonie jedna kolumna: rysunek z literami wierzchołków musi być
+   na tyle duży, żeby dało się go czytać i trafić w krawędź palcem */
+.karty{display:grid; gap:12px; grid-template-columns:1fr; margin-bottom:6px;}
+@media (min-width:560px){ .karty{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));} }
+.bryla-karta{
+  background:var(--surface-2); border:1px solid var(--border); border-radius:14px;
+  padding:8px 10px 10px; display:flex; flex-direction:column;
+}
+.bryla-karta .rysunek{background:transparent; border:0; padding:0;}
+.bryla-karta h3{margin:6px 0 2px; font-size:.98rem; line-height:1.25;}
+.bryla-karta .cecha{font-size:.84rem; color:var(--text-muted); margin:0 0 8px; flex:1;}
+.bryla-karta .grupa{font-size:.7rem; text-transform:uppercase; letter-spacing:.07em; color:var(--accent); font-weight:700;}
+.bryla-karta button{align-self:stretch;}
+
+.porownanie{display:grid; gap:14px; grid-template-columns:1fr;}
+@media (min-width:620px){ .porownanie{grid-template-columns:260px 1fr; align-items:start;} }
+.suwak-rzad label{display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-weight:600; margin-bottom:2px;}
+.suwak-rzad .val{font-family:ui-monospace,Menlo,monospace; color:var(--accent); background:var(--accent-soft); border:1px solid var(--accent-line); border-radius:8px; padding:0 8px;}
+.suwak-rzad{margin-bottom:10px;}
+input[type=range]{width:100%; accent-color:var(--accent); height:34px; margin:0;}
+.werdykt{margin-top:4px; padding:11px 14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); font-weight:600;}
+.werdykt.szescian{background:var(--good-soft); border-color:var(--good); color:var(--good);}
+.werdykt.kwadrat{background:var(--warm-soft); border-color:var(--warm);}
+.zawieranie{
+  margin-top:14px; padding:12px 14px; border-radius:12px;
+  background:var(--accent-soft); border:1px solid var(--accent-line); font-size:.95rem;
+}
+.zawieranie b{color:var(--accent);}
+
+/* ---------- moduł 2 ---------- */
+.dopasuj{display:grid; gap:12px; grid-template-columns:1fr;}
+@media (min-width:560px){ .dopasuj{grid-template-columns:1fr 1fr; align-items:start;} }
+.dopasuj.odwrotny{grid-template-columns:1fr;}
+.dopasuj.odwrotny .kafelki{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));}
+.kafelki{display:grid; gap:10px; grid-template-columns:1fr 1fr;}
+.kafelek{
+  background:var(--surface-2); border:2px solid var(--border); border-radius:12px; padding:4px;
+  cursor:pointer;
+}
+.kafelek.wybrany{border-color:var(--accent); background:var(--accent-soft);}
+.kafelek.dopasowany{border-color:var(--good); background:var(--good-soft); opacity:.75;}
+.nazwy{display:flex; flex-direction:column; gap:8px;}
+.nazwa-chip{
+  text-align:left; background:var(--surface-2); border:2px solid var(--border);
+  border-radius:12px; padding:10px 12px; font-weight:600; font-size:.95rem; line-height:1.3;
+  min-height:48px;
+}
+.nazwa-chip.wybrany{border-color:var(--accent); background:var(--accent-soft);}
+.nazwa-chip.dopasowany{border-color:var(--good); background:var(--good-soft); opacity:.75; cursor:default;}
+@keyframes drgnij{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.drgnij{animation:drgnij .22s ease 2;}
+
+.odzew{margin:12px 0 0; padding:11px 14px; border-radius:12px; font-weight:600; font-size:.95rem;}
+.odzew:empty{display:none;}
+.odzew.dobrze{background:var(--good-soft); border:1px solid var(--good); color:var(--good);}
+.odzew.nie{background:var(--up-soft); border:1px solid var(--up);}
+.odzew.info{background:var(--surface-2); border:1px solid var(--border);}
+.odzew small{display:block; font-weight:500; color:var(--text-muted); margin-top:3px;}
+
+/* ---------- moduł 3 ---------- */
+.dane{font-weight:600;}
+.pytanie{font-family:'Baloo 2',sans-serif; font-size:1.12rem; font-weight:700;}
+.krok{
+  margin:12px 0 0; padding:11px 14px; border-radius:12px;
+  background:var(--accent-soft); border:1px solid var(--accent-line); font-weight:600;
+}
+.krok .licznik{display:block; font-size:.76rem; text-transform:uppercase; letter-spacing:.07em; color:var(--accent); font-weight:700;}
+.krok .jak{display:block; font-weight:500; font-size:.88rem; color:var(--text-muted); margin-top:4px;}
+.policz{margin-top:14px; padding:12px 14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border);}
+.policz h3{margin:0 0 8px;}
+.opcje{display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); margin-top:8px;}
+.opcje button{width:100%;}
+.opcje button.ok{background:var(--good-soft); border-color:var(--good); color:var(--good);}
+.opcje button.zle{background:var(--up-soft); border-color:var(--up);}
+svg.trojkat{display:block; width:100%; max-width:380px; height:auto; margin:0 auto;}
+.tr-linia{stroke:var(--text); stroke-width:2; fill:none;}
+.tr-lab{fill:var(--text); font:600 13px 'Inter',sans-serif;}
+.tr-kat{stroke:var(--up); stroke-width:2.4; fill:none;}
+.tr-prosty{stroke:var(--text-muted); stroke-width:1.4; fill:none;}
+
+footer{margin-top:26px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; color:var(--text-muted); font-size:.88rem;}
+
+/* ---------- przełączniki i nawigacja zadań ---------- */
+.przelacznik{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px;}
+.przelacznik button{padding:7px 12px; min-height:40px; font-size:.86rem; border-radius:999px;}
+.przelacznik button.akt{background:var(--accent); color:var(--surface); border-color:var(--accent);}
+.sterowanie{display:grid; gap:10px; margin-bottom:12px;}
+.sterowanie .etykieta{font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--text-muted); margin-bottom:4px; display:block;}
+.chipy{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+.chipy button{min-height:38px; padding:5px 11px; font-size:.85rem; border-radius:10px;}
+.chipy button.akt{background:var(--accent); color:var(--surface); border-color:var(--accent);}
+.chipy button.zrobione{border-color:var(--good); color:var(--good);}
+.chipy button.akt.zrobione{color:var(--surface);}
+
+/* ---------- mini-lekcje ---------- */
+.lekcje{display:grid; gap:12px; grid-template-columns:1fr;}
+@media (min-width:760px){ .lekcje{grid-template-columns:repeat(3,1fr);} }
+.lekcja{background:var(--surface-2); border:1px solid var(--border); border-radius:14px; padding:12px;}
+.lekcja h4{font-family:'Baloo 2',sans-serif; font-size:1rem; margin:0 0 2px;}
+.lekcja .wstep{font-size:.86rem; color:var(--text-muted); margin:0 0 8px;}
+.lekcja .klatka{font-size:.9rem; min-height:5.4em; margin:8px 0 6px;}
+.lekcja .pasek-klatek{display:flex; gap:4px; margin-bottom:8px;}
+.lekcja .pasek-klatek span{flex:1; height:4px; border-radius:2px; background:var(--border);}
+.lekcja .pasek-klatek span.akt{background:var(--accent);}
+.lekcja .btns{margin-top:0;}
+.lekcja.gotowa{border-color:var(--good);}
+
+/* ---------- typ C: cztery rysunki ---------- */
+.czworo{display:grid; gap:10px; grid-template-columns:1fr 1fr; margin-top:10px;}
+.wybor-rys{padding:6px; background:var(--surface-2); border:2px solid var(--border); border-radius:12px; cursor:pointer; text-align:center;}
+.wybor-rys .lit{font-weight:700; font-family:'Baloo 2',sans-serif; color:var(--accent);}
+.wybor-rys.ok{border-color:var(--good); background:var(--good-soft);}
+.wybor-rys.zle{border-color:var(--up); background:var(--up-soft);}
+.lista-odp{display:grid; gap:8px; margin-top:10px;}
+.lista-odp button{text-align:left; min-height:48px; line-height:1.35;}
+.lista-odp button.ok{background:var(--good-soft); border-color:var(--good); color:var(--good);}
+.lista-odp button.zle{background:var(--up-soft); border-color:var(--up);}
+
+/* ---------- quiz ---------- */
+.pasek{height:8px; border-radius:4px; background:var(--surface-3); overflow:hidden; margin-bottom:12px;}
+.pasek i{display:block; height:100%; background:var(--accent); width:0; transition:width .25s ease;}
+.quiz-pyt{font-family:'Baloo 2',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:4px;}
+.quiz-licznik{font-size:.78rem; text-transform:uppercase; letter-spacing:.07em; color:var(--text-muted); font-weight:700;}
+.wynik{font-family:'Baloo 2',sans-serif; font-size:1.5rem; font-weight:800; color:var(--accent);}
+.tematy{margin:8px 0 0; padding-left:20px;}
+.tematy li{margin-bottom:3px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <span class="kicker">Powtórka przed maturą</span>
+  <h1>Stereometria 🧊</h1>
+  <p class="lead">Od nazw brył do kątów w bryłach. Każdy rysunek możesz obrócić — przeciągnij go palcem albo myszą, a przycisk <em>widok z podręcznika</em> wraca do ustawienia wyjściowego.</p>
+</header>
+
+<nav class="spis">
+  <a href="#m1">1. Poznaj bryły</a>
+  <a href="#m2">2. Dopasuj nazwę</a>
+  <a href="#m3">3. Znajdź kąt</a>
+  <a href="#m4">4. Quiz</a>
+</nav>
+
+<section class="card" id="m1">
+  <h2>1. Poznaj bryły</h2>
+  <p>Każda bryła ma jedną cechę, po której ją poznasz. Linia przerywana to krawędź, której nie widać — po obrocie zmienia się razem z bryłą.</p>
+  <div class="karty" id="karty"></div>
+
+  <h3>Sześcian czy prostopadłościan?</h3>
+  <p>Pokręć suwakami i patrz, kiedy nazwa się zmienia.</p>
+  <div class="porownanie">
+    <div class="rysunek" id="por-rys"></div>
+    <div>
+      <div class="suwak-rzad">
+        <label for="s-a"><span>krawędź <b>a</b> (AB)</span> <span class="val" id="v-a">3</span></label>
+        <input type="range" id="s-a" min="1" max="6" step="0.5" value="3">
+      </div>
+      <div class="suwak-rzad">
+        <label for="s-b"><span>krawędź <b>b</b> (BC)</span> <span class="val" id="v-b">3</span></label>
+        <input type="range" id="s-b" min="1" max="6" step="0.5" value="3">
+      </div>
+      <div class="suwak-rzad">
+        <label for="s-c"><span>krawędź <b>c</b> (AA₁)</span> <span class="val" id="v-c">3</span></label>
+        <input type="range" id="s-c" min="1" max="6" step="0.5" value="3">
+      </div>
+      <p class="werdykt" id="por-werdykt"></p>
+      <div class="btns">
+        <button class="mini" id="por-kontr">pokaż kontrprzykład</button>
+        <button class="mini" id="por-szescian">ustaw sześcian</button>
+      </div>
+    </div>
+  </div>
+  <div class="zawieranie">
+    <b>Każdy sześcian jest prostopadłościanem, ale nie każdy prostopadłościan jest sześcianem.</b>
+    Prostopadłościan to „wszystkie ściany są prostokątami”. Sześcian to ten jeden szczególny przypadek,
+    w którym wszystkie krawędzie są równe — więc pasuje do obu nazw, a najdokładniejsza z nich to <b>sześcian</b>.
+  </div>
+</section>
+
+<section class="card" id="m2">
+  <h2>2. Dopasuj nazwę</h2>
+  <div class="sterowanie">
+    <div>
+      <span class="etykieta">poziom</span>
+      <div class="przelacznik" id="m2-poziom">
+        <button class="akt" data-v="1">1 · wyraźnie różne</button>
+        <button data-v="2">2 · podobne</button>
+        <button data-v="3">3 · obrócone</button>
+      </div>
+    </div>
+    <div>
+      <span class="etykieta">tryb</span>
+      <div class="przelacznik" id="m2-tryb">
+        <button class="akt" data-v="rysunek">rysunek → nazwa</button>
+        <button data-v="nazwa">nazwa → rysunek</button>
+      </div>
+    </div>
+  </div>
+  <p class="dane" id="m2-polecenie"></p>
+  <p class="note" id="m2-jak"></p>
+  <div class="dopasuj" id="m2-plansza">
+    <div class="kafelki" id="m2-rysunki"></div>
+    <div class="nazwy" id="m2-nazwy"></div>
+  </div>
+  <p class="odzew" id="m2-odzew"></p>
+  <div class="btns">
+    <button class="mini" id="m2-nowa">nowa runda</button>
+  </div>
+</section>
+
+<section class="card" id="m3">
+  <h2>3. Znajdź kąt</h2>
+
+  <h3>Najpierw trzy mini-lekcje</h3>
+  <p class="note">Klikaj „dalej” i patrz, co zmienia się na rysunku. Bryłę nadal można obracać.</p>
+  <div class="lekcje" id="lekcje"></div>
+
+  <h3>Teraz zadania</h3>
+  <p class="note">A — wskaż odcinek · 1–7 — zbuduj kąt krok po kroku · R, C — rozpoznaj kąt · 🎲 — to samo z innymi liczbami i obrotem.</p>
+  <div class="chipy" id="z-chipy"></div>
+
+  <p class="dane" id="z-bryla"></p>
+  <p class="pytanie" id="z-pytanie"></p>
+  <div class="rysunek duzy" id="z-rys"></div>
+  <div class="czworo" id="z-czworo" hidden></div>
+  <div class="lista-odp" id="z-lista" hidden></div>
+  <p class="krok" id="z-krok"></p>
+  <p class="odzew" id="z-odzew"></p>
+  <div class="btns">
+    <button class="mini" id="z-hint">podpowiedź</button>
+    <button class="mini" id="z-widok">widok z podręcznika</button>
+    <button class="mini" id="z-restart">od początku</button>
+    <button class="mini primary" id="z-dalej">następne zadanie</button>
+  </div>
+
+  <div class="policz" id="z-policz" hidden>
+    <h3>Teraz policz</h3>
+    <p id="z-tr-opis"></p>
+    <svg class="trojkat" id="z-trojkat" viewBox="0 0 360 200" role="img" aria-label="Trójkąt prostokątny wyjęty z bryły"></svg>
+    <p id="z-pytanie-f"><b>Której funkcji użyjesz?</b></p>
+    <div class="opcje" id="z-funkcje"></div>
+    <div id="z-wartosc" hidden>
+      <p id="z-pytanie-w"><b></b></p>
+      <div class="opcje" id="z-wartosci"></div>
+    </div>
+    <p class="odzew" id="z-odzew2"></p>
+  </div>
+</section>
+
+<section class="card" id="m4">
+  <h2>4. Quiz mieszany</h2>
+  <div id="q-start">
+    <p>Dziesięć pytań ze wszystkiego: nazwy brył, przekątne, kąty. Bez limitu czasu, każde pytanie z wyjaśnieniem.</p>
+    <p class="note" id="q-rekord"></p>
+    <div class="btns"><button class="primary" id="q-startuj">zacznij quiz</button></div>
+  </div>
+  <div id="q-gra" hidden>
+    <div class="pasek"><i id="q-pasek"></i></div>
+    <span class="quiz-licznik" id="q-licznik"></span>
+    <p class="quiz-pyt" id="q-tresc"></p>
+    <div class="lista-odp" id="q-odpowiedzi"></div>
+    <p class="odzew" id="q-odzew"></p>
+    <div class="btns"><button class="primary" id="q-dalej" hidden>dalej</button></div>
+  </div>
+  <div id="q-koniec" hidden>
+    <p class="wynik" id="q-wynik"></p>
+    <p id="q-komentarz"></p>
+    <div id="q-do-powtorki"></div>
+    <div class="btns">
+      <button class="primary" id="q-jeszcze">jeszcze raz</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Rysunki liczone z współrzędnych 3D. Zadania ułożone na tę powtórkę.</span>
+  <span>
+    <button class="mini" id="zeruj">zacznij od nowa</button>
+    &nbsp;·&nbsp;<a href="../">mikub97.github.io</a>
+  </span>
+</footer>
+
+</div>
+
+<script src="solids.js"></script>
+<script src="zadania.js"></script>
+<script>
+(function(){
+  'use strict';
+  var S = Stereo.Solids, Z = Stereo.Zadania, V = S.V;
+  var lab = S.label;
+  function $(id){ return document.getElementById(id); }
+  function losowy(n){ return Math.floor(Math.random()*n); }
+
+  /* ---------------- postęp: localStorage w try/catch ---------------- */
+  var KLUCZ = 'stereometria-postep';
+  var postep = { pomylki:{}, zrobione:{}, quiz:null };
+  (function czytaj(){
+    try{
+      var raw = localStorage.getItem(KLUCZ);
+      if(raw){
+        var p = JSON.parse(raw);
+        if(p && typeof p === 'object'){
+          postep.pomylki = p.pomylki || {};
+          postep.zrobione = p.zrobione || {};
+          postep.quiz = p.quiz || null;
+        }
+      }
+    }catch(e){}
+  })();
+  function zapisz(){ try{ localStorage.setItem(KLUCZ, JSON.stringify(postep)); }catch(e){} }
+  function pomylka(id){ postep.pomylki[id] = (postep.pomylki[id]||0) + 1; zapisz(); }
+  function zaliczone(id){ postep.zrobione[id] = true; zapisz(); }
+
+  function odzew(el, tekst, klasa, male){
+    el.className = 'odzew ' + (klasa||'info');
+    el.innerHTML = tekst + (male ? '<small>'+male+'</small>' : '');
+  }
+  function czysc(el){ el.className='odzew'; el.innerHTML=''; }
+
+  /* ================= MODUŁ 1 ================= */
+  (function modul1(){
+    var host = $('karty');
+    Z.KATALOG.forEach(function(k){
+      var karta = document.createElement('article');
+      karta.className = 'bryla-karta';
+      var rys = document.createElement('div'); rys.className = 'rysunek';
+      var tyt = document.createElement('h3'); tyt.textContent = k.nazwa;
+      var cec = document.createElement('p'); cec.className = 'cecha'; cec.textContent = k.cecha;
+      var btn = document.createElement('button'); btn.className='mini'; btn.textContent='widok z podręcznika';
+      karta.appendChild(rys); karta.appendChild(tyt); karta.appendChild(cec); karta.appendChild(btn);
+      host.appendChild(karta);
+      var h = S.draw(rys, Z.bryla(k), {
+        w:220, h:220, pad: k.obrotowa ? 14 : 30,
+        labels: !k.obrotowa,
+        aria: 'Rysunek: ' + k.nazwa
+      });
+      btn.addEventListener('click', function(){ h.reset(); });
+    });
+  })();
+
+  (function porownanie(){
+    var hostRys = $('por-rys'), h = null;
+    var sa=$('s-a'), sb=$('s-b'), sc=$('s-c');
+    function rysuj(){
+      var a=parseFloat(sa.value), b=parseFloat(sb.value), c=parseFloat(sc.value);
+      $('v-a').textContent = String(a).replace('.',',');
+      $('v-b').textContent = String(b).replace('.',',');
+      $('v-c').textContent = String(c).replace('.',',');
+      var yaw = h ? h.state.yaw : undefined, pitch = h ? h.state.pitch : undefined;
+      h = S.draw(hostRys, S.make('prostopadloscian', a, b, c), {
+        w:260, h:260, pad:32, yaw:yaw, pitch:pitch,
+        aria:'Prostopadłościan o krawędziach '+a+', '+b+' i '+c
+      });
+      var w = $('por-werdykt');
+      if(a===b && b===c){
+        w.className='werdykt szescian';
+        w.innerHTML='To <b>sześcian</b> — a więc także prostopadłościan i graniastosłup prawidłowy czworokątny. Najdokładniejsza nazwa: sześcian.';
+      } else if(a===b){
+        w.className='werdykt kwadrat';
+        w.innerHTML='Podstawa jest kwadratem, ale c ≠ a: to <b>graniastosłup prawidłowy czworokątny</b> (i prostopadłościan), ale nie sześcian.';
+      } else {
+        w.className='werdykt';
+        w.innerHTML='To <b>prostopadłościan</b> i nic więcej — podstawa nie jest kwadratem.';
+      }
+    }
+    sa.addEventListener('input', rysuj); sb.addEventListener('input', rysuj); sc.addEventListener('input', rysuj);
+    $('por-kontr').addEventListener('click', function(){ sa.value=2; sb.value=2; sc.value=5; rysuj(); });
+    $('por-szescian').addEventListener('click', function(){ sa.value=3; sb.value=3; sc.value=3; rysuj(); });
+    rysuj();
+  })();
+
+  /* ================= MODUŁ 2: DOPASUJ NAZWĘ ================= */
+  var m2 = (function(){
+    var hostR = $('m2-rysunki'), hostN = $('m2-nazwy'), elOdzew = $('m2-odzew');
+    var poziom = 1, tryb = 'rysunek';
+    var runda = null, wybranyRys = null, wybranaNazwa = null, zrobione = 0;
+    var kolejka = [], idx = 0;
+
+    function ilePar(){ return poziom === 1 ? 4 : (poziom === 2 ? 5 : 6); }
+
+    function nowa(){
+      runda = Z.ulozRunde(poziom, ilePar(), postep.pomylki);
+      wybranyRys = null; wybranaNazwa = null; zrobione = 0;
+      czysc(elOdzew);
+      hostR.innerHTML = ''; hostN.innerHTML = '';
+      $('m2-plansza').className = 'dopasuj' + (tryb === 'nazwa' ? ' odwrotny' : '');
+      if(tryb === 'rysunek') trybRysunek(); else trybNazwa();
+    }
+
+    function kafelek(para, i, przyKliknieciu){
+      var kaf = document.createElement('div');
+      kaf.className = 'kafelek'; kaf.setAttribute('data-i', i);
+      hostR.appendChild(kaf);
+      S.draw(kaf, Z.bryla(para.karta, para.args), {
+        w:170, h:170, pad: para.karta.obrotowa ? 12 : 26,
+        labels:false, rotate:false,
+        yaw: para.yaw === null ? undefined : para.yaw,
+        pitch: para.pitch === null ? undefined : para.pitch,
+        onTap: function(){ przyKliknieciu(i, kaf); },
+        aria: 'Rysunek bryły do dopasowania'
+      });
+      kaf.addEventListener('click', function(){ przyKliknieciu(i, kaf); });
+      return kaf;
+    }
+
+    function odznacz(sel){
+      var i, n = document.querySelectorAll(sel);
+      for(i=0;i<n.length;i++) n[i].classList.remove('wybrany');
+    }
+
+    /* --- tryb A: rysunek → nazwa --- */
+    function trybRysunek(){
+      $('m2-polecenie').textContent = runda.polecenie;
+      $('m2-jak').textContent = 'Stuknij rysunek, potem nazwę. Kolejność nie ma znaczenia. Poziom: ' + runda.opis + '.';
+      runda.pary.forEach(function(para, i){ kafelek(para, i, klikRys); });
+      runda.nazwy.forEach(function(nazwa){
+        var b = document.createElement('button');
+        b.className='nazwa-chip'; b.textContent=nazwa;
+        b.addEventListener('click', function(){ klikNazwa(nazwa, b); });
+        hostN.appendChild(b);
+      });
+    }
+
+    function klikRys(i, el){
+      if(el.classList.contains('dopasowany')) return;
+      odznacz('#m2-rysunki .kafelek');
+      el.classList.add('wybrany');
+      wybranyRys = { i:i, el:el };
+      sprawdzPare();
+    }
+    function klikNazwa(nazwa, el){
+      if(el.classList.contains('dopasowany')) return;
+      odznacz('#m2-nazwy .nazwa-chip');
+      el.classList.add('wybrany');
+      wybranaNazwa = { nazwa:nazwa, el:el };
+      sprawdzPare();
+    }
+
+    function pasuje(para, nazwa){
+      return runda.trybNajdokladniejsza ? (para.nazwa === nazwa) : Z.nazwaPasuje(para.karta, nazwa);
+    }
+
+    function sprawdzPare(){
+      if(!wybranyRys || !wybranaNazwa) return;
+      var para = runda.pary[wybranyRys.i];
+      if(pasuje(para, wybranaNazwa.nazwa)){
+        wybranyRys.el.classList.remove('wybrany'); wybranyRys.el.classList.add('dopasowany');
+        wybranaNazwa.el.classList.remove('wybrany'); wybranaNazwa.el.classList.add('dopasowany');
+        zrobione++;
+        odzew(elOdzew, '✓ ' + para.nazwa + ' — zgadza się.', 'dobrze', para.karta.cecha);
+        if(zrobione === runda.pary.length) koniecRundy();
+      } else {
+        pomylka(para.id);
+        drgnij(wybranaNazwa.el);
+        odzew(elOdzew, 'Jeszcze nie: ten rysunek to nie „' + wybranaNazwa.nazwa + '”.', 'nie',
+          podpowiedzNazwy(para) + ' Spróbuj jeszcze raz.');
+        wybranyRys.el.classList.remove('wybrany');
+      }
+      odznacz('#m2-nazwy .nazwa-chip');
+      wybranyRys = null; wybranaNazwa = null;
+    }
+
+    /* --- tryb B: nazwa → rysunek --- */
+    function trybNazwa(){
+      kolejka = Z.tasuj(runda.pary.map(function(_, i){ return i; }));
+      idx = 0;
+      $('m2-jak').textContent = 'Stuknij rysunek, który pasuje do nazwy. Poziom: ' + runda.opis + '.';
+      runda.pary.forEach(function(para, i){ kafelek(para, i, klikRysOdwrotnie); });
+      pytajONazwe();
+    }
+
+    function pytajONazwe(){
+      if(idx >= kolejka.length){ koniecRundy(); return; }
+      var para = runda.pary[kolejka[idx]];
+      $('m2-polecenie').innerHTML = (runda.trybNajdokladniejsza
+        ? 'Dla której bryły NAJDOKŁADNIEJSZĄ nazwą jest: '
+        : 'Która to bryła: ') + '<b>' + para.nazwa + '</b>?';
+      hostN.innerHTML = '';
+    }
+
+    function klikRysOdwrotnie(i, el){
+      if(el.classList.contains('dopasowany')) return;
+      var szukana = runda.pary[kolejka[idx]];
+      var para = runda.pary[i];
+      if(pasuje(para, szukana.nazwa)){
+        el.classList.add('dopasowany');
+        odzew(elOdzew, '✓ Tak, to ' + szukana.nazwa + '.', 'dobrze', para.karta.cecha);
+        idx++;
+        pytajONazwe();
+      } else {
+        pomylka(para.id);
+        drgnij(el);
+        odzew(elOdzew, 'To nie ta bryła — wskazany rysunek to ' + para.nazwa + '.', 'nie',
+          podpowiedzNazwy(szukana) + ' Spróbuj jeszcze raz.');
+      }
+    }
+
+    function podpowiedzNazwy(para){
+      var c = para.karta.cecha;
+      return 'Szukanej bryły dotyczy: ' + c.charAt(0).toLowerCase() + c.slice(1);
+    }
+
+    function drgnij(el){
+      el.classList.add('drgnij');
+      setTimeout(function(){ el.classList.remove('drgnij'); }, 460);
+    }
+
+    function koniecRundy(){
+      zaliczone('m2-p' + poziom + '-' + tryb);
+      odzew(elOdzew, '🎉 Cała runda zrobiona.', 'dobrze',
+        'Bryły, które się mieszały, wrócą częściej. Weź nową rundę albo zmień poziom.');
+      $('m2-polecenie').textContent = tryb === 'rysunek' ? runda.polecenie : 'Wszystkie nazwy rozpoznane.';
+    }
+
+    function przelacz(id, przy){
+      var box = $(id);
+      box.addEventListener('click', function(ev){
+        var b = ev.target.closest ? ev.target.closest('button') : null;
+        if(!b) return;
+        var i, bb = box.querySelectorAll('button');
+        for(i=0;i<bb.length;i++) bb[i].classList.remove('akt');
+        b.classList.add('akt');
+        przy(b.getAttribute('data-v'));
+      });
+    }
+    przelacz('m2-poziom', function(v){ poziom = parseInt(v,10); nowa(); });
+    przelacz('m2-tryb', function(v){ tryb = v; nowa(); });
+    $('m2-nowa').addEventListener('click', nowa);
+    return { nowa:nowa };
+  })();
+  m2.nowa();
+
+  /* ================= MINI-LEKCJE ================= */
+  var lekcje = (function(){
+    var host = $('lekcje'), stany = [];
+    function zbuduj(){
+      host.innerHTML = ''; stany = [];
+      Z.LEKCJE.forEach(function(L, nr){
+        var karta = document.createElement('div');
+        karta.className = 'lekcja' + (postep.zrobione[L.id] ? ' gotowa' : '');
+        var h4 = document.createElement('h4'); h4.textContent = (nr+1) + '. ' + L.tytul;
+        var ws = document.createElement('p'); ws.className='wstep'; ws.textContent = L.wstep;
+        var rys = document.createElement('div'); rys.className='rysunek';
+        var pasek = document.createElement('div'); pasek.className='pasek-klatek';
+        var tekst = document.createElement('p'); tekst.className='klatka';
+        var btns = document.createElement('div'); btns.className='btns';
+        var wstecz = document.createElement('button'); wstecz.className='mini'; wstecz.textContent='wstecz';
+        var dalej = document.createElement('button'); dalej.className='mini primary'; dalej.textContent='dalej';
+        btns.appendChild(wstecz); btns.appendChild(dalej);
+        karta.appendChild(h4); karta.appendChild(ws); karta.appendChild(rys);
+        karta.appendChild(pasek); karta.appendChild(tekst); karta.appendChild(btns);
+        host.appendChild(karta);
+
+        var i = 0;
+        var opts = {
+          w:240, h:220, pad:34, extra: L.extraPkt,
+          highlight: L.klatki[0].highlight || [], arc: L.klatki[0].arc || null,
+          plane: L.klatki[0].plane || null,
+          aria: 'Mini-lekcja: ' + L.tytul
+        };
+        var h = S.draw(rys, L.model, opts);
+        L.klatki.forEach(function(){ pasek.appendChild(document.createElement('span')); });
+
+        function poka(){
+          var k = L.klatki[i];
+          opts.highlight = k.highlight || [];
+          opts.arc = k.arc || null;
+          opts.plane = k.plane || null;
+          h.render();
+          tekst.textContent = k.tekst;
+          var sp = pasek.querySelectorAll('span'), j;
+          for(j=0;j<sp.length;j++) sp[j].className = j<=i ? 'akt' : '';
+          wstecz.disabled = (i === 0);
+          dalej.textContent = (i === L.klatki.length-1) ? 'od początku' : 'dalej';
+          if(i === L.klatki.length-1){ zaliczone(L.id); karta.classList.add('gotowa'); }
+        }
+        wstecz.addEventListener('click', function(){ if(i>0){ i--; poka(); } });
+        dalej.addEventListener('click', function(){ i = (i+1) % L.klatki.length; poka(); });
+        poka();
+        stany.push({ karta:karta, reset:function(){ i=0; poka(); } });
+      });
+    }
+    zbuduj();
+    return { zbuduj:zbuduj };
+  })();
+
+  /* ================= MODUŁ 3: ZNAJDŹ KĄT ================= */
+  var m3 = (function(){
+    var host = $('z-rys'), elKrok = $('z-krok'), elOdzew = $('z-odzew'), elChipy = $('z-chipy');
+    var zad = null, krok = 0, wybrane = [], podpowiedz = 0, handle = null, opts = null, gotowe = false;
+    var pozycje = [], aktualna = 0, maleHandle = [];
+
+    function zbudujPozycje(){
+      pozycje = [];
+      Z.ZADANIA_A.forEach(function(z, i){
+        pozycje.push({ key:z.id, etykieta:'A'+(i+1), tytul:'wskaż odcinek', buduj:function(){ return z; } });
+      });
+      Z.ZADANIA.forEach(function(z){
+        pozycje.push({ key:z.id, etykieta:String(z.nr), tytul:'zbuduj kąt', buduj:function(){ return z; } });
+      });
+      pozycje.push({ key:'rozpoznaj3', etykieta:'R', tytul:'rozpoznaj kąt', buduj:budujRozpoznaj });
+      pozycje.push({ key:'ktory', etykieta:'C', tytul:'który rysunek', buduj:function(){
+        return Z.zadanieC(Z.ZADANIA[losowy(Z.ZADANIA.length)]);
+      } });
+      pozycje.push({ key:'wariant', etykieta:'🎲', tytul:'inne liczby i obrót', buduj:function(){
+        return Z.wariant(Z.SZABLONY[losowy(Z.SZABLONY.length)].bazaId);
+      } });
+    }
+
+    function budujRozpoznaj(){
+      var R = Z.ROZPOZNAJ, w = R.warianty[losowy(R.warianty.length)];
+      return {
+        id: R.id, interakcja: 'R', model: R.model, extraPkt: R.extraPkt,
+        bryla: R.bryla, dane: 'Zaznaczony kąt pokazuje łuk.', pytanie: R.pytanie,
+        odpowiedzi: R.odpowiedzi, wariant: w, temat: R.temat,
+        podpowiedzi: [
+          'Sprawdź, czym jest drugie ramię kąta: krawędzią podstawy, rzutem przekątnej na podstawę, czy odcinkiem w ścianie sąsiedniej.',
+          'Rzut przekątnej na podstawę jest cieniem tej przekątnej — pada na płaszczyznę podstawy pionowo w dół.'
+        ]
+      };
+    }
+
+    function rysujChipy(){
+      elChipy.innerHTML = '';
+      pozycje.forEach(function(p, i){
+        var b = document.createElement('button');
+        b.textContent = p.etykieta + (postep.zrobione[p.key] ? ' ✓' : '');
+        b.title = p.tytul;
+        b.className = (i === aktualna ? 'akt ' : '') + (postep.zrobione[p.key] ? 'zrobione' : '');
+        b.addEventListener('click', function(){ pokazZadanie(i); });
+        elChipy.appendChild(b);
+      });
+    }
+
+    function pokazElementy(co){
+      $('z-rys').hidden = !co.rys;
+      $('z-czworo').hidden = !co.czworo;
+      $('z-lista').hidden = !co.lista;
+      elKrok.hidden = !co.krok;
+      $('z-policz').hidden = true;
+      $('z-wartosc').hidden = true;
+      $('z-hint').hidden = !co.hint;
+      $('z-widok').hidden = !co.rys;
+    }
+
+    function pokazZadanie(i){
+      aktualna = i;
+      zad = pozycje[i].buduj();
+      rysujChipy();
+      start();
+    }
+
+    function start(){
+      krok = 0; wybrane = []; podpowiedz = 0; gotowe = false; maleHandle = [];
+      czysc(elOdzew); czysc($('z-odzew2'));
+      $('z-czworo').innerHTML = ''; $('z-lista').innerHTML = '';
+      $('z-bryla').textContent = duza(zad.bryla) + (zad.dane ? '. ' + zad.dane : '.');
+      $('z-pytanie').textContent = zad.pytanie;
+
+      if(zad.interakcja === 'C') return startC();
+      if(zad.interakcja === 'R') return startR();
+
+      pokazElementy({ rys:true, krok:true, hint:true });
+      opts = {
+        w:400, h:330, pad:36,
+        extra: zad.extraPkt,
+        pick: 'vertex',
+        onPick: onPick,
+        highlight: [],
+        wybrane: wybrane,
+        aria: 'Rysunek bryły do zadania: ' + zad.bryla
+      };
+      handle = S.draw(host, zad.model, opts);
+      if(zad.yaw) handle.rotateTo(zad.yaw, zad.pitch);
+      pokazKrok();
+    }
+
+    function duza(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
+
+    /* ---------- wspólne: polecenie i stan wskazywania ---------- */
+    function pokazKrok(jak){
+      var tresc, licznik;
+      if(zad.interakcja === 'A'){
+        licznik = 'wskaż odcinek';
+        tresc = zad.pytanie;
+        if(jak === undefined) jak = 'Stuknij po kolei dwa końce odcinka.';
+      } else {
+        if(krok >= zad.kroki.length) return;
+        var k = zad.kroki[krok];
+        licznik = 'krok ' + (krok+1) + ' z ' + zad.kroki.length;
+        tresc = k.polecenie;
+        if(jak === undefined){
+          jak = k.pick === 'edge'
+            ? 'Stuknij po kolei dwa końce tego odcinka.'
+            : 'Stuknij trzy wierzchołki — ten w środku to wierzchołek kąta.';
+        }
+      }
+      elKrok.innerHTML = '<span class="licznik">' + licznik + '</span>' + tresc +
+        '<span class="jak">' + jak + '</span>';
+      handle.render();
+    }
+
+    function onPick(hit){
+      if(gotowe) return;
+      if(zad.interakcja === 'A') return zbierzOdcinekA(hit);
+      var k = zad.kroki[krok];
+      if(k.pick === 'edge') return zbierzOdcinek(k, hit);
+      return pickWierzcholek(k, hit);
+    }
+
+    function pierwszyKoniec(id){
+      pokazKrok('Pierwszy koniec: ' + lab(id) + '. Teraz stuknij drugi (albo jeszcze raz ' + lab(id) + ', żeby cofnąć).');
+      czysc(elOdzew);
+    }
+
+    /* ---------- typ A: wskaż odcinek danego rodzaju ---------- */
+    function zbierzOdcinekA(hit){
+      var i = wybrane.indexOf(hit.id);
+      if(i >= 0){ wybrane.splice(i,1); pokazKrok(); czysc(elOdzew); return; }
+      wybrane.push(hit.id);
+      if(wybrane.length < 2){ pierwszyKoniec(hit.id); return; }
+      var para = wybrane.slice();
+      wybrane.length = 0;
+      var rodzaj = Z.opiszOdcinek(zad.model, para[0], para[1], zad.extraPkt);
+      if(rodzaj === zad.szukaneTyp){
+        gotowe = true;
+        opts.highlight = [{ seg: para, cls:'hl' }];
+        opts.pick = null;
+        handle.render();
+        zaliczone(zad.id); rysujChipy();
+        odzew(elOdzew, '✓ ' + lab(para[0]) + lab(para[1]) + ' to ' + rodzaj + '.', 'dobrze',
+          'Takich odcinków jest w tej bryle ' + zad.ok.length + ' — każdy byłby dobry.');
+        pokazKrok('Gotowe. Weź następne zadanie albo obróć bryłę i popatrz, gdzie ten odcinek jest teraz.');
+      } else {
+        pomylka(zad.id);
+        opts.highlight = [{ seg: para, cls:'hl2' }];
+        handle.render();
+        odzew(elOdzew, 'Wskazany odcinek to ' + lab(para[0]) + lab(para[1]) + ' — ' + rodzaj + ' (na niebiesko).', 'nie',
+          'A szukamy odcinka, który jest: ' + zad.szukaneTyp + '. Spróbuj jeszcze raz.');
+        setTimeout(function(){ opts.highlight = []; handle.render(); }, 2600);
+        pokazKrok();
+      }
+    }
+
+    /* ---------- typ B: odcinek dwoma końcami ---------- */
+    function zbierzOdcinek(k, hit){
+      var i = wybrane.indexOf(hit.id);
+      if(i >= 0){ wybrane.splice(i,1); pokazKrok(); czysc(elOdzew); return; }
+      wybrane.push(hit.id);
+      if(wybrane.length < 2){ pierwszyKoniec(hit.id); return; }
+      var para = wybrane.slice();
+      wybrane.length = 0;
+      if(Z.sprawdzOdcinek(k, para)){
+        opts.highlight.push({ seg: para, cls: krok === 0 ? 'hl' : 'rzut' });
+        if(zad.rysPlaszczyzna) opts.plane = zad.rysPlaszczyzna;
+        odzew(elOdzew, '✓ Dobrze: ' + lab(para[0]) + lab(para[1]) + ' — ' + Z.opiszOdcinek(zad.model, para[0], para[1], zad.extraPkt) + '.', 'dobrze');
+        krok++; podpowiedz = 0;
+        if(krok < zad.kroki.length) pokazKrok(); else skoncz();
+      } else {
+        pomylka(zad.id);
+        opts.highlight.push({ seg: para, cls:'hl2' });
+        handle.render();
+        odzew(elOdzew,
+          'Wskazany odcinek to ' + lab(para[0]) + lab(para[1]) + ' — ' + Z.opiszOdcinek(zad.model, para[0], para[1], zad.extraPkt) + ' (na niebiesko).',
+          'nie', 'A szukamy ' + zad.kroki[krok].szukamy + '. Spróbuj jeszcze raz.');
+        setTimeout(function(){
+          for(var j = opts.highlight.length - 1; j >= 0; j--){
+            if(opts.highlight[j].cls === 'hl2') opts.highlight.splice(j,1);
+          }
+          handle.render();
+        }, 2600);
+        pokazKrok();
+      }
+    }
+
+    function pickWierzcholek(k, hit){
+      var i = wybrane.indexOf(hit.id);
+      if(i >= 0){ wybrane.splice(i,1); handle.render(); pokazKrok(); return; }
+      wybrane.push(hit.id);
+      handle.render();
+      if(wybrane.length < 3){
+        pokazKrok('Zaznaczone: ' + wybrane.map(lab).join(', ') + ' — ' +
+          (wybrane.length === 1 ? 'jeszcze dwa.' : 'jeszcze jeden.') + ' Stuknięcie w zaznaczony wierzchołek cofa wybór.');
+        czysc(elOdzew);
+        return;
+      }
+      var trojka = wybrane.slice();
+      if(Z.sprawdzTrojke(zad, trojka)){
+        krok++;
+        skoncz();
+      } else {
+        pomylka(zad.id);
+        opts.arc = [{ at: trojka, cls:'arc2' }];
+        handle.render();
+        odzew(elOdzew, 'Zaznaczony kąt to ∠' + trojka.map(lab).join('') + ' — ' + opiszZlyKat(trojka) + '.', 'nie',
+          'A pytamy o ' + (zad.opisKata || 'kąt z treści zadania') + '. Wierzchołek kąta musi być w środku trójki. Zaznacz od nowa.');
+        wybrane.length = 0;
+        setTimeout(function(){ opts.arc = null; handle.render(); }, 2800);
+        pokazKrok();
+      }
+    }
+
+    function opiszZlyKat(trojka){
+      var wz = zad.kat.at;
+      if(trojka[1] !== wz[1]){
+        return 'wierzchołek tego kąta jest w ' + lab(trojka[1]) + ', a powinien być w ' + lab(wz[1]);
+      }
+      return Z.opisKata(zad.model, trojka, zad.extraPkt).replace(/^kąt między /, 'jego ramiona to ').replace(' a ', ' i ');
+    }
+
+    function skoncz(){
+      gotowe = true;
+      opts.pick = null;
+      wybrane.length = 0;
+      opts.arc = [{ at: zad.kat.at, cls:'arc' }];
+      opts.highlight = [
+        { seg:[zad.kat.at[0], zad.kat.at[1]], cls:'hl' },
+        { seg:[zad.kat.at[1], zad.kat.at[2]], cls:'rzut' }
+      ];
+      handle.render();
+      elKrok.innerHTML = '<span class="licznik">znalezione</span>Szukany kąt to ' + zad.kat.nazwa +
+        '<span class="jak">Pomarańczowa linia to szukana prosta, przerywana to drugie ramię kąta.</span>';
+      odzew(elOdzew, '✓ To ten kąt: ' + zad.kat.nazwa + '.', 'dobrze',
+        zad.klucz && zad.klucz.pokaz && !zad.policz ? 'Wynik: ' + zad.klucz.pokaz : '');
+      zaliczone(zad.id); rysujChipy();
+      if(zad.policz) pokazPolicz();
+    }
+
+    /* ---------- krok D: policz ---------- */
+    function pokazPolicz(){
+      var box = $('z-policz');
+      box.hidden = false;
+      $('z-tr-opis').textContent = zad.trojkat.opis;
+      rysujTrojkat();
+      var f = $('z-funkcje');
+      f.innerHTML = '';
+      ['sin','cos','tg'].forEach(function(nazwa){
+        var b = document.createElement('button');
+        b.textContent = nazwa + ' α';
+        b.addEventListener('click', function(){ wybierzFunkcje(nazwa, b); });
+        f.appendChild(b);
+      });
+    }
+
+    function wybierzFunkcje(nazwa, btn){
+      var ok = (nazwa === zad.policz.funkcja);
+      btn.classList.add(ok ? 'ok' : 'zle');
+      if(ok){
+        odzew($('z-odzew2'), '✓ Tak — ' + zad.policz.dlaczego, 'dobrze');
+        $('z-wartosc').hidden = false;
+        $('z-pytanie-w').innerHTML = '<b>' + zad.policz.pytanie + '</b>';
+        var w = $('z-wartosci');
+        w.innerHTML = '';
+        zad.policz.opcje.forEach(function(txt, i){
+          var b = document.createElement('button');
+          b.textContent = txt;
+          b.addEventListener('click', function(){ wybierzWartosc(i, b); });
+          w.appendChild(b);
+        });
+      } else {
+        pomylka(zad.id);
+        var t = zad.trojkat;
+        var opis = (t.przy ? t.przy.etykieta + ' leży PRZY kącie' : '') +
+                   (t.naprzeciw ? (t.przy ? ', a ' : '') + t.naprzeciw.etykieta + ' NAPRZECIW' : '') +
+                   (t.przeciwprostokatna ? ', a ' + t.przeciwprostokatna.etykieta + ' to przeciwprostokątna' : '');
+        odzew($('z-odzew2'), 'Jeszcze nie ' + nazwa + '. ' + (opis ? opis + '.' : ''), 'nie',
+          'sin = naprzeciw / przeciwprostokątna, cos = przy / przeciwprostokątna, tg = naprzeciw / przy.');
+        setTimeout(function(){ btn.classList.remove('zle'); }, 900);
+      }
+    }
+
+    function wybierzWartosc(i, btn){
+      if(i === zad.policz.ok){
+        btn.classList.add('ok');
+        odzew($('z-odzew2'), '🎯 Dokładnie: ' + zad.klucz.pokaz + '.', 'dobrze', zad.trojkat.wynik);
+        zaliczone(zad.id + '-policz');
+      } else {
+        pomylka(zad.id);
+        btn.classList.add('zle');
+        odzew($('z-odzew2'), 'Jeszcze nie ta wartość.', 'nie', zad.trojkat.wynik.replace(/, więc.*$/,'') + ' — policz jeszcze raz.');
+        setTimeout(function(){ btn.classList.remove('zle'); }, 900);
+      }
+    }
+
+    function rysujTrojkat(){
+      var t = zad.trojkat, NS='http://www.w3.org/2000/svg';
+      var svg = $('z-trojkat');
+      while(svg.firstChild) svg.removeChild(svg.firstChild);
+      var A = {x:30, y:160}, C = {x:290, y:160}, C1 = {x:290, y:40};
+      function dodaj(tag, at){
+        var e = document.createElementNS(NS, tag), k;
+        for(k in at) if(at.hasOwnProperty(k)) e.setAttribute(k, at[k]);
+        svg.appendChild(e); return e;
+      }
+      dodaj('path', { d:'M'+A.x+' '+A.y+' L'+C.x+' '+C.y+' L'+C1.x+' '+C1.y+' Z', class:'tr-linia' });
+      dodaj('path', { d:'M'+(C.x-16)+' '+C.y+' L'+(C.x-16)+' '+(C.y-16)+' L'+C.x+' '+(C.y-16), class:'tr-prosty' });
+      dodaj('path', { d:'M'+(A.x+40)+' '+A.y+' A 40 40 0 0 0 '+(A.x+36.9)+' '+(A.y-15.4), class:'tr-kat' });
+      var txt = dodaj('text', { x:A.x+46, y:A.y-10, class:'tr-lab' }); txt.textContent='α';
+      if(t.przy){ var e1 = dodaj('text', { x:(A.x+C.x)/2, y:C.y+22, class:'tr-lab', 'text-anchor':'middle' });
+        e1.textContent = t.przy.etykieta + ' = ' + t.przy.wzor; }
+      if(t.naprzeciw){ var e2 = dodaj('text', { x:C.x-6, y:(C.y+C1.y)/2, class:'tr-lab', 'text-anchor':'end' });
+        e2.textContent = t.naprzeciw.etykieta + ' = ' + t.naprzeciw.wzor; }
+      if(t.przeciwprostokatna){ var e3 = dodaj('text', { x:(A.x+C1.x)/2 - 10, y:(A.y+C1.y)/2 - 12, class:'tr-lab', 'text-anchor':'middle' });
+        e3.textContent = t.przeciwprostokatna.etykieta + ' = ' + t.przeciwprostokatna.wzor; }
+    }
+
+    /* ---------- typ R: rozpoznaj zaznaczony kąt ---------- */
+    function startR(){
+      pokazElementy({ rys:true, lista:true, krok:false, hint:true });
+      var w = zad.wariant;
+      opts = {
+        w:400, h:330, pad:36, extra: zad.extraPkt,
+        highlight: w.hl.map(function(s){ return { seg:s, cls:'hl' }; })
+          .concat((w.hlRzut||[]).map(function(s){ return { seg:s, cls:'rzut' }; })),
+        arc: [{ at: w.at, cls:'arc' }],
+        aria: 'Graniastosłup z zaznaczonym kątem'
+      };
+      handle = S.draw(host, zad.model, opts);
+      var lista = $('z-lista');
+      zad.odpowiedzi.forEach(function(o){
+        var b = document.createElement('button');
+        b.textContent = o.tekst;
+        b.addEventListener('click', function(){ odpowiedzR(o, b); });
+        lista.appendChild(b);
+      });
+    }
+
+    function odpowiedzR(o, btn){
+      if(gotowe) return;
+      var w = zad.wariant;
+      if(w.ok.indexOf(o.id) >= 0){
+        gotowe = true;
+        btn.classList.add('ok');
+        zaliczone(zad.id); rysujChipy();
+        odzew(elOdzew, '✓ Tak. To ' + w.opis + '.', 'dobrze',
+          w.wyjasnienie + (w.ok.length > 1 ? '' : ''));
+      } else {
+        pomylka(zad.id);
+        btn.classList.add('zle');
+        odzew(elOdzew, 'Jeszcze nie. Zaznaczony kąt to ' + w.opis + '.', 'nie',
+          w.wyjasnienie + ' Spróbuj jeszcze raz.');
+        setTimeout(function(){ btn.classList.remove('zle'); }, 1200);
+      }
+    }
+
+    /* ---------- typ C: który rysunek ---------- */
+    function startC(){
+      pokazElementy({ czworo:true, krok:false, hint:true });
+      var box = $('z-czworo');
+      zad.rysunki.forEach(function(r, i){
+        var kaf = document.createElement('div');
+        kaf.className = 'wybor-rys';
+        var lit = document.createElement('div'); lit.className='lit'; lit.textContent = 'ABCD'.charAt(i);
+        var rys = document.createElement('div');
+        kaf.appendChild(lit); kaf.appendChild(rys);
+        box.appendChild(kaf);
+        var h = S.draw(rys, zad.model, {
+          w:200, h:180, pad:30, extra: zad.extraPkt,
+          yaw: zad.yaw, pitch: zad.pitch,
+          highlight: [{ seg:[r.at[1], r.at[0]], cls:'hl' }, { seg:[r.at[1], r.at[2]], cls:'rzut' }],
+          arc: [{ at: r.at, cls:'arc' }],
+          onTap: function(){ odpowiedzC(r, kaf); },
+          aria: 'Rysunek ' + 'ABCD'.charAt(i) + ' z zaznaczonym kątem'
+        });
+        maleHandle.push(h);
+        kaf.addEventListener('click', function(){ odpowiedzC(r, kaf); });
+      });
+    }
+
+    function odpowiedzC(r, kaf){
+      if(gotowe) return;
+      if(r.poprawny){
+        gotowe = true;
+        kaf.classList.add('ok');
+        zaliczone(zad.id); rysujChipy();
+        odzew(elOdzew, '✓ Tak — tu zaznaczono ' + zad.rysunki.filter(function(x){return x.poprawny;})[0].opis + '.', 'dobrze',
+          'Ramiona kąta: pomarańczowa prosta i jej drugie ramię (przerywane).');
+      } else {
+        pomylka(zad.bazaId || zad.id);
+        kaf.classList.add('zle');
+        odzew(elOdzew, 'Na tym rysunku zaznaczono co innego: ' + r.opis + '.', 'nie',
+          'A pytamy o ' + zad.pytanie.replace(/^Na którym rysunku zaznaczono /,'').replace(/\?$/,'') + '. Spróbuj jeszcze raz.');
+        setTimeout(function(){ kaf.classList.remove('zle'); }, 1400);
+      }
+    }
+
+    /* ---------- przyciski ---------- */
+    $('z-hint').addEventListener('click', function(){
+      if(!zad.podpowiedzi || !zad.podpowiedzi.length) return;
+      if(gotowe){ odzew(elOdzew, 'To zadanie jest już zrobione — weź następne.', 'info'); return; }
+      var h = zad.podpowiedzi[Math.min(podpowiedz, zad.podpowiedzi.length-1)];
+      odzew(elOdzew, '💡 ' + h, 'info', podpowiedz === 0 ? 'Jeśli to mało, stuknij podpowiedź jeszcze raz.' : '');
+      if(podpowiedz === 1 && zad.interakcja === 'B' && zad.kat && krok < 2){
+        opts.highlight = [{ seg:[zad.kat.at[1], zad.kat.at[2]], cls:'rzut' }];
+        handle.render();
+      }
+      podpowiedz++;
+    });
+    $('z-widok').addEventListener('click', function(){
+      if(handle && !$('z-rys').hidden) handle.reset();
+      maleHandle.forEach(function(h){ h.reset(); });
+    });
+    $('z-restart').addEventListener('click', function(){ start(); });
+    $('z-dalej').addEventListener('click', function(){ pokazZadanie((aktualna + 1) % pozycje.length); });
+
+    zbudujPozycje();
+    pokazZadanie(0);
+    return { odswiez:function(){ zbudujPozycje(); pokazZadanie(0); } };
+  })();
+
+  /* ================= MODUŁ 4: QUIZ ================= */
+  var m4 = (function(){
+    var pytania = [], i = 0, punkty = 0, zle = [], pierwszaProba = true;
+
+    function rekord(){
+      $('q-rekord').textContent = postep.quiz
+        ? 'Twój najlepszy wynik: ' + postep.quiz + '/10.'
+        : 'Jeszcze nie było podejścia.';
+    }
+
+    function startuj(){
+      pytania = Z.ulozQuiz(10);
+      i = 0; punkty = 0; zle = [];
+      $('q-start').hidden = true; $('q-koniec').hidden = true; $('q-gra').hidden = false;
+      pokaz();
+    }
+
+    function pokaz(){
+      czysc($('q-odzew'));
+      $('q-dalej').hidden = true;
+      pierwszaProba = true;
+      var p = pytania[i];
+      $('q-pasek').style.width = Math.round(i/pytania.length*100) + '%';
+      $('q-licznik').textContent = 'pytanie ' + (i+1) + ' z ' + pytania.length;
+      $('q-tresc').textContent = p.tresc;
+      var box = $('q-odpowiedzi');
+      box.innerHTML = '';
+      p.opcje.forEach(function(txt, j){
+        var b = document.createElement('button');
+        b.innerHTML = '<b>' + 'ABCD'.charAt(j) + '.</b> ' + txt;
+        b.addEventListener('click', function(){ odpowiedz(j, b); });
+        box.appendChild(b);
+      });
+    }
+
+    function odpowiedz(j, btn){
+      var p = pytania[i];
+      var przyciski = $('q-odpowiedzi').querySelectorAll('button'), k;
+      if(btn.disabled) return;
+      if(j === p.ok){
+        btn.classList.add('ok');
+        if(pierwszaProba) punkty++;
+        odzew($('q-odzew'), pierwszaProba ? '✓ Dobrze.' : '✓ Teraz dobrze.', 'dobrze', p.wyjasnienie);
+        for(k=0;k<przyciski.length;k++) przyciski[k].disabled = true;
+        $('q-dalej').hidden = false;
+      } else {
+        btn.classList.add('zle');
+        btn.disabled = true;
+        pierwszaProba = false;
+        if(zle.indexOf(p.temat) < 0) zle.push(p.temat);
+        odzew($('q-odzew'), 'Jeszcze nie ta odpowiedź.', 'nie', 'Spróbuj jeszcze raz — zostały trzy możliwości.');
+        var ileZlych = 0;
+        for(k=0;k<przyciski.length;k++) if(przyciski[k].disabled) ileZlych++;
+        if(ileZlych >= 3){
+          przyciski[p.ok].classList.add('ok');
+          for(k=0;k<przyciski.length;k++) przyciski[k].disabled = true;
+          odzew($('q-odzew'), 'Poprawna odpowiedź: ' + p.opcje[p.ok] + '.', 'info', p.wyjasnienie);
+          $('q-dalej').hidden = false;
+        }
+      }
+    }
+
+    function dalej(){
+      i++;
+      if(i < pytania.length) pokaz(); else koniec();
+    }
+
+    function koniec(){
+      $('q-pasek').style.width = '100%';
+      $('q-gra').hidden = true; $('q-koniec').hidden = false;
+      $('q-wynik').textContent = punkty + ' / ' + pytania.length;
+      $('q-wynik').title = 'liczone są pierwsze odpowiedzi';
+      var kom;
+      if(punkty === pytania.length) kom = 'Komplet. Stereometria na maturze Ci nie ucieknie.';
+      else if(punkty >= 8) kom = 'Bardzo dobrze — zostały drobiazgi.';
+      else if(punkty >= 5) kom = 'Jest podstawa. Przejdź jeszcze raz tematy z listy poniżej.';
+      else kom = 'Spokojnie — wróć do mini-lekcji w module 3 i zrób po jednym zadaniu z każdego typu.';
+      $('q-komentarz').innerHTML = kom + ' <span class="note">(liczone są pierwsze odpowiedzi — poprawianie nic nie psuje)</span>';
+      var box = $('q-do-powtorki');
+      if(zle.length){
+        var html = '<p><b>Do powtórki:</b></p><ul class="tematy">';
+        zle.forEach(function(t){ html += '<li>' + t + '</li>'; });
+        box.innerHTML = html + '</ul>';
+      } else {
+        box.innerHTML = '<p class="note">Nie ma czego powtarzać — każde pytanie od pierwszego strzału.</p>';
+      }
+      if(postep.quiz === null || punkty > postep.quiz){ postep.quiz = punkty; zapisz(); }
+      rekord();
+    }
+
+    $('q-startuj').addEventListener('click', startuj);
+    $('q-jeszcze').addEventListener('click', startuj);
+    $('q-dalej').addEventListener('click', dalej);
+    rekord();
+    return { reset:function(){
+      $('q-gra').hidden = true; $('q-koniec').hidden = true; $('q-start').hidden = false; rekord();
+    } };
+  })();
+
+  /* ================= zacznij od nowa ================= */
+  $('zeruj').addEventListener('click', function(){
+    try{ localStorage.removeItem(KLUCZ); }catch(e){}
+    postep.pomylki = {}; postep.zrobione = {}; postep.quiz = null;
+    m2.nowa();
+    lekcje.zbuduj();
+    m3.odswiez();
+    m4.reset();
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+})();
+</script>
+</body>
+</html>

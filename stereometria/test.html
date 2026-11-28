@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stereometria — test</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif; margin:0; padding:16px; background:#f6f1e6; color:#1c2620;}
+h1{font-size:1.3rem; margin:0 0 10px;}
+#werdykt{font-weight:700; font-size:1.1rem; padding:12px 14px; border-radius:10px; margin-bottom:14px; border:2px solid;}
+#werdykt.pass{background:#e1f3e8; border-color:#2f8f5b; color:#1d6b40;}
+#werdykt.fail{background:#fbe6e1; border-color:#c1432f; color:#8f2718;}
+ol{padding-left:22px; margin:0;}
+li{margin-bottom:3px;}
+li.zle{color:#8f2718; font-weight:700;}
+li .info{display:block; color:#5c6a60; font-weight:400;}
+#rysunki{display:grid; gap:6px; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); margin-top:18px;}
+#rysunki > div{background:#fff; border:1px solid #ddd5bf; border-radius:8px; padding:2px;}
+svg{display:block; width:100%; height:auto;}
+.edge{stroke:#1c2620; stroke-width:1.8; fill:none;}
+.hidden-edge{stroke-dasharray:6 5;}
+.vtx{fill:#1c2620;} .vlab{font-weight:700; font-family:sans-serif; text-anchor:middle;}
+.plane{fill:#dcece2; stroke:#bcdac8;} .hl{stroke:#c96a1f; stroke-width:3; fill:none;}
+.rzut{stroke:#c96a1f; stroke-dasharray:5 4; fill:none;} .arc{stroke:#c1432f; stroke-width:2.5; fill:none;}
+.arc2{stroke:#3d6fa3; fill:none;} .sel{fill:none; stroke:#2f6b52; stroke-width:3;}
+.leader{stroke:#5c6a60;} .hit-seg{stroke:transparent; stroke-width:22; fill:none;} .hit-vtx{fill:transparent;}
+</style>
+<script>
+/* Łapiemy błędy ZANIM wczytają się skrypty strony — werdykt ma obejmować
+   także „brak błędów w konsoli”, nie tylko zgodność kluczy. */
+window.__bledyKonsoli = [];
+window.addEventListener('error', function(e){
+  window.__bledyKonsoli.push('window.onerror: ' + (e.message || e.error));
+});
+window.addEventListener('unhandledrejection', function(e){
+  window.__bledyKonsoli.push('odrzucona obietnica: ' + e.reason);
+});
+(function(){
+  var orig = console.error, origW = console.warn;
+  console.error = function(){ window.__bledyKonsoli.push('console.error: ' + Array.prototype.join.call(arguments,' ')); orig.apply(console, arguments); };
+  console.warn = function(){ window.__bledyKonsoli.push('console.warn: ' + Array.prototype.join.call(arguments,' ')); origW.apply(console, arguments); };
+})();
+</script>
+</head>
+<body>
+<h1>Stereometria — test kluczy odpowiedzi i rysunków</h1>
+<div id="werdykt">liczę…</div>
+<ol id="lista"></ol>
+<h2 style="font-size:1rem">Wszystkie rysunki (render na żywo, w tym obroty)</h2>
+<div id="rysunki"></div>
+
+<script src="solids.js"></script>
+<script src="zadania.js"></script>
+<script src="test.js"></script>
+<script>
+(function(){
+  var S = Stereo.Solids, Z = Stereo.Zadania;
+  var wynik = Stereo.Test.run();
+  var lista = document.getElementById('lista');
+  wynik.wyniki.forEach(function(w){
+    var li = document.createElement('li');
+    li.className = w.ok ? '' : 'zle';
+    li.textContent = (w.ok ? 'ok — ' : 'BŁĄD — ') + w.nazwa;
+    if(w.info){ var s = document.createElement('span'); s.className='info'; s.textContent = '→ ' + w.info; li.appendChild(s); }
+    lista.appendChild(li);
+  });
+
+  /* ---- render wszystkiego: bryły, zadania, warianty, w kilku obrotach ---- */
+  var host = document.getElementById('rysunki'), ileRys = 0;
+  function pole(tytul){
+    var d = document.createElement('div');
+    var t = document.createElement('div');
+    t.style.font = '600 11px sans-serif'; t.textContent = tytul;
+    d.appendChild(t); host.appendChild(d);
+    var r = document.createElement('div'); d.appendChild(r);
+    ileRys++;
+    return r;
+  }
+  function obroc(h){
+    [[-22,14],[40,30],[-120,-25],[170,55],[90,8]].forEach(function(v){ h.rotateTo(v[0], v[1]); });
+    h.reset();
+  }
+
+  Z.KATALOG.forEach(function(k){
+    var h = S.draw(pole(k.nazwa), Z.bryla(k), { w:150, h:150, pad: k.obrotowa?10:24, labels: !k.obrotowa });
+    obroc(h);
+  });
+
+  Z.ZADANIA.forEach(function(zad){
+    var h = S.draw(pole('zad. ' + zad.nr + ' ' + zad.kat.nazwa), zad.model, {
+      w:160, h:150, pad:26, extra: zad.extraPkt,
+      segments: Z.odcinkiDoWskazania(zad.model, zad.extraPkt),
+      pick:'both', onPick:function(){},
+      highlight:[{seg:[zad.kat.at[0], zad.kat.at[1]], cls:'hl'}, {seg:[zad.kat.at[1], zad.kat.at[2]], cls:'rzut'}],
+      arc:[{at: zad.kat.at, cls:'arc'}],
+      wybrane:[zad.kat.at[1]]
+    });
+    obroc(h);
+  });
+
+  Z.ROZPOZNAJ.warianty.forEach(function(w, i){
+    var h = S.draw(pole('rozpoznaj ' + (i+1)), Z.ROZPOZNAJ.model, {
+      w:160, h:150, pad:26, extra: Z.ROZPOZNAJ.extraPkt,
+      highlight: w.hl.map(function(s){ return {seg:s, cls:'hl'}; })
+        .concat((w.hlRzut||[]).map(function(s){ return {seg:s, cls:'rzut'}; })),
+      arc:[{at:w.at, cls:'arc'}]
+    });
+    obroc(h);
+  });
+
+  var i, w;
+  for(i=0;i<Z.SZABLONY.length;i++){
+    for(var j=0;j<3;j++){
+      w = Z.wariant(Z.SZABLONY[i].bazaId);
+      S.draw(pole('wariant ' + w.bazaId), w.model, {
+        w:160, h:150, pad:26, extra:w.extraPkt, yaw:w.yaw, pitch:w.pitch,
+        segments: Z.odcinkiDoWskazania(w.model, w.extraPkt), pick:'both', onPick:function(){},
+        arc:[{at:w.kat.at, cls:'arc'}]
+      });
+    }
+  }
+
+  /* zadania typu A */
+  Z.ZADANIA_A.forEach(function(zad){
+    var h = S.draw(pole(zad.id + ' ' + zad.szukaneTyp.slice(0,14)), zad.model, {
+      w:160, h:150, pad:26, pick:'vertex', onPick:function(){},
+      highlight:[{seg:zad.ok[0], cls:'hl'}]
+    });
+    obroc(h);
+  });
+
+  /* mini-lekcje: każda klatka osobno */
+  Z.LEKCJE.forEach(function(L, nr){
+    L.klatki.forEach(function(k, i){
+      var h = S.draw(pole('lekcja ' + (nr+1) + ', klatka ' + (i+1)), L.model, {
+        w:160, h:150, pad:28, extra:L.extraPkt,
+        highlight:k.highlight || [], arc:k.arc || null, plane:k.plane || null
+      });
+      if(i === L.klatki.length-1) obroc(h);
+    });
+  });
+
+  /* zadania typu C: cztery rysunki na zadanie */
+  Z.ZADANIA.forEach(function(zad){
+    var c = Z.zadanieC(zad);
+    c.rysunki.forEach(function(r, i){
+      S.draw(pole(zad.id + '-C ' + 'ABCD'[i] + (r.poprawny ? ' ✔' : '')), c.model, {
+        w:160, h:150, pad:26, extra:c.extraPkt, yaw:c.yaw, pitch:c.pitch,
+        highlight:[{seg:[r.at[1],r.at[0]], cls:'hl'},{seg:[r.at[1],r.at[2]], cls:'rzut'}],
+        arc:[{at:r.at, cls:'arc'}]
+      });
+    });
+  });
+
+  /* runda dopasowywania — wszystkie poziomy */
+  [1,2,3].forEach(function(p){
+    var runda = Z.ulozRunde(p, 6, {});
+    runda.pary.forEach(function(para){
+      S.draw(pole('poziom ' + p), Z.bryla(para.karta, para.args), {
+        w:150, h:150, pad: para.karta.obrotowa?10:24, labels:false, rotate:false,
+        yaw: para.yaw === null ? undefined : para.yaw,
+        pitch: para.pitch === null ? undefined : para.pitch,
+        onTap:function(){}
+      });
+    });
+  });
+
+  /* werdykt dopisujemy na końcu, już po renderze — żeby objął błędy rysowania */
+  setTimeout(function(){
+    var bledy = wynik.bledy.length, konsola = window.__bledyKonsoli;
+    var el = document.getElementById('werdykt');
+    var ok = bledy === 0 && konsola.length === 0;
+    el.className = ok ? 'pass' : 'fail';
+    el.textContent = (ok ? 'PASS' : 'BŁĄD') + ': ' +
+      (wynik.ile - bledy) + '/' + wynik.ile + ' sprawdzeń, ' +
+      ileRys + ' rysunków wyrenderowanych, ' +
+      (konsola.length ? 'błędy konsoli: ' + konsola.join(' | ') : 'brak błędów w konsoli');
+    document.title = (ok ? 'PASS' : 'BŁĄD') + ' — Stereometria test';
+  }, 0);
+})();
+</script>
+</body>
+</html>
