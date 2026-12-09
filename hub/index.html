@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hub — personal home-server dashboard</title>
+  <meta name="description" content="hub is a private, single-user dashboard running on a home server. It shows one person's own calendar, tasks, training log and household devices on one screen.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mikub97.github.io/hub/">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <span class="brand">hub</span>
+    <ul>
+      <li><a href="prywatnosc.html">Privacy policy</a></li>
+      <li><a href="/">Michał Weiss</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="container">
+
+  <h1>hub</h1>
+
+  <p class="lead">
+    <strong>hub</strong> is a personal dashboard that runs on a small home server
+    in my flat. It is written and maintained by me, for me. There is no public
+    version, no sign-up, and no other users: a single installation serving a
+    single household over a private network.
+  </p>
+
+  <h2>What it does</h2>
+  <p>
+    hub puts on one screen the things I would otherwise check in five different
+    apps:
+  </p>
+  <ul>
+    <li><strong>Agenda</strong> — what is happening today and over the coming week, read from my own Google Calendar and my own task list.</li>
+    <li><strong>Training log</strong> — climbing and capoeira sessions, planned and recorded; sessions are written to a dedicated calendar of mine so that the plan and the calendar do not drift apart.</li>
+    <li><strong>Tutoring</strong> — lessons I teach, taken from my calendar, with the monthly gross and net amounts calculated from them.</li>
+    <li><strong>Household</strong> — an alarm clock, lights, audio, and a bedside touch panel.</li>
+    <li><strong>Language learning</strong> — my own Portuguese flashcards.</li>
+  </ul>
+
+  <h2>Why it needs Google Calendar access</h2>
+  <p>
+    The calendar is the main record of when things actually happen. hub reads it
+    to show the agenda and to count trainings and lessons, and it writes back the
+    training sessions it plans — so that moving an event in Google moves the plan,
+    and deleting one means the session did not take place. Events I enter by hand
+    are left alone.
+  </p>
+  <p>
+    hub requests a single Google scope,
+    <code>https://www.googleapis.com/auth/calendar</code>, for one account: mine.
+    How that data is handled is described in the
+    <a href="prywatnosc.html">privacy policy</a>.
+  </p>
+
+  <h2>Where it runs</h2>
+  <p>
+    On an old laptop at home. It is reachable only over my own private network —
+    it is not exposed to the public internet, and nobody else has an account on it.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    <a href="mailto:michal.weiss@psych.edu.pl">michal.weiss@psych.edu.pl</a>
+  </p>
+
+</main>
+
+</body>
+</html>

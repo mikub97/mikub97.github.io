@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hub — privacy policy</title>
+  <meta name="description" content="Privacy policy for hub, a private single-user home-server dashboard. Explains what Google data it uses, where that data is stored, and that it is never shared.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mikub97.github.io/hub/prywatnosc.html">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <span class="brand">hub</span>
+    <ul>
+      <li><a href="./">hub</a></li>
+      <li><a href="/">Michał Weiss</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="container">
+
+  <h1>Privacy policy</h1>
+  <p class="sub">Last updated: 9 December 2026</p>
+
+  <p class="lead">
+    <strong>hub</strong> is a personal dashboard running on a home server in my
+    flat. It has exactly one user — me, its author. It is not offered as a service
+    to anyone else, has no sign-up, and collects nothing from visitors to this page.
+  </p>
+
+  <h2>Who is responsible</h2>
+  <p>
+    Michał Weiss, the author and sole operator of hub.
+    Contact: <a href="mailto:michal.weiss@psych.edu.pl">michal.weiss@psych.edu.pl</a>.
+  </p>
+
+  <h2>What Google data hub uses</h2>
+  <p>
+    hub asks for one Google scope:
+  </p>
+  <ul>
+    <li><code>https://www.googleapis.com/auth/calendar</code> — read and write access to the calendars of the one Google account that authorises it (mine).</li>
+  </ul>
+  <p>
+    It uses that access to read upcoming events, so it can show today's and this
+    week's agenda and count training sessions and lessons, and to create, update
+    and delete the training events that hub itself created. Events hub did not
+    create are read but never modified or deleted.
+  </p>
+  <p>
+    hub requests no other Google scope. It does not access Gmail, Drive, Contacts,
+    Photos, or any other Google service.
+  </p>
+
+  <h2>Where the data is stored</h2>
+  <p>
+    On the home server itself and nowhere else:
+  </p>
+  <ul>
+    <li>The OAuth access and refresh tokens are stored in a file on that machine, readable only by the account that runs hub.</li>
+    <li>A local SQLite database (<code>data/gcal.db</code>) holds the mapping between hub's own records and the calendar events it created.</li>
+    <li>The agenda shown on screen is held in memory and refreshed periodically; it is not written to disk.</li>
+  </ul>
+  <p>
+    The server is reachable only over my own private network. It is not published
+    to the public internet.
+  </p>
+
+  <h2>Who the data is shared with</h2>
+  <p>
+    Nobody. Calendar data is not sent to any third party, not used for
+    advertising, not used to train any model, not sold, and not transferred.
+    The only network traffic involving it is between the home server and Google's
+    own API.
+  </p>
+
+  <h2>How long it is kept</h2>
+  <p>
+    The local mapping database is kept as long as hub is in use. Access can be
+    withdrawn at any time by removing hub from
+    <a href="https://myaccount.google.com/permissions">Google account permissions</a>;
+    deleting the token file and the local database removes everything hub holds.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    If hub's use of Google data changes, this page will be updated and the date
+    above changed with it.
+  </p>
+
+</main>
+
+</body>
+</html>
