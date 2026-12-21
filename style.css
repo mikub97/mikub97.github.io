@@ -212,7 +212,8 @@ html:not(.js) .home .switch { display: none; }   /* bez JS oba tryby są widoczn
 .home .top-link .pl-note { font-weight: 400; opacity: .8; margin-left: 4px; }
 
 /* --- tryb rodzica: wstęp ---------------------------------------------- */
-.home .intro { background: var(--sky-bg); }
+/* Tło pod kolor nieba ze zdjęcia: błękit u góry przechodzi w chmury. */
+.home .intro { background: linear-gradient(180deg, #b7c9e8 0%, #d9dff0 60%, #e9e8f2 100%); }
 .home .intro .wrap {
   display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; padding-top: 56px; padding-bottom: 48px;
 }
