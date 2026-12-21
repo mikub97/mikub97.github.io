@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs Python online dla nastolatków: od pierwszej linijki do własnej gry | Michał Weiss</title>
+<meta name="description" content="Kurs online w małych grupach: młodzież 13–17 lat uczy się Pythona od zera i pisze własną grę 2D. 8 spotkań po 1,5 h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1b2b;--ink-2:#1c3247;--muted:#3d4b58;--muted-warm:#5b5648;--sky-bg:#e3f1f8;--sand:#f6f3ee;--peach:#fff4ec;--line-warm:#c9c0ab;--brand:#17627c;--brand-dark:#0f2f3d;--brand-soft:#c4dbe5;--cta:#c9470b;--orange:#fe6015;--sky:#7fb9d4;--radius:20px}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{overflow-x:hidden}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
+a{color:var(--brand)}a:hover{color:#0f4457}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:var(--ink);color:#fff;padding:.5rem .75rem;border-radius:.5rem;z-index:20}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+/* nagłówek */
+.top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;min-height:68px}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+.switch{display:flex;gap:4px;background:var(--ink-2);border-radius:999px;padding:4px}
+.switch button{border:0;border-radius:999px;min-height:40px;padding:0 16px;font:600 15px Inter,sans-serif;background:transparent;color:#fff;cursor:pointer}
+.switch button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.back{color:#fff;font-weight:600;font-size:14px;text-decoration:none;border:1px solid #4a6378;border-radius:6px;padding:4px 10px}
+/* hero */
+.hero{background:var(--sky-bg)}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 16px}
+.hero p.lead{font-size:19px;margin:0 0 20px;max-width:32em;color:#23384b}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.facts li{background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn-cta{background:var(--cta);color:#fff}.btn-cta:hover{background:#a93c09;color:#fff}
+.btn-brand{background:var(--brand);color:#fff}.btn-brand:hover{background:#0f4457;color:#fff}
+/* okienko kodu przy animacji */
+.scene{position:relative}
+.code{position:relative;margin:14px 0 0 auto;width:88%;background:#0d1720;color:#d6e2ea;border-radius:14px;border:2px solid var(--ink);box-shadow:0 10px 24px rgba(11,27,43,.25);font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden}
+.code .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#1c3247;font-family:Inter,sans-serif;font-size:12px;color:#c4dbe5}
+.code .bar i{width:10px;height:10px;border-radius:50%;background:#fe6015}.code .bar i+i{background:#ffc928}.code .bar i+i+i{background:#3fae5a;margin-right:6px}
+.code pre{margin:0;padding:12px 14px;white-space:pre;overflow-x:auto}
+.code .ln{display:block;opacity:.25;animation:typeIn 9s steps(1) infinite}
+.code .ln:nth-child(2){animation-delay:.6s}.code .ln:nth-child(3){animation-delay:1.2s}.code .ln:nth-child(4){animation-delay:1.8s}.code .ln:nth-child(5){animation-delay:2.4s}.code .ln:nth-child(6){animation-delay:3s}.code .ln:nth-child(7){animation-delay:3.6s}.code .ln:nth-child(8){animation-delay:4.2s}.code .ln:nth-child(9){animation-delay:4.8s}.code .ln:nth-child(10){animation-delay:5.4s}
+.k{color:#ff9e64}.f{color:#7fd1ff}.s{color:#a5e07a}.c{color:#7d8b97}.n{color:#ffc928}
+@keyframes typeIn{0%{opacity:.25}5%,90%{opacity:1}100%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.code .ln{animation:none;opacity:1}}
+/* sekcje */
+section.block{padding-top:56px;padding-bottom:56px}
+.sand{background:var(--sand)}
+h2.sec{font-size:34px;font-weight:800;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:46em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.hero .wrap>*,.two>*,.grid2>*,.grid3>*{min-width:0} /* <pre> z kodem nie rozpycha kolumny na telefonie */
+.video{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:2px solid var(--ink)}
+.video button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.video img{width:100%;height:100%;object-fit:cover;display:block}
+.video .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:54px;border-radius:14px;background:var(--cta);display:grid;place-items:center}
+.video .play::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:5px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:14px;color:var(--muted);margin-top:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.box{border:2px solid var(--ink);border-radius:var(--radius);padding:24px;background:#fff}
+.grid2>.box:last-child:nth-child(odd){grid-column:1/-1}
+.box h3{font-size:22px;margin:0 0 8px}.box p{margin:0;color:var(--muted)}
+.ticks{list-style:none;margin:0;padding:0}.ticks li{display:flex;gap:12px;margin-bottom:10px}
+.ticks li::before{content:"✓";color:var(--cta);font-weight:800;flex:none}
+table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line-warm);vertical-align:top}
+th{background:var(--ink);color:#fff;font-weight:600}tr:last-child td{border-bottom:0}
+td:first-child{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;width:56px}
+.start{background:var(--peach);border-radius:16px;padding:24px}
+.school-hero{background:var(--brand-dark);color:#fff}
+.school-hero .wrap{padding-top:48px;padding-bottom:48px}
+.school-hero h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;margin:0 0 12px}
+.school-hero p{font-size:18px;margin:0;max-width:40em;color:var(--brand-soft)}
+details{border-bottom:1px solid var(--line-warm);padding:14px 0}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+details p{margin:8px 0 0;color:var(--muted)}
+.cta-band{background:var(--ink);color:#fff;text-align:center}
+.cta-band .wrap{padding-top:56px;padding-bottom:56px}
+.cta-band h2{font-size:34px;margin:0 0 12px}.cta-band p{color:#c4d0da;margin:0 0 24px}
+footer{background:var(--ink);color:#c4d0da;border-top:1px solid var(--ink-2)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;padding-bottom:24px;font-size:14px}
+footer a{color:#fff}
+@media (max-width:760px){
+ .stage{height:220px}
+ .hero .wrap,.two,.grid3,.grid2{grid-template-columns:1fr}
+ .top{position:static}.top .wrap{padding-top:10px;padding-bottom:12px}
+ .switch{order:3;width:100%}.switch button{flex:1;padding:0 8px;font-size:14px}
+ th,td{padding:10px}
+}
+/* python */
+.crs{display:block;text-decoration:none;color:var(--ink)}.crs:hover{background:var(--sky-bg);color:var(--ink)}.crs h3::after{content:" →"}
+#inne-kursy .grid2>.box:last-child:nth-child(odd){grid-column:auto}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--sand);padding:1px 5px;border-radius:4px}
+.code code,.term pre{background:none;padding:0}
+.scene .code{margin:0;width:100%}
+.term{margin:14px 0 0 auto;width:70%;background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.term .bar{background:var(--sand);padding:6px 12px;font:600 12px Inter,sans-serif;color:var(--muted)}
+.term pre{margin:0;padding:10px 14px}
+.term .o{display:block;opacity:0;animation:9s steps(1) infinite}
+.term .o:nth-child(1){animation-name:o1}@keyframes o1{0%,30%{opacity:0}31%,97%{opacity:1}100%{opacity:0}}
+.term .o:nth-child(2){animation-name:o2}@keyframes o2{0%,40%{opacity:0}41%,97%{opacity:1}100%{opacity:0}}
+.term .o:nth-child(3){animation-name:o3}@keyframes o3{0%,50%{opacity:0}51%,97%{opacity:1}100%{opacity:0}}
+.term .o:nth-child(4){animation-name:o4}@keyframes o4{0%,60%{opacity:0}61%,97%{opacity:1}100%{opacity:0}}
+.term .o:nth-child(5){animation-name:o5}@keyframes o5{0%,70%{opacity:0}71%,97%{opacity:1}100%{opacity:0}}
+.term .o:nth-child(6){animation-name:o6}@keyframes o6{0%,80%{opacity:0}81%,97%{opacity:1}100%{opacity:0}}
+.term .o b{color:var(--brand)}.term .ok{color:#1e7a3a;font-weight:700}
+@media (prefers-reduced-motion:reduce){.term .o{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../">Michał Weiss</a>
+ <div class="switch" role="group" aria-label="Dla kogo">
+  <button type="button" data-mode="rodzic" aria-pressed="true">Dla rodziców</button>
+  <button type="button" data-mode="szkola" aria-pressed="false">Dla szkół i placówek</button>
+ </div>
+ <a class="back" href="../../">← Strona główna</a>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+ <div>
+  <h1>Prawdziwy kod, od pierwszej linijki do własnej gry.</h1>
+  <p class="lead">Kurs Pythona online w małej grupie dla nastolatków. Zaczynamy od programów w okienku tekstowym: zgadywanki, quizu, wisielca. W drugiej połowie kursu każdy pisze własną grę 2D z grafiką i dźwiękiem.</p>
+  <ul class="facts">
+   <li>8 spotkań × 1,5 h</li><li>13–17 lat</li><li>grupy 4–8 osób</li><li>online na żywo</li><li>od lutego 2027</li>
+  </ul>
+  <a class="btn btn-cta" href="mailto:mikub97@gmail.com?subject=Kurs%20Python%20%E2%80%94%20zapis">Zapytaj o wolne miejsce</a>
+ </div>
+ <div class="scene">
+  <div class="code"><div class="bar" aria-hidden="true"><i></i><i></i><i></i>zgadywanka.py</div><pre aria-label="Przykładowy program w Pythonie z pierwszych spotkań: gra w zgadywanie liczby"><code><span class="ln"><span class="k">import</span> random</span><span class="ln">liczba = random.<span class="f">randint</span>(<span class="n">1</span>, <span class="n">100</span>)</span><span class="ln">strzal = <span class="n">0</span></span><span class="ln"><span class="k">while</span> strzal != liczba:</span><span class="ln">    strzal = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"Zgadnij: "</span>))</span><span class="ln">    <span class="k">if</span> strzal &lt; liczba:</span><span class="ln">        <span class="f">print</span>(<span class="s">"Więcej!"</span>)</span><span class="ln">    <span class="k">elif</span> strzal &gt; liczba:</span><span class="ln">        <span class="f">print</span>(<span class="s">"Mniej!"</span>)</span><span class="ln"><span class="f">print</span>(<span class="s">"Brawo!"</span>)</span></code></pre></div>
+  <div class="term" aria-label="Wynik działania programu: trzy próby zgadnięcia, ostatnia trafiona"><div class="bar" aria-hidden="true">Terminal</div><pre><span class="o">Zgadnij: <b>50</b></span><span class="o">Mniej!</span><span class="o">Zgadnij: <b>25</b></span><span class="o">Więcej!</span><span class="o">Zgadnij: <b>37</b></span><span class="o ok">Brawo!</span></pre></div>
+ </div>
+</div></section>
+
+<section class="block wrap" id="co-to">
+ <h2 class="sec">Dlaczego Python?</h2>
+ <p class="sub">Python to jeden z najpopularniejszych języków programowania na świecie. Pisze się w nim strony, analizy danych, sztuczną inteligencję i gry. Ma prostą, czytelną składnię, więc dobrze nadaje się na pierwszy „prawdziwy” język: piszemy kod z klawiatury, tak jak zawodowi programiści.</p>
+ <div class="two">
+  <div class="start">
+   <h3 style="margin-top:0">Co to daje nastolatkowi</h3>
+   <ul class="ticks">
+    <li>Python jest jednym z języków do wyboru na maturze z informatyki i na olimpiadach.</li>
+    <li>Ten sam język przydaje się potem na studiach: od informatyki i ekonomii po biologię i psychologię.</li>
+    <li>Na koniec zostaje własny projekt, który można pokazać znajomym, nauczycielowi albo w portfolio.</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3>Czym pracujemy</h3>
+   <p>Programujemy w <b>Thonny</b>, darmowym edytorze stworzonym do nauki: pokazuje krok po kroku, co robi program i jakie wartości mają zmienne. Gry piszemy w bibliotece <b>Pygame Zero</b>, w której okno z postacią i sterowaniem to kilkanaście linijek kodu.</p>
+  </div>
+ </div>
+</section>
+
+<section class="block sand"><div class="wrap">
+ <h2 class="sec">Czego uczeń się nauczy</h2>
+ <p class="sub">Nie chodzi o zapamiętanie poleceń, tylko o to, żeby umieć samodzielnie rozłożyć problem na kroki i zapisać go w kodzie.</p>
+ <div class="grid3">
+  <div class="box"><h3>Podstawy programowania</h3><p>Zmienne, typy danych, warunki, pętle, listy i funkcje. To fundament, na którym stoi każdy inny język.</p></div>
+  <div class="box"><h3>Szukanie błędów</h3><p>Czytanie komunikatów o błędach, śledzenie programu krok po kroku, testowanie. Uczeń przestaje bać się czerwonego tekstu.</p></div>
+  <div class="box"><h3>Własny projekt</h3><p>Od pomysłu przez plan do działającej gry. Każdy prezentuje swój projekt grupie i dostaje informację zwrotną.</p></div>
+ </div>
+</div></section>
+
+<section class="block wrap" id="program">
+ <h2 class="sec">Program: 8 spotkań</h2>
+ <p class="sub">Pierwsza połowa to programy tekstowe, druga to własna gra. Po każdym spotkaniu jest praca domowa, około 30–45 minut.</p>
+ <table>
+  <thead><tr><th>#</th><th>Temat</th><th>Co uczeń ma na koniec</th></tr></thead>
+  <tbody>
+   <tr><td>1</td><td>Instalacja Thonny, pierwszy program, <code>print</code> i <code>input</code>, zmienne.</td><td>Program, który z nim rozmawia</td></tr>
+   <tr><td>2</td><td>Liczby, warunki <code>if</code>, liczby losowe.</td><td>Gra w zgadywanie liczby</td></tr>
+   <tr><td>3</td><td>Pętle <code>while</code> i <code>for</code>, liczenie punktów.</td><td>Quiz z punktacją</td></tr>
+   <tr><td>4</td><td>Napisy, listy i własne funkcje.</td><td>Wisielec</td></tr>
+   <tr><td>5</td><td>Pygame Zero: okno gry, rysowanie, postać sterowana klawiaturą.</td><td>Pomysł na grę i ruchoma postać</td></tr>
+   <tr><td>6</td><td>Kolizje, przeciwnicy, punkty i życia.</td><td>Grywalna pierwsza wersja</td></tr>
+   <tr><td>7</td><td>Dźwięk, ekran startowy i końcowy, testy w grupie.</td><td>Gra przetestowana przez innych</td></tr>
+   <tr><td>8</td><td>Dopracowanie, udostępnienie kodu, prezentacje.</td><td>Gotowa gra do pokazania</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<!-- ===== DLA RODZICÓW ===== -->
+<div data-view="rodzic" id="rodzice">
+<section class="block sand"><div class="wrap">
+ <h2 class="sec">Dla rodziców: konkretnie</h2>
+ <div class="grid2">
+  <div class="box"><h3>Sprzęt</h3><p>Komputer z <b>Windows, macOS lub Linuksem</b>, kamera i mikrofon. Thonny nie działa na tablecie ani telefonie, a na Chromebooku tylko z włączonym trybem Linuksa. Przed pierwszym spotkaniem robimy 20-minutowy test i razem instalujemy programy.</p></div>
+  <div class="box"><h3>Konto i bezpieczeństwo</h3><p>Kurs nie wymaga zakładania żadnych kont. Cały kod zostaje na komputerze ucznia. Nie nagrywam zajęć i nie publikuję wizerunku uczniów.</p></div>
+  <div class="box"><h3>Jak wyglądają zajęcia</h3><p>Spotkanie na żywo przez Google Meet, raz w tygodniu. Krótkie pokazy na udostępnionym ekranie, potem uczniowie piszą kod, a ja przeglądam go z każdym po kolei. Płatność przelewem przed startem, faktura na życzenie.</p></div>
+ </div>
+</div></section>
+</div>
+
+<!-- ===== DLA SZKÓŁ ===== -->
+<div data-view="szkola" id="szkoly">
+<section class="school-hero"><div class="wrap">
+ <h2>Kurs Pythona dla szkoły lub placówki</h2>
+ <p>Gotowy cykl 8 spotkań dla klas 7–8 i liceum. Prowadzę zajęcia z informatyki w Otwartym Centrum Edukacyjnym, także dla uczniów w edukacji domowej, i laboratoria z programowania na Uniwersytecie Warszawskim.</p>
+</div></section>
+<section class="block wrap">
+ <div class="grid2">
+  <div class="box"><h3>Co dostaje placówka</h3><ul class="ticks"><li>Prowadzenie zajęć online na żywo, grupa 4–8 uczniów.</li><li>Instrukcję instalacji i test sprzętu dla każdego ucznia.</li><li>Ankietę dla uczniów i rodziców oraz krótkie podsumowanie po kursie.</li></ul></div>
+  <div class="box"><h3>Powiązanie z informatyką</h3><p>Kurs ćwiczy programowanie w języku tekstowym z podstawy programowej dla klas 7–8 i liceum: zmienne, warunki, pętle, funkcje, listy, testowanie programu. Dobre przygotowanie pod rozszerzoną informatykę.</p></div>
+  <div class="box"><h3>Formy współpracy</h3><p><b>A:</b> placówka oferuje kurs jako własne zajęcia i rozlicza się ze mną za grupę. <b>B:</b> placówka poleca kurs rodzinom, a ja rozliczam się z rodzicami, uczniowie placówki mają pierwszeństwo zapisów.</p></div>
+  <div class="box"><h3>Wymagania</h3><p>Każdy uczeń potrzebuje komputera z Windows, macOS lub Linuksem, na którym da się zainstalować darmowy program Thonny. Zajęcia mogą też odbyć się w szkolnej pracowni.</p></div>
+ </div>
+ <p style="margin-top:28px"><a class="btn btn-brand" href="mailto:mikub97@gmail.com?subject=Kurs%20Python%20%E2%80%94%20wsp%C3%B3%C5%82praca%20ze%20szko%C5%82%C4%85">Napisz w sprawie współpracy</a></p>
+</section>
+</div>
+
+<section class="block wrap" id="pytania">
+ <h2 class="sec">Częste pytania</h2>
+ <details><summary>Czy trzeba wcześniej programować?</summary><p>Nie, kurs jest od zera. Pomaga, jeśli ktoś bawił się już Scratchem, ale nie jest to konieczne. Szybsi uczniowie dostają zadania dodatkowe.</p></details>
+ <details><summary>Czy to przygotowanie do matury z informatyki?</summary><p>To dobry początek: Python jest jednym z języków na maturze, a kurs uczy podstaw, na których buduje się zadania maturalne. Do samej matury lepiej sprawdzają się zajęcia indywidualne, napisz, jeśli o tym myślisz.</p></details>
+ <details><summary>Czy trzeba coś kupić?</summary><p>Nie. Python, Thonny i Pygame Zero są darmowe.</p></details>
+ <details><summary>Co, jeśli uczeń opuści spotkanie?</summary><p>Wysyłam krótkie podsumowanie, kod z zajęć i zadanie, żeby mógł nadrobić przed kolejnym spotkaniem.</p></details>
+ <details><summary>Kto prowadzi?</summary><p>Michał Weiss, doktorant Uniwersytetu Warszawskiego. Uczy matematyki i programowania od ponad ośmiu lat, prowadzi informatykę w Otwartym Centrum Edukacyjnym i laboratoria z modelowania w Pythonie na UW.</p></details>
+</section>
+
+<section class="block sand" id="inne-kursy"><div class="wrap">
+ <h2 class="sec">Inne kursy programowania</h2>
+ <p class="sub">Ten sam układ zajęć, inny wiek i inne narzędzie.</p>
+ <div class="grid2"><a class="box crs" href="../kurs-scratch/"><h3>Scratch</h3><p>8–11 lat</p></a><a class="box crs" href="../kurs-roblox/"><h3>Roblox</h3><p>10–14 lat</p></a></div>
+</div></section>
+
+<section class="cta-band"><div class="wrap">
+ <h2>Pierwsza grupa startuje w lutym 2027</h2>
+ <p>Liczba miejsc jest mała, żeby każdy dostał pomoc. Napisz, a odpowiem zwykle tego samego dnia.</p>
+ <a class="btn btn-cta" href="mailto:mikub97@gmail.com?subject=Kurs%20Python%20%E2%80%94%20zapis">Zapytaj o wolne miejsce</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span><a href="mailto:mikub97@gmail.com">mikub97@gmail.com</a></span><span>© 2026 Michał Weiss · „Python” to znak towarowy Python Software Foundation; kurs nie jest z nią powiązany.</span></div></footer>
+
+<script>
+(function(){
+ var views=document.querySelectorAll('[data-view]'),btns=document.querySelectorAll('.switch button');
+ function setMode(m,push){views.forEach(function(v){v.hidden=v.dataset.view!==m});btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m))});if(push)history.replaceState(null,'',m==='szkola'?'#szkoly':location.pathname)}
+ btns.forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode,true)})});
+ setMode(location.hash==='#szkoly'?'szkola':'rodzic',false);
+ window.addEventListener('hashchange',function(){setMode(location.hash==='#szkoly'?'szkola':'rodzic',false)});
+})();
+</script>
+</body>
+</html>

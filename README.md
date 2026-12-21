@@ -17,10 +17,12 @@ from-center-to-circle-esri-2026-poster.pdf  poster z ESRI 2026
 img/            portret i flagi
 img/logos/      loga placówek do osi czasu w „Doświadczeniu” (96 px, ze stron placówek)
 materialy/      hub materiałów edukacyjnych (PL): kurs + /regresja, /stereometria, /sztafeta
-kurs-scratch/   strona kursu Scratch dla dzieci 8–11 lat (PL), samodzielny plik HTML
-kurs-roblox/    strona kursu Roblox dla dzieci 10–14 lat (PL), luty–maj, 14 spotkań
-kurs-python/    strona kursu Python dla młodzieży 13–17 lat (PL), samodzielny plik HTML
-kurs/           kurs „Analiza danych w Pythonie": notebooki, dane, czytnik — patrz niżej
+kursy/          wszystkie kursy:
+  kurs-analiza/   „Analiza danych w Pythonie": notebooki, dane, czytnik — patrz niżej
+  kurs-scratch/   kurs Scratch dla dzieci 8–11 lat (PL), samodzielny plik HTML
+  kurs-roblox/    kurs Roblox dla dzieci 10–14 lat (PL), luty–maj, 14 spotkań
+  kurs-python/    kurs Python dla młodzieży 13–17 lat (PL), samodzielny plik HTML
+kurs/, kurs-roblox/  tylko przekierowania ze starych adresów (patrz niżej)
 blog/           WYNIK BUDOWANIA, nie źródło — patrz niżej
 .nojekyll       Pages ma nie próbować budować tego Jekyllem
 .github/workflows/static.yml   deploy: wysyła katalog jak leży
@@ -79,21 +81,21 @@ To repozytorium nie jest już z niego budowane — `scripts/build_for_site.sh`
 i `_config.site.yml` tam zostały, ale ich nie uruchamiaj: nadpisałyby `blog/`
 wersją sprzed przejścia na `posts.json`.
 
-## `kurs/` i `materialy/` — materiały edukacyjne
+## `kursy/kurs-analiza/` i `materialy/` — materiały edukacyjne
 
 `/materialy/` to ręcznie pisana strona z kartami: kurs i trzy interaktywne
 powtórki. Nowa powtórka = nowy katalog w korzeniu + karta tutaj. Strona główna
 linkuje do huba z górnego paska („Materiały” obok „EN”, w EN „Materials (in Polish)”).
 
 ```
-kurs/
+kursy/kurs-analiza/
   index.html        spis lekcji, zip, źródła danych
   lekcja.html       czytnik: ?nr=3 (zadania), ?nr=3&rozw=1 (rozwiązania)
   start.html        „Jak zacząć": Google Colab i VS Code + venv
   lekcje.json       ← JEDYNE źródło listy lekcji (tytuł, opis, liczba zadań, dane)
   kurs.js, kurs.css spis + renderer .ipynb; style tylko ponad style.css
   vendor/           marked 18.4.2 i highlight.js 11.13.0, przypięte, bez CDN
-  NN_*.ipynb        notebooki — WYNIK generatora z _generator/, patrz kurs/README.md
+  NN_*.ipynb        notebooki — WYNIK generatora z _generator/, patrz kursy/kurs-analiza/README.md
   dane/             pliki danych, serwowane też pojedynczo (komórka z danymi ich używa)
   requirements.txt
 ```
@@ -101,16 +103,21 @@ kurs/
 Czytnik renderuje `.ipynb` w przeglądarce (fetch, jak blog), więc nie ma kopii
 w HTML i nie działa z `file://` — podgląd przez `python3 -m http.server`.
 
-**Zip kursu nie leży w repo.** `kurs/analiza-danych-python.zip` buduje krok
+**Zip kursu nie leży w repo.** `kursy/kurs-analiza/analiza-danych-python.zip` buduje krok
 „Zip kursu" w `.github/workflows/static.yml` przy każdym deployu (notebooki,
 `dane/`, README, requirements, bez `_generator/`). Lokalnie link do zipa daje 404;
 plik jest w `.gitignore`.
 
 Każda lekcja zaczyna się komórką, która pobiera brakujące pliki z
-`https://mikub97.github.io/kurs/dane/` — dzięki niej działa przycisk Colab
-i pojedynczo pobrany notebook. **Nie zmieniaj nazw plików w `dane/` ani
-ścieżki `/kurs/dane/`** bez przebudowy notebooków: rozjechałyby się z kopiami,
-które ludzie już pobrali.
+`https://mikub97.github.io/kursy/kurs-analiza/dane/` — dzięki niej działa przycisk
+Colab i pojedynczo pobrany notebook. **Nie zmieniaj nazw plików w `dane/`** bez
+przebudowy notebooków: rozjechałyby się z kopiami, które ludzie już pobrali.
+
+**Stare adresy.** Do 2026-12-21 kurs leżał w `/kurs/`, a Roblox w `/kurs-roblox/`.
+W repo zostały tam tylko przekierowania (`kurs/index.html`, `start.html`,
+`lekcja.html` z zachowaniem `?nr=…`, `kurs-roblox/index.html`). Notebooki pobrane
+wcześniej ściągają dane z `/kurs/dane/`, więc deploy (krok „Stare adresy kursu”)
+kopiuje tam `dane/` i zip. Nie usuwaj tego kroku.
 
 ## Historia i kierunek
 
@@ -151,7 +158,7 @@ Ta strona przeszła pięć wcieleń i warto wiedzieć, dlaczego jest, jaka jest.
    mówią badania (OЯTHO jako przykład: najpierw ruch, potem symbole), jak to
    wygląda na lekcji. Pisany dla rodziców i nauczycieli, nie dla recenzentów.
 2. **Materiały z matematyki**: wzory do stereometrii. Styl podstron ujednolicony
-   2026-12-21: `materialy/`, `kurs/`, `sztafeta/` i `hub/` biorą wygląd ze `style.css`,
+   2026-12-21: `materialy/`, `kursy/kurs-analiza/`, `sztafeta/` i `hub/` biorą wygląd ze `style.css`,
    a `stereometria/` i `regresja/` mają własne style z tą samą paletą, fontami
    i ciemnym paskiem u góry.
 3. **Baza zadań maturalnych** ułożonych tematycznie. Wcześniej trzeba sprawdzić
@@ -171,7 +178,7 @@ Ta strona przeszła pięć wcieleń i warto wiedzieć, dlaczego jest, jaka jest.
   i została zdjęta — czytała się jak ranking. Na stronie głównej przycisk akcji
   ma kolor `#c9470b`, a nie `#fe6015`, bo biały tekst na jasnym pomarańczu nie
   ma kontrastu 4.5:1. Jasna brzoskwinia pod „Jak zaczynamy” to tło ramki, nie akcent.
-* **Nowego CSS praktycznie nie potrzeba.** Podstrony (`materialy/`, `kurs/`,
+* **Nowego CSS praktycznie nie potrzeba.** Podstrony (`materialy/`, `kursy/`,
   `sztafeta/`, `hub/`) składają się z komponentów z górnej części `style.css`:
   ciemny `header`, `.page-head` (jasnoniebieski pas), `.card` (ramka 2 px),
   `.btn`/`.btn.primary`, `.pill`, `.facts`, `blockquote.paper`, ciemna stopka.

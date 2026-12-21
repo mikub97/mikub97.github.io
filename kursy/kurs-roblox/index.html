@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs Roblox online: dzieci tworzą własną grę | Michał Weiss</title>
+<meta name="description" content="Kurs online w małych grupach: dzieci 10–14 lat budują i programują własną grę w Roblox Studio. 14 spotkań po 1,5 h, luty–maj 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1b2b;--ink-2:#1c3247;--muted:#3d4b58;--muted-warm:#5b5648;--sky-bg:#e3f1f8;--sand:#f6f3ee;--peach:#fff4ec;--line-warm:#c9c0ab;--brand:#17627c;--brand-dark:#0f2f3d;--brand-soft:#c4dbe5;--cta:#c9470b;--orange:#fe6015;--sky:#7fb9d4;--radius:20px}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{overflow-x:hidden}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
+a{color:var(--brand)}a:hover{color:#0f4457}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:var(--ink);color:#fff;padding:.5rem .75rem;border-radius:.5rem;z-index:20}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+/* nagłówek */
+.top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;min-height:68px}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+.switch{display:flex;gap:4px;background:var(--ink-2);border-radius:999px;padding:4px}
+.switch button{border:0;border-radius:999px;min-height:40px;padding:0 16px;font:600 15px Inter,sans-serif;background:transparent;color:#fff;cursor:pointer}
+.switch button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.back{color:#fff;font-weight:600;font-size:14px;text-decoration:none;border:1px solid #4a6378;border-radius:6px;padding:4px 10px}
+/* hero */
+.hero{background:var(--sky-bg)}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 16px}
+.hero p.lead{font-size:19px;margin:0 0 20px;max-width:32em;color:#23384b}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.facts li{background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn-cta{background:var(--cta);color:#fff}.btn-cta:hover{background:#a93c09;color:#fff}
+.btn-brand{background:var(--brand);color:#fff}.btn-brand:hover{background:#0f4457;color:#fff}
+/* animowana ilustracja toru przeszkód (własna, CSS) */
+.obby{position:relative;height:280px;border-radius:24px;background:linear-gradient(#bfe0ef,#e9f6fb 70%);overflow:hidden;border:2px solid var(--ink)}
+.obby .pl{position:absolute;height:22px;border-radius:4px;background:#8a8f98;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.obby .p1{left:4%;bottom:40px;width:22%}.obby .p2{left:34%;bottom:80px;width:16%;animation:float 3s ease-in-out infinite}
+.obby .p3{left:58%;bottom:120px;width:14%}.obby .goal{left:80%;bottom:160px;width:16%;background:#3fae5a}
+.obby .lava{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#fe6015 0 30px,#ff8a3d 30px 60px);animation:lava 2s linear infinite}
+.obby .coin{position:absolute;width:16px;height:16px;border-radius:50%;background:#ffc928;border:2px solid #b8860b;left:64%;bottom:150px;animation:spin 1.2s linear infinite}
+.obby .hero-guy{position:absolute;width:22px;height:34px;left:8%;bottom:62px;animation:run 6s ease-in-out infinite}
+.obby .hero-guy::before{content:"";position:absolute;left:3px;top:0;width:16px;height:14px;background:#f5c542;border-radius:3px}
+.obby .hero-guy::after{content:"";position:absolute;left:0;top:14px;width:22px;height:20px;background:#17627c;border-radius:3px}
+.obby .flag{position:absolute;left:90%;bottom:182px;width:4px;height:40px;background:var(--ink)}
+.obby .flag::after{content:"";position:absolute;left:4px;top:0;border-left:22px solid var(--cta);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.obby figcaption{position:absolute;left:14px;top:10px;font-size:13px;font-weight:600;color:var(--ink-2);background:rgba(255,255,255,.8);padding:2px 8px;border-radius:6px}
+@keyframes float{50%{transform:translateY(-26px)}}
+@keyframes lava{to{background-position:60px 0}}
+@keyframes spin{50%{transform:scaleX(.15)}}
+@keyframes run{0%{left:8%;bottom:62px}15%{left:18%;bottom:62px}25%{left:38%;bottom:110px}40%{left:42%;bottom:102px}52%{left:62%;bottom:142px}65%{left:66%;bottom:142px}78%{left:84%;bottom:182px}100%{left:84%;bottom:182px}}
+@media (prefers-reduced-motion:reduce){.obby *{animation:none!important}}
+/* okienko kodu przy animacji */
+.scene{position:relative}
+.code{position:relative;margin:14px 0 0 auto;width:88%;background:#0d1720;color:#d6e2ea;border-radius:14px;border:2px solid var(--ink);box-shadow:0 10px 24px rgba(11,27,43,.25);font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden}
+.code .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#1c3247;font-family:Inter,sans-serif;font-size:12px;color:#c4dbe5}
+.code .bar i{width:10px;height:10px;border-radius:50%;background:#fe6015}.code .bar i+i{background:#ffc928}.code .bar i+i+i{background:#3fae5a;margin-right:6px}
+.code pre{margin:0;padding:12px 14px;white-space:pre;overflow-x:auto}
+.code .ln{display:block;opacity:.25;animation:typeIn 9s steps(1) infinite}
+.code .ln:nth-child(2){animation-delay:.6s}.code .ln:nth-child(3){animation-delay:1.2s}.code .ln:nth-child(4){animation-delay:1.8s}.code .ln:nth-child(5){animation-delay:2.4s}.code .ln:nth-child(6){animation-delay:3s}.code .ln:nth-child(7){animation-delay:3.6s}.code .ln:nth-child(8){animation-delay:4.2s}
+.k{color:#ff9e64}.f{color:#7fd1ff}.s{color:#a5e07a}.c{color:#7d8b97}.n{color:#ffc928}
+@keyframes typeIn{0%{opacity:.25}5%,90%{opacity:1}100%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.code .ln{animation:none;opacity:1}}
+/* sekcje */
+section.block{padding-top:56px;padding-bottom:56px}
+.sand{background:var(--sand)}
+h2.sec{font-size:34px;font-weight:800;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:46em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.hero .wrap>*,.two>*,.grid2>*,.grid3>*{min-width:0} /* <pre> z kodem nie rozpycha kolumny na telefonie */
+.video{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:2px solid var(--ink)}
+.video button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.video img{width:100%;height:100%;object-fit:cover;display:block}
+.video .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:54px;border-radius:14px;background:var(--cta);display:grid;place-items:center}
+.video .play::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:5px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:14px;color:var(--muted);margin-top:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.box{border:2px solid var(--ink);border-radius:var(--radius);padding:24px;background:#fff}
+.grid2>.box:last-child:nth-child(odd){grid-column:1/-1}
+.box h3{font-size:22px;margin:0 0 8px}.box p{margin:0;color:var(--muted)}
+.ticks{list-style:none;margin:0;padding:0}.ticks li{display:flex;gap:12px;margin-bottom:10px}
+.ticks li::before{content:"✓";color:var(--cta);font-weight:800;flex:none}
+table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line-warm);vertical-align:top}
+th{background:var(--ink);color:#fff;font-weight:600}tr:last-child td{border-bottom:0}
+td:first-child{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;width:56px}
+.start{background:var(--peach);border-radius:16px;padding:24px}
+.school-hero{background:var(--brand-dark);color:#fff}
+.school-hero .wrap{padding-top:48px;padding-bottom:48px}
+.school-hero h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;margin:0 0 12px}
+.school-hero p{font-size:18px;margin:0;max-width:40em;color:var(--brand-soft)}
+details{border-bottom:1px solid var(--line-warm);padding:14px 0}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+details p{margin:8px 0 0;color:var(--muted)}
+.cta-band{background:var(--ink);color:#fff;text-align:center}
+.cta-band .wrap{padding-top:56px;padding-bottom:56px}
+.cta-band h2{font-size:34px;margin:0 0 12px}.cta-band p{color:#c4d0da;margin:0 0 24px}
+footer{background:var(--ink);color:#c4d0da;border-top:1px solid var(--ink-2)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;padding-bottom:24px;font-size:14px}
+footer a{color:#fff}
+@media (max-width:760px){
+ .hero .wrap,.two,.grid3,.grid2{grid-template-columns:1fr}
+ .obby{height:240px}
+ .top{position:static}.top .wrap{padding-top:10px;padding-bottom:12px}
+ .switch{order:3;width:100%}.switch button{flex:1;padding:0 8px;font-size:14px}
+ th,td{padding:10px}
+}
+.crs{display:block;text-decoration:none;color:var(--ink)}.crs:hover{background:var(--sky-bg);color:var(--ink)}.crs h3::after{content:" →"}
+#inne-kursy .grid2>.box:last-child:nth-child(odd){grid-column:auto}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../">Michał Weiss</a>
+ <div class="switch" role="group" aria-label="Dla kogo">
+  <button type="button" data-mode="rodzic" aria-pressed="true">Dla rodziców</button>
+  <button type="button" data-mode="szkola" aria-pressed="false">Dla szkół i placówek</button>
+ </div>
+ <a class="back" href="../../">← Strona główna</a>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+ <div>
+  <h1>Twoje dziecko gra w Roblox? Niech zbuduje własną grę.</h1>
+  <p class="lead">Kurs online w małej grupie. Od lutego do maja dziecko projektuje i programuje własną grę w Roblox Studio: tor przeszkód z pułapkami, monetami i kolejnymi poziomami. Na koniec daje rodzinie link, żeby zagrała.</p>
+  <ul class="facts">
+   <li>14 spotkań × 1,5 h</li><li>10–14 lat</li><li>grupy 4–8 osób</li><li>online na żywo</li><li>luty–maj 2027</li>
+  </ul>
+  <a class="btn btn-cta" href="mailto:mikub97@gmail.com?subject=Kurs%20Roblox%20%E2%80%94%20zapis">Zapytaj o wolne miejsce</a>
+ </div>
+ <div class="scene">
+ <figure class="obby" aria-label="Animacja: postać przeskakuje po platformach nad lawą do mety, czyli typowy tor przeszkód, jaki dzieci budują na kursie">
+  <figcaption>Tak wygląda „obby”, czyli gra, którą buduje dziecko</figcaption>
+  <div class="pl p1"></div><div class="pl p2"></div><div class="pl p3"></div><div class="pl goal"></div>
+  <div class="coin"></div><div class="flag"></div><div class="hero-guy"></div><div class="lava"></div>
+ </figure>
+ <div class="code"><div class="bar" aria-hidden="true"><i></i><i></i><i></i>Skrypt.lua</div><pre aria-label="Przykładowy kod w języku Luau, który dziecko pisze na kursie"><code><span class="ln"><span class="c">-- Lawa: kto jej dotknie, wraca na start</span></span><span class="ln"><span class="k">local</span> lawa = workspace.<span class="f">Lawa</span></span><span class="ln">lawa.<span class="f">Touched</span>:<span class="f">Connect</span>(<span class="k">function</span>(czesc)</span><span class="ln">  <span class="k">local</span> postac = czesc.Parent:<span class="f">FindFirstChild</span>(<span class="s">"Humanoid"</span>)</span><span class="ln">  <span class="k">if</span> postac <span class="k">then</span> postac.Health = <span class="n">0</span> <span class="k">end</span></span><span class="ln"><span class="k">end</span>)</span><span class="ln"><span class="c">-- Moneta: +1 punkt</span></span><span class="ln">monety.Value = monety.Value + <span class="n">1</span></span></code></pre></div>
+</div>
+</div></section>
+
+<section class="block wrap" id="co-to">
+ <h2 class="sec">Co to jest Roblox Studio?</h2>
+ <p class="sub">Roblox to platforma, na której dzieci grają w miliony gier zrobionych przez innych użytkowników. Roblox Studio to darmowy program od tej samej firmy, w którym te gry się tworzy: buduje świat z klocków i pisze kod w języku Luau, który decyduje, co się w grze dzieje. Na kursie dziecko jest po drugiej stronie ekranu: nie gra, tylko tworzy.</p>
+ <div class="two">
+  <div>
+   <div class="video" data-id="vIiVbFiDbBE">
+    <button type="button" aria-label="Odtwórz film: How to get started creating on Roblox (3 min, po angielsku)">
+     <img src="https://i.ytimg.com/vi/vIiVbFiDbBE/hqdefault.jpg" alt="" loading="lazy">
+     <span class="play" aria-hidden="true"></span>
+    </button>
+   </div>
+   <p class="vcap">Film „How to get started creating on Roblox”, oficjalny kanał Roblox Creators, 3 min, po angielsku (można włączyć napisy). <a href="https://www.youtube.com/watch?v=vIiVbFiDbBE" target="_blank" rel="noopener">Otwórz w YouTube</a></p>
+  </div>
+  <div class="start">
+   <h3 style="margin-top:0">Gra a tworzenie gry</h3>
+   <ul class="ticks">
+    <li>Grając, dziecko tylko korzysta z cudzego pomysłu. W Studio samo decyduje, jak gra ma wyglądać i działać.</li>
+    <li>Żeby pułapka „parzyła”, a moneta dodawała punkt, trzeba napisać prawdziwy kod: zmienne, warunki, pętle i zdarzenia.</li>
+    <li>Program jest darmowy. Kurs nie wymaga kupowania Robuxów ani korzystania z czatu w grach.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="block sand"><div class="wrap">
+ <h2 class="sec">Czego dziecko się nauczy</h2>
+ <p class="sub">Roblox to tylko opakowanie. W środku są umiejętności, które przydadzą się w każdym języku programowania i w szkole.</p>
+ <div class="grid3">
+  <div class="box"><h3>Programowanie</h3><p>Podstawy języka Luau: zmienne, zdarzenia, warunki <code>if</code>, pętle. To te same pojęcia co w Pythonie czy na lekcjach informatyki.</p></div>
+  <div class="box"><h3>Myślenie projektowe</h3><p>Od pomysłu przez szkic i testy do poprawek. Dziecko uczy się, że błąd w programie to coś do znalezienia, a nie porażka.</p></div>
+  <div class="box"><h3>Praca w grupie</h3><p>Dzieci testują swoje gry nawzajem i dają sobie informację zwrotną. Na koniec każde prezentuje swoją grę.</p></div>
+ </div>
+</div></section>
+
+<section class="block wrap" id="program">
+ <h2 class="sec">Program: 14 spotkań</h2>
+ <p class="sub">Przez cały kurs każde dziecko rozwija jedną własną grę typu obby (tor przeszkód). Spotkania są raz w tygodniu, z przerwą na ferie zimowe i Wielkanoc. Po każdym jest krótka praca domowa, około 30 minut.</p>
+ <table>
+  <thead><tr><th>#</th><th>Temat</th><th>Co dziecko ma na koniec</th></tr></thead>
+  <tbody>
+   <tr><td>1</td><td>Roblox Studio od środka: interfejs, kamera, pierwsze klocki, testowanie. Bezpieczne konto i ustawienia prywatności.</td><td>Pomysł na grę i pierwszy odcinek toru</td></tr>
+   <tr><td>2</td><td>Budowanie świata: materiały, kolory, teren, grupowanie elementów.</td><td>Tor z kilkoma etapami, który da się przejść</td></tr>
+   <tr><td>3</td><td>Pierwszy skrypt: „lawa”, która odsyła na start.</td><td>Pułapka działająca dzięki kodowi</td></tr>
+   <tr><td>4</td><td>Punkty kontrolne i ruchome platformy.</td><td>Tor, na którym nie zaczyna się od zera</td></tr>
+   <tr><td>5</td><td>Zmienne i warunki: znikające platformy, drzwi otwierane przyciskiem.</td><td>Pułapki z logiką</td></tr>
+   <tr><td>6</td><td>Pętle: obracające się przeszkody, migające światła.</td><td>Przeszkody w ciągłym ruchu</td></tr>
+   <tr><td>7</td><td>Monety i tablica wyników.</td><td>Gra z licznikiem monet</td></tr>
+   <tr><td>8</td><td>Półmetek: testy w grupie, zbieranie uwag, poprawki.</td><td>Pierwsza grywalna wersja i lista poprawek</td></tr>
+   <tr><td>9</td><td>Napisy na ekranie: licznik czasu i komunikaty.</td><td>Ekran z czasem przejścia</td></tr>
+   <tr><td>10</td><td>Dźwięk i efekty: muzyka, odgłosy, iskry przy monetach.</td><td>Gra z dźwiękiem i efektami</td></tr>
+   <tr><td>11</td><td>Funkcje: nagrody za monety, np. szybszy bieg albo wyższy skok.</td><td>Ulepszenia do zdobycia w grze</td></tr>
+   <tr><td>12</td><td>Kolejne poziomy i teleporty między nimi.</td><td>Gra z kilkoma poziomami</td></tr>
+   <tr><td>13</td><td>Testy w grupie, szukanie błędów, dopracowanie.</td><td>Gra przetestowana przez kolegów</td></tr>
+   <tr><td>14</td><td>Publikacja (prywatna lub dla znajomych) i prezentacje dla rodzin.</td><td>Opublikowana gra i link dla rodziny</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<!-- ===== DLA RODZICÓW ===== -->
+<div data-view="rodzic" id="rodzice">
+<section class="block sand"><div class="wrap">
+ <h2 class="sec">Dla rodziców: konkretnie</h2>
+ <div class="grid2">
+  <div class="box"><h3>Sprzęt</h3><p>Komputer z <b>Windows lub macOS</b>, kamera, mikrofon. Roblox Studio nie działa na tablecie, telefonie ani Chromebooku (<a href="https://create.roblox.com/docs/studio/setup" target="_blank" rel="noopener">wymagania Roblox</a>). Przed pierwszym spotkaniem robimy 20-minutowy test, żeby wszystko działało.</p></div>
+  <div class="box"><h3>Konto i bezpieczeństwo</h3><p>Konto Roblox zakłada lub zatwierdza rodzic. Pokazuję, jak ustawić kontrolę rodzicielską. Nie nagrywam zajęć i nie publikuję wizerunku dzieci. Gry publikujemy prywatnie albo tylko dla znajomych.</p></div>
+  <div class="box"><h3>Jak wyglądają zajęcia</h3><p>Spotkanie na żywo przez Google Meet, raz w tygodniu. Krótkie pokazy na udostępnionym ekranie, potem dzieci budują, a ja pomagam każdemu po kolei. Płatność przelewem przed startem, faktura na życzenie.</p></div>
+  </div>
+</div></section>
+</div>
+
+<!-- ===== DLA SZKÓŁ ===== -->
+<div data-view="szkola" id="szkoly">
+<section class="school-hero"><div class="wrap">
+ <h2>Kurs Roblox dla szkoły lub placówki</h2>
+ <p>Gotowy cykl 14 spotkań z programowania na semestr, który dzieci naprawdę chcą kończyć. Prowadzę zajęcia z informatyki w Otwartym Centrum Edukacyjnym, także dla uczniów w edukacji domowej.</p>
+</div></section>
+<section class="block wrap">
+ <div class="grid2">
+  <div class="box"><h3>Co dostaje placówka</h3><ul class="ticks"><li>Prowadzenie zajęć online na żywo, grupa 4–8 uczniów.</li><li>Instrukcję instalacji i test sprzętu dla każdego ucznia.</li><li>Ankietę dla uczniów i rodziców oraz krótkie podsumowanie po kursie.</li></ul></div>
+  <div class="box"><h3>Powiązanie z informatyką</h3><p>Kurs ćwiczy algorytmikę i programowanie z podstawy programowej: zmienne, warunki, pętle, zdarzenia, testowanie i poprawianie programu. Mogę przygotować zestawienie z wymaganiami dla klas 4–8.</p></div>
+  <div class="box"><h3>Formy współpracy</h3><p><b>A:</b> placówka oferuje kurs jako własne zajęcia i rozlicza się ze mną za grupę. <b>B:</b> placówka poleca kurs rodzinom, a ja rozliczam się z rodzicami, uczniowie placówki mają pierwszeństwo zapisów.</p></div>
+  <div class="box"><h3>Wymagania</h3><p>Każdy uczeń potrzebuje komputera z Windows lub macOS i konta Roblox zatwierdzonego przez rodzica. Zajęcia mogą też odbyć się w szkolnej pracowni, jeśli ma takie komputery.</p></div>
+ </div>
+ <p style="margin-top:28px"><a class="btn btn-brand" href="mailto:mikub97@gmail.com?subject=Kurs%20Roblox%20%E2%80%94%20wsp%C3%B3%C5%82praca%20ze%20szko%C5%82%C4%85">Napisz w sprawie współpracy</a></p>
+</section>
+</div>
+
+<section class="block wrap" id="pytania">
+ <h2 class="sec">Częste pytania</h2>
+ <details><summary>Moje dziecko nigdy nie programowało. Da radę?</summary><p>Tak. Zaczynamy od budowania z klocków, a kod pojawia się od trzeciego spotkania, małymi krokami. Szybsze dzieci dostają zadania dodatkowe.</p></details>
+ <details><summary>Czy to nie będzie po prostu granie?</summary><p>Nie. Każde spotkanie ma konkretny cel do zbudowania i na koniec pokazujemy postępy. Grę włączamy tylko po to, żeby przetestować to, co dziecko zrobiło.</p></details>
+ <details><summary>Czy trzeba coś kupić w Roblox?</summary><p>Nie. Roblox Studio jest darmowe, a kurs nie wymaga Robuxów.</p></details>
+ <details><summary>Co, jeśli dziecko opuści spotkanie?</summary><p>Wysyłam krótkie podsumowanie i zadanie, żeby mogło nadrobić przed kolejnymi zajęciami.</p></details>
+ <details><summary>Kto prowadzi?</summary><p>Michał Weiss, doktorant Uniwersytetu Warszawskiego. Uczy matematyki i programowania od ponad ośmiu lat, prowadzi informatykę w Otwartym Centrum Edukacyjnym.</p></details>
+</section>
+
+<section class="block sand" id="inne-kursy"><div class="wrap">
+ <h2 class="sec">Inne kursy programowania</h2>
+ <p class="sub">Ten sam układ zajęć, inny wiek i inne narzędzie.</p>
+ <div class="grid2"><a class="box crs" href="../kurs-scratch/"><h3>Scratch</h3><p>8–11 lat</p></a><a class="box crs" href="../kurs-python/"><h3>Python</h3><p>13–17 lat</p></a></div>
+</div></section>
+
+<section class="cta-band"><div class="wrap">
+ <h2>Pierwsza grupa startuje w lutym 2027</h2>
+ <p>Liczba miejsc jest mała, żeby każde dziecko dostało pomoc. Napisz, a odpowiem zwykle tego samego dnia.</p>
+ <a class="btn btn-cta" href="mailto:mikub97@gmail.com?subject=Kurs%20Roblox%20%E2%80%94%20zapis">Zapytaj o wolne miejsce</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span><a href="mailto:mikub97@gmail.com">mikub97@gmail.com</a></span><span>© 2026 Michał Weiss · Roblox i Roblox Studio to znaki towarowe Roblox Corporation; kurs nie jest z nią powiązany.</span></div></footer>
+
+<script>
+(function(){
+ var views=document.querySelectorAll('[data-view]'),btns=document.querySelectorAll('.switch button');
+ function setMode(m,push){views.forEach(function(v){v.hidden=v.dataset.view!==m});btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m))});if(push)history.replaceState(null,'',m==='szkola'?'#szkoly':location.pathname)}
+ btns.forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode,true)})});
+ setMode(location.hash==='#szkoly'?'szkola':'rodzic',false);
+ window.addEventListener('hashchange',function(){setMode(location.hash==='#szkoly'?'szkola':'rodzic',false)});
+ document.querySelectorAll('.video').forEach(function(box){box.querySelector('button').addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+box.dataset.id+'?autoplay=1&cc_load_policy=1';f.title='Film o Roblox Studio';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;box.innerHTML='';box.appendChild(f)})});
+})();
+</script>
+</body>
+</html>

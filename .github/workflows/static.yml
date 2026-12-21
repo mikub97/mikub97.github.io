@@ -35,9 +35,18 @@ jobs:
         run: |
           Z="$RUNNER_TEMP/zip/analiza-danych-python"
           mkdir -p "$Z"
-          cp -r kurs/README.md kurs/requirements.txt kurs/*.ipynb kurs/dane "$Z"/
-          (cd "$RUNNER_TEMP/zip" && zip -qr "$GITHUB_WORKSPACE/kurs/analiza-danych-python.zip" analiza-danych-python)
-          ls -la kurs/analiza-danych-python.zip
+          K=kursy/kurs-analiza
+          cp -r $K/README.md $K/requirements.txt $K/*.ipynb $K/dane "$Z"/
+          (cd "$RUNNER_TEMP/zip" && zip -qr "$GITHUB_WORKSPACE/$K/analiza-danych-python.zip" analiza-danych-python)
+          ls -la $K/analiza-danych-python.zip
+      # Kurs leżał kiedyś w /kurs/. Notebooki pobrane przed przeprowadzką
+      # ściągają dane z /kurs/dane/, a stare linki prowadzą do /kurs/*.zip,
+      # więc pod starym adresem wystawiamy kopię. W repo są tylko
+      # przekierowania (kurs/*.html).
+      - name: Stare adresy kursu
+        run: |
+          cp -r kursy/kurs-analiza/dane kurs/dane
+          cp kursy/kurs-analiza/analiza-danych-python.zip kurs/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

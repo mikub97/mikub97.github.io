@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analiza danych w Pythonie · kurs</title>
+  <meta name="description" content="Kurs analizy danych w Pythonie: 15 lekcji w notebookach Jupyter, od podstaw Pythona przez pandas, wykresy i SQL do regresji i klasyfikacji. Z zadaniami, rozwiązaniami i danymi do pobrania.">
+  <link rel="canonical" href="https://mikub97.github.io/kursy/kurs-analiza/">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="kurs.css">
+  <meta property="og:title" content="Analiza danych w Pythonie · kurs">
+  <meta property="og:description" content="15 lekcji w notebookach Jupyter: Python, pandas, wykresy, SQL, statystyka i uczenie maszynowe.">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header>
+  <nav class="nav" aria-label="Główna">
+    <a class="brand" href="../../">Michał Weiss</a>
+    <ul>
+      <li><a href="../../materialy/">Materiały</a></li>
+      <li><a class="here" href="./" aria-current="page">Kurs</a></li>
+      <li><a href="start.html">Jak zacząć</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="container">
+
+  <section class="page-head">
+    <p class="crumbs"><a href="../../materialy/">Materiały</a> / kurs</p>
+    <h1>Analiza danych w Pythonie</h1>
+    <p class="lead">
+      Piętnaście lekcji w notebookach Jupyter: od pierwszej zmiennej w Pythonie przez
+      pandas, wykresy i SQL do statystyki, regresji i klasyfikacji. Przykłady są na
+      prawdziwych danych: notowaniach giełdowych, cenach domów, piosenkach ze Spotify,
+      danych sklepu internetowego.
+    </p>
+    <p class="sub">
+      Każda lekcja ma dwie wersje: notebook z objaśnieniami i zadaniami oraz ten sam
+      notebook z rozwiązaniami. Lekcję można przeczytać tutaj, w przeglądarce, a potem
+      pobrać i rozwiązywać u siebie albo w Google Colab.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="analiza-danych-python.zip" download>Pobierz cały kurs (.zip, ok. 8 MB)</a>
+      <a class="btn" href="start.html">Jak zacząć: Colab albo VS Code</a>
+      <a class="btn ghost" href="lekcja.html?nr=1">Czytaj lekcję 1</a>
+    </div>
+    <p class="sub" style="margin:.9rem 0 0; font-size:.9rem">
+      W zipie są wszystkie notebooki (z zadaniami i z rozwiązaniami), folder <code>dane/</code>
+      i plik <code>requirements.txt</code> z listą bibliotek.
+    </p>
+  </section>
+
+  <section id="lekcje">
+    <h2>Lekcje</h2>
+    <p class="section-intro">
+      „Czytaj” otwiera lekcję w przeglądarce, gdzie przełącznikiem można pokazać rozwiązania.
+      „Notebook” i „Rozwiązania” pobierają pliki <code>.ipynb</code>. „Colab” otwiera lekcję
+      w Google Colab, bez instalowania czegokolwiek.
+    </p>
+    <ol class="lessons" id="spis">
+      <li class="sub">Wczytuję listę lekcji…</li>
+    </ol>
+    <noscript>
+      <p class="sub">Lista lekcji potrzebuje JavaScriptu. Pliki są też
+      <a href="https://github.com/mikub97/mikub97.github.io/tree/main/kursy/kurs-analiza">na GitHubie</a>.</p>
+    </noscript>
+  </section>
+
+  <section id="dane">
+    <h2>Dane</h2>
+    <p class="section-intro">
+      Notebooki czytają pliki z folderu <code>dane/</code>, który musi leżeć obok nich.
+      Nie trzeba go pobierać ręcznie: pierwsza komórka każdej lekcji sprawdza, czego brakuje,
+      i ściąga to z tej strony. Lekcja 06 zapisuje <code>dane/zamowienia_czyste.csv</code>,
+      z którego korzystają lekcje 07, 08 i 11.
+    </p>
+    <ul class="facts">
+      <li><strong>Fikcyjne dane sklepu i banku</strong>: <code>zamowienia.csv</code>, <code>produkty.csv</code>,
+        <code>klienci.csv</code>, <code>transakcje.csv</code>, <code>kredyty.csv</code>. Generuje je
+        <a href="dane/generuj_dane.py" download><code>generuj_dane.py</code></a> ze stałym ziarnem, więc wynik jest zawsze ten sam.</li>
+      <li><strong>Notowania giełdowe</strong>: <code>kursy_gielda.csv</code>, <code>kursy_usa.csv</code>,
+        <code>kursy_30min.csv</code> z Yahoo Finance. <code>kursy_30min.csv</code> obejmuje okres 21.09–11.12.2026.</li>
+      <li><strong>Kurs Zero to Pandas (Jovian), licencja MIT</strong>: <code>climate.txt</code>, <code>countries.csv</code>,
+        <code>italy-covid-daywise.csv</code>, <code>covid-countries-data.csv</code>. Stamtąd pochodzi też część przykładów.</li>
+      <li><strong>California Housing</strong>: <code>housing.csv</code> z repozytorium ageron/handson-ml2.</li>
+      <li><strong>Spotify</strong>: <code>spotify_songs.csv</code> z TidyTuesday (2020-01-21).</li>
+      <li><strong>Kwartet Anscombe'a</strong>: <code>anscombe.csv</code> z seaborn-data.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="container">
+  <span>© <span id="y"></span> Michał Weiss</span>
+  <span><a href="../../materialy/">Materiały</a> · <a href="../../">Strona główna</a></span>
+</footer>
+
+<script src="kurs.js"></script>
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  Kurs.spis(document.getElementById('spis'));
+</script>
+</body>
+</html>
