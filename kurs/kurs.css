@@ -4,14 +4,19 @@
    i przełącznik wersji. Zasada z README obowiązuje także tutaj: pomarańcz
    w liniach i tekście, nigdy jako wypełnione tło (poza przyciskiem akcji). */
 
-.nav a.brand { color: var(--text); opacity: 1; font-size: 1rem; }
-.nav a.here { color: var(--brand-strong); opacity: 1; font-weight: 600; }
+.nav a.brand { color: #fff; opacity: 1; font-size: 20px; }
+.nav a.here { color: #fff; opacity: 1; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
-.page-head h1 { font-size: clamp(1.5rem, 3.6vw, 2.05rem); line-height: 1.2; margin: .2rem 0 .6rem; }
+/* Nagłówek podstrony: jasnoniebieski pas jak hero strony głównej. */
+.page-head {
+  background: var(--sky-bg); margin: 0 0 2rem; padding: 40px 0 36px;
+  box-shadow: 0 0 0 100vmax var(--sky-bg); clip-path: inset(0 -100vmax);
+}
+.page-head h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: .3rem 0 .7rem; }
 .page-head .lead { font-size: 1.05rem; margin: 0 0 1rem; max-width: 68ch; }
 .page-head .crumbs { font-size: .9rem; color: var(--muted); margin: 0; }
 
-.btn.sm { padding: .38rem .7rem; font-size: .85rem; border-radius: .6rem; box-shadow: none; }
+.btn.sm { min-height: 36px; padding: .3rem .8rem; font-size: .88rem; border-radius: 10px; border-width: 1.5px; }
 .btn.sm.read { border-color: var(--brand); color: var(--brand-strong); }
 
 code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
@@ -39,15 +44,12 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberat
 }
 
 /* --- przełącznik Zadania | Rozwiązania --------------------------------- */
-.seg { display: inline-flex; border: 1px solid var(--border); border-radius: .7rem; padding: .2rem; gap: .2rem; background: var(--bg); }
+.seg { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; padding: 3px; gap: 3px; background: #fff; }
 .seg button {
   font: inherit; font-size: .92rem; border: 1px solid transparent; background: transparent;
-  color: var(--muted); padding: .4rem .9rem; border-radius: .5rem; cursor: pointer;
+  color: var(--ink); padding: .4rem 1rem; min-height: 40px; border-radius: 999px; cursor: pointer; font-weight: 600;
 }
-.seg button[aria-pressed="true"] {
-  background: var(--bg-soft); color: var(--brand-strong); font-weight: 600;
-  border-color: var(--brand); box-shadow: 0 1px 4px rgba(2, 8, 23, .08);
-}
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .lesson-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: .25rem 0 .9rem; }
 
 /* --- notebook ---------------------------------------------------------- */

@@ -5,48 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Powtórka ze stereometrii: nazwy brył, dopasowywanie nazw i szukanie kątów w bryłach. Wszystkie bryły rysowane kodem i obracane palcem.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>Stereometria</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%8A%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;}
-html{color-scheme:light dark;}
+html{color-scheme:light;}
 
 :root{
-  --bg:#f6f1e6; --surface:#ffffff; --surface-2:#eef1e3; --surface-3:#e6ead8;
-  --text:#1c2620; --text-muted:#5c6a60;
-  --accent:#2f6b52; --accent-soft:#dcece2; --accent-line:#bcdac8;
-  --warm:#c96a1f; --warm-soft:#f6e2c8;
+  /* paleta strony (wariant C, 2026-12); tylko jasny motyw */
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f6f3ee; --surface-3:#e3f1f8;
+  --text:#0b1b2b; --text-muted:#3d4b58;
+  --accent:#17627c; --accent-soft:#e3f1f8; --accent-line:#c4dbe5;
+  --warm:#c9470b; --warm-soft:#fff4ec;
   --up:#c1432f; --up-soft:#fbe6e1;
   --down:#3d6fa3; --down-soft:#dde9f4;
   --good:#2f8f5b; --good-soft:#e1f3e8;
-  --border:#ddd5bf; --shadow:0 3px 14px rgba(35,40,25,.09);
+  --border:#d5dde3; --shadow:none;
   padding-top:env(safe-area-inset-top, 0px);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0f1a16; --surface:#16241e; --surface-2:#1b2a23; --surface-3:#213229;
-    --text:#eaf1ec; --text-muted:#93a89c;
-    --accent:#5fcf9e; --accent-soft:#163227; --accent-line:#245240;
-    --warm:#f0a35a; --warm-soft:#2e2213;
-    --up:#f2796a; --up-soft:#331e1a;
-    --down:#7fb3e0; --down-soft:#182636;
-    --good:#5fcf9e; --good-soft:#15281f;
-    --border:#2a3a32; --shadow:0 3px 18px rgba(0,0,0,.35);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0f1a16; --surface:#16241e; --surface-2:#1b2a23; --surface-3:#213229;
-  --text:#eaf1ec; --text-muted:#93a89c;
-  --accent:#5fcf9e; --accent-soft:#163227; --accent-line:#245240;
-  --warm:#f0a35a; --warm-soft:#2e2213;
-  --up:#f2796a; --up-soft:#331e1a;
-  --down:#7fb3e0; --down-soft:#182636;
-  --good:#5fcf9e; --good-soft:#15281f;
-  --border:#2a3a32; --shadow:0 3px 18px rgba(0,0,0,.35);
 }
 
 body{
@@ -57,7 +36,7 @@ body{
   -webkit-text-size-adjust:100%;
 }
 .wrap{max-width:880px; margin:0 auto;}
-h1,h2,h3{font-family:'Baloo 2','Inter',sans-serif; line-height:1.2; margin:0 0 .4em;}
+h1,h2,h3{font-family:'Bricolage Grotesque','Inter',sans-serif; line-height:1.2; margin:0 0 .4em;}
 h1{font-size:clamp(1.8rem,6vw,2.5rem); font-weight:800;}
 h2{font-size:clamp(1.25rem,4.4vw,1.6rem); font-weight:700; margin-top:0;}
 h3{font-size:1.05rem; font-weight:700; margin-top:1.4em;}
@@ -186,7 +165,7 @@ input[type=range]{width:100%; accent-color:var(--accent); height:34px; margin:0;
 
 /* ---------- moduł 3 ---------- */
 .dane{font-weight:600;}
-.pytanie{font-family:'Baloo 2',sans-serif; font-size:1.12rem; font-weight:700;}
+.pytanie{font-family:'Bricolage Grotesque',sans-serif; font-size:1.12rem; font-weight:700;}
 .krok{
   margin:12px 0 0; padding:11px 14px; border-radius:12px;
   background:var(--accent-soft); border:1px solid var(--accent-line); font-weight:600;
@@ -223,7 +202,7 @@ footer{margin-top:26px; display:flex; flex-wrap:wrap; gap:10px; align-items:cent
 .lekcje{display:grid; gap:12px; grid-template-columns:1fr;}
 @media (min-width:760px){ .lekcje{grid-template-columns:repeat(3,1fr);} }
 .lekcja{background:var(--surface-2); border:1px solid var(--border); border-radius:14px; padding:12px;}
-.lekcja h4{font-family:'Baloo 2',sans-serif; font-size:1rem; margin:0 0 2px;}
+.lekcja h4{font-family:'Bricolage Grotesque',sans-serif; font-size:1rem; margin:0 0 2px;}
 .lekcja .wstep{font-size:.86rem; color:var(--text-muted); margin:0 0 8px;}
 .lekcja .klatka{font-size:.9rem; min-height:5.4em; margin:8px 0 6px;}
 .lekcja .pasek-klatek{display:flex; gap:4px; margin-bottom:8px;}
@@ -235,7 +214,7 @@ footer{margin-top:26px; display:flex; flex-wrap:wrap; gap:10px; align-items:cent
 /* ---------- typ C: cztery rysunki ---------- */
 .czworo{display:grid; gap:10px; grid-template-columns:1fr 1fr; margin-top:10px;}
 .wybor-rys{padding:6px; background:var(--surface-2); border:2px solid var(--border); border-radius:12px; cursor:pointer; text-align:center;}
-.wybor-rys .lit{font-weight:700; font-family:'Baloo 2',sans-serif; color:var(--accent);}
+.wybor-rys .lit{font-weight:700; font-family:'Bricolage Grotesque',sans-serif; color:var(--accent);}
 .wybor-rys.ok{border-color:var(--good); background:var(--good-soft);}
 .wybor-rys.zle{border-color:var(--up); background:var(--up-soft);}
 .lista-odp{display:grid; gap:8px; margin-top:10px;}
@@ -246,14 +225,22 @@ footer{margin-top:26px; display:flex; flex-wrap:wrap; gap:10px; align-items:cent
 /* ---------- quiz ---------- */
 .pasek{height:8px; border-radius:4px; background:var(--surface-3); overflow:hidden; margin-bottom:12px;}
 .pasek i{display:block; height:100%; background:var(--accent); width:0; transition:width .25s ease;}
-.quiz-pyt{font-family:'Baloo 2',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:4px;}
+.quiz-pyt{font-family:'Bricolage Grotesque',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:4px;}
 .quiz-licznik{font-size:.78rem; text-transform:uppercase; letter-spacing:.07em; color:var(--text-muted); font-weight:700;}
-.wynik{font-family:'Baloo 2',sans-serif; font-size:1.5rem; font-weight:800; color:var(--accent);}
+.wynik{font-family:'Bricolage Grotesque',sans-serif; font-size:1.5rem; font-weight:800; color:var(--accent);}
 .tematy{margin:8px 0 0; padding-left:20px;}
 .tematy li{margin-bottom:3px;}
+
+/* Pasek strony: ten sam ciemny nagłówek co na reszcie witryny. */
+.site-bar{background:#0b1b2b; margin:-20px -16px 22px; padding:10px max(24px, calc((100% - 1120px) / 2 + 24px)); min-height:68px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+.site-bar a{color:#fff; text-decoration:none; font-weight:600;}
+.site-bar a:hover{text-decoration:underline; text-underline-offset:4px;}
+.site-bar .sb-brand{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:20px;}
+:focus-visible{outline:3px solid #fe6015; outline-offset:2px;}
 </style>
 </head>
 <body>
+<nav class="site-bar" aria-label="Strona"><a class="sb-brand" href="../">Michał Weiss</a><a href="../materialy/">Materiały</a></nav>
 <div class="wrap">
 
 <header class="top">

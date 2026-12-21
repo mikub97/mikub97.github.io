@@ -4,50 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Powtórka z regresji liniowej: suwaki a i b, reszty, kwadraty reszt i metoda najmniejszych kwadratów — na danych sklepu internetowego.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>Dopasuj prostą</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;}
-html{color-scheme:light dark;}
+html{color-scheme:light;}
 
 :root{
-  --bg:#f6f1e6; --surface:#ffffff; --surface-2:#eef1e3; --surface-3:#e6ead8;
-  --text:#1c2620; --text-muted:#5c6a60;
-  --accent:#2f6b52; --accent-soft:#dcece2; --accent-line:#bcdac8;
-  --warm:#c96a1f; --warm-soft:#f6e2c8;
+  /* paleta strony (wariant C, 2026-12); tylko jasny motyw */
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f6f3ee; --surface-3:#e3f1f8;
+  --text:#0b1b2b; --text-muted:#3d4b58;
+  --accent:#17627c; --accent-soft:#e3f1f8; --accent-line:#c4dbe5;
+  --warm:#c9470b; --warm-soft:#fff4ec;
   --up:#c1432f; --up-soft:rgba(193,67,47,.16);
   --down:#3d6fa3; --down-soft:rgba(61,111,163,.16);
   --good:#2f8f5b; --good-soft:#e1f3e8;
-  --border:#ddd5bf; --shadow:0 3px 14px rgba(35,40,25,.09);
-  --grid:#e4ddc9;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0f1a16; --surface:#16241e; --surface-2:#1b2a23; --surface-3:#213229;
-    --text:#eaf1ec; --text-muted:#93a89c;
-    --accent:#5fcf9e; --accent-soft:#163227; --accent-line:#245240;
-    --warm:#f0a35a; --warm-soft:#2e2213;
-    --up:#f2796a; --up-soft:rgba(242,121,106,.20);
-    --down:#7fb3e0; --down-soft:rgba(127,179,224,.20);
-    --good:#5fcf9e; --good-soft:#15281f;
-    --border:#2a3a32; --shadow:0 3px 18px rgba(0,0,0,.35);
-    --grid:#24352d;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0f1a16; --surface:#16241e; --surface-2:#1b2a23; --surface-3:#213229;
-  --text:#eaf1ec; --text-muted:#93a89c;
-  --accent:#5fcf9e; --accent-soft:#163227; --accent-line:#245240;
-  --warm:#f0a35a; --warm-soft:#2e2213;
-  --up:#f2796a; --up-soft:rgba(242,121,106,.20);
-  --down:#7fb3e0; --down-soft:rgba(127,179,224,.20);
-  --good:#5fcf9e; --good-soft:#15281f;
-  --border:#2a3a32; --shadow:0 3px 18px rgba(0,0,0,.35);
-  --grid:#24352d;
+  --border:#d5dde3; --shadow:none;
+  --grid:#e1e8ed;
 }
 
 body{
@@ -58,7 +35,7 @@ body{
 }
 .wrap{max-width:860px; margin:0 auto;}
 
-h1,h2,h3{font-family:'Baloo 2','Inter',sans-serif; line-height:1.2; margin:0 0 .4em;}
+h1,h2,h3{font-family:'Bricolage Grotesque','Inter',sans-serif; line-height:1.2; margin:0 0 .4em;}
 h1{font-size:clamp(1.8rem,5vw,2.6rem); font-weight:800;}
 h2{font-size:clamp(1.3rem,3.6vw,1.7rem); font-weight:700; margin-top:0;}
 h3{font-size:1.08rem; font-weight:700;}
@@ -172,9 +149,17 @@ pre code{background:none; border:none; padding:0;}
 .cheat-comment{color:var(--text-muted);}
 
 footer{text-align:center; color:var(--text-muted); font-size:.88rem; margin-top:30px;}
+
+/* Pasek strony: ten sam ciemny nagłówek co na reszcie witryny. */
+.site-bar{background:#0b1b2b; margin:-24px -16px 22px; padding:10px max(24px, calc((100% - 1120px) / 2 + 24px)); min-height:68px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+.site-bar a{color:#fff; text-decoration:none; font-weight:600;}
+.site-bar a:hover{text-decoration:underline; text-underline-offset:4px;}
+.site-bar .sb-brand{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:20px;}
+:focus-visible{outline:3px solid #fe6015; outline-offset:2px;}
 </style>
 </head>
 <body>
+<nav class="site-bar" aria-label="Strona"><a class="sb-brand" href="../">Michał Weiss</a><a href="../materialy/">Materiały</a></nav>
 <div class="wrap">
 
 <header class="top">

@@ -8,8 +8,8 @@ pełny podgląd, nie przybliżenie.
 index.html      POLSKI — strona główna (strona nauczycielska, od 2026-12)
 index_en.html   angielski, ten sam układ, pod linkiem „EN”
 index_pl.html   zaślepka: stary adres wersji polskiej, meta refresh na korzeń
-style.css       jeden arkusz, wyłącznie jasny motyw: na górze komponenty podstron,
-                na dole strona główna (wszystko pod body.home)
+style.css       jeden arkusz, wyłącznie jasny motyw, wygląd wariantu C dla całej witryny:
+                na górze paleta, fonty i komponenty podstron, na dole strona główna (body.home)
 home.js         strona główna: przełącznik rodzic/szkoła i zakładki celów
 cv.pdf          budowane z ~/Documents/Research/cv/ (patrz tamtejszy README)
 abrahamson-et-al-2026-cjep-ortho.pdf        manuskrypt CJEP
@@ -80,7 +80,7 @@ wersją sprzed przejścia na `posts.json`.
 
 `/materialy/` to ręcznie pisana strona z kartami: kurs i trzy interaktywne
 powtórki. Nowa powtórka = nowy katalog w korzeniu + karta tutaj. Strona główna
-linkuje do huba z sekcji „Ucz się sam” / „Learn on your own” (EN i PL).
+linkuje do huba z górnego paska („Materiały” obok „EN”, w EN „Materials (in Polish)”).
 
 ```
 kurs/
@@ -146,8 +146,10 @@ Ta strona przeszła pięć wcieleń i warto wiedzieć, dlaczego jest, jaka jest.
 1. **Artykuł o uczeniu się ucieleśnionym** (embodied learning): czym jest, co
    mówią badania (OЯTHO jako przykład: najpierw ruch, potem symbole), jak to
    wygląda na lekcji. Pisany dla rodziców i nauczycieli, nie dla recenzentów.
-2. **Materiały z matematyki**: ujednolicony styl `/stereometria`, `/sztafeta`,
-   `/regresja` i wzory do stereometrii.
+2. **Materiały z matematyki**: wzory do stereometrii. Styl podstron ujednolicony
+   2026-12-21: `materialy/`, `kurs/`, `sztafeta/` i `hub/` biorą wygląd ze `style.css`,
+   a `stereometria/` i `regresja/` mają własne style z tą samą paletą, fontami
+   i ciemnym paskiem u góry.
 3. **Baza zadań maturalnych** ułożonych tematycznie. Wcześniej trzeba sprawdzić
    warunki wykorzystania arkuszy CKE.
 4. **Grupowe zajęcia online z programowania**: podstrona z zapisami, kiedy
@@ -159,18 +161,18 @@ Ta strona przeszła pięć wcieleń i warto wiedzieć, dlaczego jest, jaka jest.
   ustalana w rozmowie; liczby żyją wyłącznie w `Research/projects/korepetycje/`,
   poza tym repozytorium. Reguła obejmuje też komentarze w kodzie — źródło strony
   jest publiczne.
-* **Pomarańcz tylko w liniach i tekście, nigdy jako wypełnione tło.** Krótka
-  kreska pod nagłówkiem sekcji, daty w listach, krawędź cytatu, obwódki pigułek.
+* **Pomarańcz tylko w liniach i tekście, nigdy jako wypełnione tło.** Daty
+  w listach, krawędź cytatu, ramka zdjęcia, obrys fokusu.
   Jedynym wypełnieniem jest przycisk akcji. Wyróżniona kolorowym tłem karta była
   i została zdjęta — czytała się jak ranking. Na stronie głównej przycisk akcji
   ma kolor `#c9470b`, a nie `#fe6015`, bo biały tekst na jasnym pomarańczu nie
   ma kontrastu 4.5:1. Jasna brzoskwinia pod „Jak zaczynamy” to tło ramki, nie akcent.
 * **Nowego CSS praktycznie nie potrzeba.** Podstrony (`materialy/`, `kurs/`,
-  `hub/`) składają się z komponentów z górnej części `style.css`. Jeśli piszesz
-  nowy, sprawdź najpierw, czy nie powielasz `.cards`, `.facts`, `.pill` albo
-  `blockquote.paper`. Strona główna ma własne komponenty pod `body.home` i zeruje
-  tam stare reguły dla `header`, `section` i `footer`. Nie zdejmuj tych
-  zer, dopóki podstrony nie przejdą na nowy styl.
+  `sztafeta/`, `hub/`) składają się z komponentów z górnej części `style.css`:
+  ciemny `header`, `.page-head` (jasnoniebieski pas), `.card` (ramka 2 px),
+  `.btn`/`.btn.primary`, `.pill`, `.facts`, `blockquote.paper`, ciemna stopka.
+  Strona główna ma własny układ pod `body.home` i zeruje tam wspólne reguły
+  dla `header`, `section` i `footer`.
 * **`index.html` jest po polsku** (od 2026-12). Łatwo o pomyłkę, bo od września
   do grudnia 2026 było odwrotnie. Zmiana treści = zmiana w obu plikach,
   `index.html` i `index_en.html`.
