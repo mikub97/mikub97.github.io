@@ -105,22 +105,19 @@ code{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 .stage .ground{position:absolute;left:0;right:0;bottom:0;height:34px;background:#7cc46b;border-top:3px solid #5aa24c}
 .stage .ground::before{content:"";position:absolute;left:0;right:0;top:-9px;height:9px;background:radial-gradient(circle at 6px 9px,#7cc46b 5px,transparent 6px) 0 0/14px 9px repeat-x}
 .stage .score{position:absolute;left:14px;top:40px;z-index:2;background:#d9660b;color:#fff;font:700 13px Inter,sans-serif;padding:3px 10px;border-radius:6px}
-.stage .score .n4{display:none}
-.stage .score .n3,.stage .score .n4{animation:sc3 6s steps(1) infinite}.stage .score .n4{display:inline;animation-name:sc4}
+.stage .score .n1{display:none}
+.stage .score .n0,.stage .score .n1{animation:sc3 6s steps(1) infinite}.stage .score .n1{display:inline;animation-name:sc4}
 .star{position:absolute;z-index:2;left:calc(56% + 21px);top:-40px;width:34px;height:34px;filter:drop-shadow(0 0 5px rgba(255,201,40,.8));animation:star 6s linear infinite}
 .catw{position:absolute;bottom:31px;left:4%;width:76px;height:86px;animation:walk 6s ease-in-out infinite}
-.cat{width:76px;height:86px;display:block;animation:jump 6s ease-in-out infinite;overflow:visible}
+.cat{width:76px;height:86px;display:block;overflow:visible}
 .cat .lg{transform-box:fill-box;transform-origin:50% 0;animation:leg .3s ease-in-out infinite alternate}.cat .lg2{animation-direction:alternate-reverse}
 .cat .tail{transform-box:fill-box;transform-origin:0 100%;animation:tail 1.2s ease-in-out infinite alternate}
-.bubble{position:absolute;left:56px;bottom:100px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:2px 10px;font:700 14px Inter,sans-serif;white-space:nowrap;opacity:0;animation:say 6s steps(1) infinite}
-.bubble::after{content:"";position:absolute;left:8px;bottom:-9px;border-top:9px solid var(--ink);border-right:9px solid transparent}
 @keyframes cloud{to{left:110%}}
 @keyframes walk{0%{left:4%;opacity:1}45%{left:56%}88%{left:56%;opacity:1}94%{left:56%;opacity:0}95%{left:4%;opacity:0}100%{left:4%;opacity:1}}
-@keyframes jump{0%,44%{transform:translateY(0)}50%{transform:translateY(-44px)}57%,100%{transform:translateY(0)}}
-@keyframes star{0%,8%{top:-40px;transform:scale(1) rotate(0);opacity:1}50%{top:58px;transform:scale(1) rotate(180deg);opacity:1}54%{top:58px;transform:scale(2);opacity:0}99%{top:-40px;opacity:0}100%{top:-40px;opacity:1}}
+/* Gwiazdka robi to, co jej skrypt: spada; gdy dotknie kotka, wraca na górę (ustaw y) i spada dalej. */
+@keyframes star{0%,8%{top:-40px;opacity:1}50%{top:100px;opacity:1}50.01%{top:-40px}88%{top:44px;opacity:1}94%{top:52px;opacity:0}95%,99%{top:-40px;opacity:0}100%{top:-40px;opacity:1}}
 @keyframes leg{to{transform:rotate(22deg)}}
 @keyframes tail{to{transform:rotate(-18deg)}}
-@keyframes say{0%{opacity:0}52%{opacity:1}86%{opacity:0}}
 @keyframes sc3{0%{display:inline}51%{display:none}94%{display:inline}}
 @keyframes sc4{0%{display:none}51%{display:inline}94%{display:none}}
 .blocks{margin:14px 0 0 auto;width:fit-content;max-width:100%;font:600 13px/1.3 Inter,sans-serif;color:#fff}
@@ -131,15 +128,18 @@ code{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 .b .inner{margin:6px 0 0 12px}
 .b .v{display:inline-block;background:#fff;color:var(--ink);border-radius:999px;padding:0 8px;margin:0 2px;font-weight:600}
 .b .v.sens{background:#2f8fb8;color:#fff;border-radius:4px}
-.hl-move{animation:hlm 6s steps(1) infinite}.hl-touch{animation:hlt 6s steps(1) infinite}.hl-score{animation:hls 6s steps(1) infinite}.hl-say{animation:hly 6s steps(1) infinite}
+.scripts{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;align-items:flex-start}
+.scripts{font-size:12px;gap:10px;justify-content:center}.scripts .b{padding:5px 8px}.scripts .b .inner{margin:5px 0 0 8px}.scripts .b.ev{padding-top:8px}.scripts .b.ctl{padding-bottom:8px}.scripts .b .v{padding:0 6px}
+.sprite{font:700 12px Inter,sans-serif;color:var(--ink-2);margin:0 0 4px}
+.hl-move{animation:hlm 6s steps(1) infinite}.hl-touch{animation:hlt 6s steps(1) infinite}.hl-score{animation:hls 6s steps(1) infinite}.hl-top{animation:hls 6s steps(1) infinite}.hl-fall{animation:hlf 6s steps(1) infinite}
 @keyframes hlm{0%{box-shadow:0 0 0 3px #ffe066}45%,100%{box-shadow:0 2px 0 rgba(0,0,0,.15)}}
 @keyframes hlt{0%{box-shadow:none}46%{box-shadow:0 0 0 3px #ffe066}56%,100%{box-shadow:none}}
 @keyframes hls{0%{box-shadow:0 2px 0 rgba(0,0,0,.15)}50%{box-shadow:0 0 0 3px #ffe066}58%,100%{box-shadow:0 2px 0 rgba(0,0,0,.15)}}
-@keyframes hly{0%{box-shadow:0 2px 0 rgba(0,0,0,.15)}52%{box-shadow:0 0 0 3px #ffe066}86%,100%{box-shadow:0 2px 0 rgba(0,0,0,.15)}}
+@keyframes hlf{0%{box-shadow:0 2px 0 rgba(0,0,0,.15)}8%{box-shadow:0 0 0 3px #ffe066}46%{box-shadow:0 2px 0 rgba(0,0,0,.15)}58%{box-shadow:0 0 0 3px #ffe066}88%,100%{box-shadow:0 2px 0 rgba(0,0,0,.15)}}
 .flag-i{display:inline-block;width:14px;height:12px;background:#3fae5a;vertical-align:-1px;margin-left:4px;border-left:2px solid #1d5e2c;clip-path:polygon(0 0,100% 0,80% 50%,100% 100%,0 100%)}
 @media (prefers-reduced-motion:reduce){
  .stage *,.blocks *{animation:none!important}
- .catw{left:56%}.star{top:30px}.bubble{opacity:1}
+ .catw{left:56%}.star{top:30px}
 }
 </style>
 </head>
@@ -165,13 +165,12 @@ code{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
   <a class="btn btn-cta" href="mailto:mikub97@gmail.com?subject=Kurs%20Scratch%20%E2%80%94%20zapis">Zapytaj o wolne miejsce</a>
  </div>
  <div class="scene">
-  <figure class="stage" aria-label="Animacja: kotek idzie w prawo, podskakuje i łapie spadającą gwiazdkę, licznik punktów rośnie z 3 na 4, a kotek mówi „Mam!”. Robi dokładnie to, co mówi skrypt obok">
+  <figure class="stage" aria-label="Animacja: kotek idzie w prawo, łapie spadającą gwiazdkę, licznik punktów rośnie z 0 na 1, a gwiazdka wraca na górę i spada znowu. Kotek i gwiazdka robią dokładnie to, co mówią ich skrypty pod spodem">
    <figcaption>Gra, jaką dziecko składa z bloczków</figcaption>
    <div class="sun" aria-hidden="true"></div><div class="cloud" aria-hidden="true"></div><div class="cloud c2" aria-hidden="true"></div>
-   <div class="score" aria-hidden="true">punkty: <span class="n3">3</span><span class="n4">4</span></div>
+   <div class="score" aria-hidden="true">punkty: <span class="n0">0</span><span class="n1">1</span></div>
    <svg class="star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5.3 11.6 12.7 1.3-9.5 8.6 2.7 12.5L20 29.6 8.8 36l2.7-12.5L2 14.9l12.7-1.3z" fill="#ffc928" stroke="#b8860b" stroke-width="2.5" stroke-linejoin="round"/></svg>
    <div class="catw" aria-hidden="true">
-    <span class="bubble">Mam!</span>
     <svg class="cat" viewBox="0 0 80 90" aria-hidden="true">
      <path class="tail" d="M58 70 C76 68 78 50 70 40" fill="none" stroke="#0b1b2b" stroke-width="9" stroke-linecap="round"/>
      <path class="tail" d="M58 70 C76 68 78 50 70 40" fill="none" stroke="#7fb9d4" stroke-width="4.5" stroke-linecap="round"/>
@@ -193,15 +192,28 @@ code{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
    </div>
    <div class="ground" aria-hidden="true"></div>
   </figure>
-  <div class="blocks" aria-label="Skrypt kotka: kiedy kliknięto zieloną flagę, zawsze: jeżeli naciśnięto strzałkę w prawo, zmień x o 10; jeżeli dotyka gwiazdki, zmień punkty o 1 i powiedz Mam!">
-   <div class="b ev">kiedy kliknięto <span class="flag-i" aria-hidden="true"></span></div>
-   <div class="b ctl">zawsze
-    <div class="inner">
-     <div class="b ctl">jeżeli <span class="v sens">klawisz → naciśnięty?</span> to
-      <div class="inner"><div class="b mo hl-move">zmień x o <span class="v">10</span></div></div>
+  <div class="blocks scripts" aria-label="Dwa skrypty. Kotek: kiedy kliknięto zieloną flagę, ustaw punkty na 0, zawsze: jeżeli klawisz strzałka w prawo naciśnięty, zmień x o 10. Gwiazdka: kiedy kliknięto zieloną flagę, zawsze: zmień y o minus 5; jeżeli dotyka Kotka, zmień punkty o 1 i ustaw y na 180">
+   <div>
+    <p class="sprite">Duszek: Kotek</p>
+    <div class="b ev">kiedy kliknięto <span class="flag-i" aria-hidden="true"></span></div>
+    <div class="b var">ustaw <span class="v">punkty</span> na <span class="v">0</span></div>
+    <div class="b ctl">zawsze
+     <div class="inner">
+      <div class="b ctl">jeżeli <span class="v sens">klawisz → naciśnięty?</span> to
+       <div class="inner"><div class="b mo hl-move">zmień x o <span class="v">10</span></div></div>
+      </div>
      </div>
-     <div class="b ctl hl-touch">jeżeli <span class="v sens">dotyka gwiazdki?</span> to
-      <div class="inner"><div class="b var hl-score">zmień <span class="v">punkty</span> o <span class="v">1</span></div><div class="b looks hl-say">powiedz <span class="v">Mam!</span></div></div>
+    </div>
+   </div>
+   <div>
+    <p class="sprite">Duszek: Gwiazdka</p>
+    <div class="b ev">kiedy kliknięto <span class="flag-i" aria-hidden="true"></span></div>
+    <div class="b ctl">zawsze
+     <div class="inner">
+      <div class="b mo hl-fall">zmień y o <span class="v">-5</span></div>
+      <div class="b ctl hl-touch">jeżeli <span class="v sens">dotyka Kotek?</span> to
+       <div class="inner"><div class="b var hl-score">zmień <span class="v">punkty</span> o <span class="v">1</span></div><div class="b mo hl-top">ustaw y na <span class="v">180</span></div></div>
+      </div>
      </div>
     </div>
    </div>
