@@ -16,7 +16,8 @@ abrahamson-et-al-2026-cjep-ortho.pdf        manuskrypt CJEP
 from-center-to-circle-esri-2026-poster.pdf  poster z ESRI 2026
 img/            portret i flagi
 img/logos/      loga placówek do osi czasu w „Doświadczeniu” (96 px, ze stron placówek)
-materialy/      hub materiałów edukacyjnych (PL): kurs + /regresja, /stereometria, /sztafeta
+egzamin-osmoklasisty/  powtórka z matematyki przed E8 (dawniej Sztafeta, /sztafeta/ przekierowuje)
+materialy/      hub materiałów edukacyjnych (PL): kurs + /regresja, /stereometria, /egzamin-osmoklasisty
 kursy/          wszystkie kursy:
   kurs-analiza/   „Analiza danych w Pythonie": notebooki, dane, czytnik — patrz niżej
   kurs-scratch/   kurs Scratch dla dzieci 8–11 lat (PL), samodzielny plik HTML
@@ -158,13 +159,29 @@ Ta strona przeszła pięć wcieleń i warto wiedzieć, dlaczego jest, jaka jest.
    mówią badania (OЯTHO jako przykład: najpierw ruch, potem symbole), jak to
    wygląda na lekcji. Pisany dla rodziców i nauczycieli, nie dla recenzentów.
 2. **Materiały z matematyki**: wzory do stereometrii. Styl podstron ujednolicony
-   2026-12-21: `materialy/`, `kursy/kurs-analiza/`, `sztafeta/` i `hub/` biorą wygląd ze `style.css`,
-   a `stereometria/` i `regresja/` mają własne style z tą samą paletą, fontami
+   2026-12-21: `materialy/`, `kursy/kurs-analiza/` i `hub/` biorą wygląd ze `style.css`,
+   a `stereometria/`, `egzamin-osmoklasisty/` i `regresja/` mają własne style z tą samą paletą, fontami
    i ciemnym paskiem u góry.
 3. **Baza zadań maturalnych** ułożonych tematycznie. Wcześniej trzeba sprawdzić
    warunki wykorzystania arkuszy CKE.
 4. **Grupowe zajęcia online z programowania**: podstrona z zapisami, kiedy
    oferta będzie konkretna.
+
+## Powtórki: `stereometria/` i `egzamin-osmoklasisty/`
+
+Obie są zbudowane tak samo, bez wspólnego CSS z resztą witryny:
+
+```
+index.html   cała strona: style i logika w środku, karty modułów, ciemny pasek u góry
+zadania.js   treści i klucze odpowiedzi (Stereo.Zadania / E8.Zadania), działa też w node
+test.js      sprawdzenia: `node test.js` w terminalu albo test.html w przeglądarce
+test.html    to samo w przeglądarce, plus błędy konsoli
+```
+
+Test nie ufa kluczom: tam, gdzie się da, liczy wynik drugą drogą. Powtórka E8
+trzyma wynik w adresie (`#w=…`) i w `localStorage` pod kluczami `sztafeta-*`.
+Nie zmieniaj ani kodowania wyniku, ani nazw kluczy: linki wysłane nauczycielom
+i historia uczniów przestałyby działać (test pilnuje kodowania).
 
 ## Zasady, które łatwo złamać przez przypadek
 
@@ -179,7 +196,7 @@ Ta strona przeszła pięć wcieleń i warto wiedzieć, dlaczego jest, jaka jest.
   ma kolor `#c9470b`, a nie `#fe6015`, bo biały tekst na jasnym pomarańczu nie
   ma kontrastu 4.5:1. Jasna brzoskwinia pod „Jak zaczynamy” to tło ramki, nie akcent.
 * **Nowego CSS praktycznie nie potrzeba.** Podstrony (`materialy/`, `kursy/`,
-  `sztafeta/`, `hub/`) składają się z komponentów z górnej części `style.css`:
+  `hub/`) składają się z komponentów z górnej części `style.css`:
   ciemny `header`, `.page-head` (jasnoniebieski pas), `.card` (ramka 2 px),
   `.btn`/`.btn.primary`, `.pill`, `.facts`, `blockquote.paper`, ciemna stopka.
   Strona główna ma własny układ pod `body.home` i zeruje tam wspólne reguły

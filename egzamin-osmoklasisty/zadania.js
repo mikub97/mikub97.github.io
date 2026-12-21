@@ -1,4 +1,4 @@
-/* zadania.js: bank zadań Sztafety (egzamin ósmoklasisty, matematyka).
+/* zadania.js — bank zadań powtórki przed egzaminem ósmoklasisty (matematyka).
  *
  * Każda umiejętność ma generator, który za każdym razem losuje inne liczby.
  * Dzięki temu „druga szansa” po błędzie i kolejne podejścia nie powtarzają
@@ -9,6 +9,7 @@
  *   pf    { type, text, statements[{text, truth}], note } prawda / fałsz
  *   num   { type, text, answer, unit, label, note }      wpisanie liczby
  *
+ * Tu jest też kodowanie wyniku do adresu (#w=…), żeby test mógł je sprawdzić.
  * Ten sam plik działa w przeglądarce i w node (test.js).
  */
 (function (root) {
@@ -867,12 +868,34 @@
   const byId = {};
   SKILLS.forEach((s) => { byId[s.id] = s; });
 
-  root.Sztafeta = {
-    DZIALY, SKILLS, byId, setRng, parseNum, isCorrectNum, num, shuffle,
+  // --- wynik w adresie ---------------------------------------------------
+  // { v:1, n: imię, d: 'RRRR-MM-DD', m: 'd9' | 'd18' | 't:<dział>', t: minuty,
+  //   r: [[id umiejętności, 2|1|0], …] } → JSON → UTF-8 → base64url.
+  // Format się nie zmienia: linki wysłane jeszcze ze Sztafety działają dalej.
+  function zakoduj(r) {
+    const bytes = new TextEncoder().encode(JSON.stringify(r));
+    let bin = '';
+    bytes.forEach((b) => { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function odkoduj(code) {
+    try {
+      const bin = atob(String(code).replace(/-/g, '+').replace(/_/g, '/'));
+      const r = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+      if (!r || r.v !== 1 || !Array.isArray(r.r)) return null;
+      r.r = r.r.filter((x) => Array.isArray(x) && byId[x[0]] && [0, 1, 2].indexOf(x[1]) >= 0);
+      r.n = typeof r.n === 'string' ? r.n.slice(0, 30) : '';
+      return r.r.length ? r : null;
+    } catch (e) { return null; }
+  }
+
+  root.E8 = root.E8 || {};
+  root.E8.Zadania = {
+    DZIALY, SKILLS, byId, setRng, parseNum, isCorrectNum, num, shuffle, zakoduj, odkoduj,
     skillsOf: (dzial) => SKILLS.filter((s) => s.dzial === dzial),
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = (typeof window !== 'undefined' ? window : globalThis).Sztafeta;
+  module.exports = (typeof window !== 'undefined' ? window : globalThis).E8.Zadania;
 }

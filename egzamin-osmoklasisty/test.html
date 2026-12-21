@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Powtórka przed egzaminem ósmoklasisty — test</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif; margin:0; padding:16px; background:#f6f3ee; color:#0b1b2b;}
+h1{font-size:1.3rem; margin:0 0 10px;}
+#werdykt{font-weight:700; font-size:1.1rem; padding:12px 14px; border-radius:10px; margin-bottom:14px; border:2px solid;}
+#werdykt.pass{background:#e1f3e8; border-color:#2f8f5b; color:#1d6b40;}
+#werdykt.fail{background:#fbe6e1; border-color:#c1432f; color:#8f2718;}
+ol{padding-left:22px; margin:0;}
+li{margin-bottom:3px;}
+li.zle{color:#8f2718; font-weight:700;}
+li .info{display:block; color:#3d4b58; font-weight:400;}
+#probki{display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); margin-top:18px;}
+#probki > div{background:#fff; border:1px solid #d5dde3; border-radius:8px; padding:8px 10px; font-size:.88rem;}
+#probki b{display:block; font-size:.78rem; color:#17627c; text-transform:uppercase; letter-spacing:.05em;}
+</style>
+<script>
+/* Łapiemy błędy ZANIM wczytają się skrypty strony — werdykt ma obejmować
+   także „brak błędów w konsoli”, nie tylko zgodność kluczy. */
+window.__bledyKonsoli = [];
+window.addEventListener('error', function(e){
+  window.__bledyKonsoli.push('window.onerror: ' + (e.message || e.error));
+});
+(function(){
+  var orig = console.error, origW = console.warn;
+  console.error = function(){ window.__bledyKonsoli.push('console.error: ' + Array.prototype.join.call(arguments,' ')); orig.apply(console, arguments); };
+  console.warn = function(){ window.__bledyKonsoli.push('console.warn: ' + Array.prototype.join.call(arguments,' ')); origW.apply(console, arguments); };
+})();
+</script>
+</head>
+<body>
+<h1>Powtórka przed egzaminem ósmoklasisty — test generatorów i wyniku</h1>
+<div id="werdykt">liczę…</div>
+<ol id="lista"></ol>
+<h2 style="font-size:1rem">Po jednym losowym zadaniu z każdej umiejętności</h2>
+<div id="probki"></div>
+
+<script src="zadania.js"></script>
+<script src="test.js"></script>
+<script>
+(function(){
+  var Z = E8.Zadania;
+  var wynik = E8.Test.run();
+  var lista = document.getElementById('lista');
+  wynik.wyniki.forEach(function(w){
+    var li = document.createElement('li');
+    li.className = w.ok ? '' : 'zle';
+    li.textContent = (w.ok ? 'ok — ' : 'BŁĄD — ') + w.nazwa;
+    if(w.info){ var s = document.createElement('span'); s.className='info'; s.textContent = '→ ' + w.info; li.appendChild(s); }
+    lista.appendChild(li);
+  });
+
+  /* próbki: tak jak zobaczy je uczeń, z poprawną odpowiedzią */
+  var host = document.getElementById('probki');
+  Z.SKILLS.forEach(function(sk){
+    var q = sk.gen(), d = document.createElement('div'), odp;
+    if(q.type === 'abcd') odp = 'ABCD'[q.correct] + '. ' + q.choices[q.correct];
+    else if(q.type === 'pf') odp = q.statements.map(function(s){ return (s.truth ? 'P' : 'F') + ': ' + s.text; }).join(' / ');
+    else odp = (q.label ? q.label + ' ' : '') + Z.num(q.answer) + (q.unit ? ' ' + q.unit : '');
+    var b = document.createElement('b'); b.textContent = sk.dzial + ' · ' + sk.id;
+    d.appendChild(b);
+    d.appendChild(document.createTextNode(q.text + ' → ' + odp));
+    host.appendChild(d);
+  });
+
+  setTimeout(function(){
+    var bledy = wynik.bledy.length, konsola = window.__bledyKonsoli;
+    var el = document.getElementById('werdykt');
+    var ok = bledy === 0 && konsola.length === 0;
+    el.className = ok ? 'pass' : 'fail';
+    el.textContent = (ok ? 'PASS' : 'BŁĄD') + ': ' + (wynik.ile - bledy) + '/' + wynik.ile + ' sprawdzeń, ' +
+      (konsola.length ? 'błędy konsoli: ' + konsola.join(' | ') : 'brak błędów w konsoli');
+    document.title = (ok ? 'PASS' : 'BŁĄD') + ' — Powtórka E8 test';
+  }, 0);
+})();
+</script>
+</body>
+</html>

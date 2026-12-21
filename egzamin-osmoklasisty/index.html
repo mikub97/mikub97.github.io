@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Powtórka z matematyki przed egzaminem ósmoklasisty: diagnoza ze wszystkich działów albo trening jednego działu. Zadania jak w arkuszu (wybór odpowiedzi, prawda/fałsz, wpisanie wyniku), wyjaśnienie i druga szansa po błędzie, wynik do wysłania nauczycielowi.">
+<meta name="color-scheme" content="light">
+<title>Powtórka przed egzaminem ósmoklasisty</title>
+<link rel="canonical" href="https://mikub97.github.io/egzamin-osmoklasisty/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%8F%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{color-scheme:light;}
+
+:root{
+  /* paleta strony (wariant C, 2026-12); tylko jasny motyw — ta sama co w /stereometria */
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f6f3ee; --surface-3:#e3f1f8;
+  --text:#0b1b2b; --text-muted:#3d4b58;
+  --accent:#17627c; --accent-soft:#e3f1f8; --accent-line:#c4dbe5;
+  --warm:#c9470b; --warm-soft:#fff4ec;
+  --up:#c1432f; --up-soft:#fbe6e1;
+  --down:#3d6fa3; --down-soft:#dde9f4;
+  --good:#2f8f5b; --good-soft:#e1f3e8;
+  --border:#d5dde3; --shadow:none;
+  padding-top:env(safe-area-inset-top, 0px);
+}
+
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.6;
+  padding:20px 16px 56px;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:880px; margin:0 auto;}
+h1,h2,h3{font-family:'Bricolage Grotesque','Inter',sans-serif; line-height:1.2; margin:0 0 .4em;}
+h1{font-size:clamp(1.8rem,6vw,2.5rem); font-weight:800;}
+h2{font-size:clamp(1.25rem,4.4vw,1.6rem); font-weight:700; margin-top:0;}
+h3{font-size:1.05rem; font-weight:700; margin-top:1.4em;}
+p{margin:0 0 .85em;}
+a{color:var(--accent);}
+[hidden]{display:none!important;}
+
+header.top{margin-bottom:20px;}
+header.top .lead{color:var(--text-muted); max-width:60ch;}
+.kicker{
+  display:inline-block; font-size:.76rem; font-weight:700; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--accent);
+  background:var(--accent-soft); border:1px solid var(--accent-line);
+  padding:4px 11px; border-radius:999px; margin-bottom:10px;
+}
+.note{font-size:.9rem; color:var(--text-muted);}
+
+nav.spis{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;}
+nav.spis a{
+  text-decoration:none; font-weight:600; font-size:.92rem;
+  background:var(--surface); border:1px solid var(--border); border-radius:999px;
+  padding:7px 14px; color:var(--text);
+}
+section.card{
+  background:var(--surface); border:1px solid var(--border); border-radius:16px;
+  padding:clamp(14px,3vw,24px); margin-bottom:20px; box-shadow:var(--shadow);
+  scroll-margin-top:12px;
+}
+
+button{
+  font:inherit; font-weight:600; cursor:pointer;
+  background:var(--surface-3); color:var(--text);
+  border:1px solid var(--border); border-radius:10px; padding:10px 14px;
+  min-height:44px; transition:transform .08s ease, background .15s ease;
+}
+button:hover{background:var(--accent-soft);}
+button:active{transform:translateY(1px);}
+button:disabled{cursor:default; transform:none;}
+button.primary{background:var(--accent); color:var(--surface); border-color:var(--accent);}
+button.mini{padding:8px 12px; min-height:40px; font-size:.86rem; font-weight:600;}
+.btns{display:flex; flex-wrap:wrap; gap:9px; margin-top:12px;}
+
+.odzew{margin:12px 0 0; padding:11px 14px; border-radius:12px; font-weight:600; font-size:.95rem;}
+.odzew:empty{display:none;}
+.odzew.dobrze{background:var(--good-soft); border:1px solid var(--good); color:var(--good);}
+.odzew.nie{background:var(--up-soft); border:1px solid var(--up);}
+.odzew.info{background:var(--surface-2); border:1px solid var(--border);}
+.odzew small{display:block; font-weight:500; color:var(--text-muted); margin-top:3px;}
+.odzew .wyjasnienie{display:block; font-weight:500; color:var(--text); margin-top:6px; white-space:pre-line;}
+
+footer{margin-top:26px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; color:var(--text-muted); font-size:.88rem;}
+
+/* ---------- przełączniki ---------- */
+.przelacznik{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px;}
+.przelacznik button{padding:7px 12px; min-height:40px; font-size:.86rem; border-radius:999px;}
+.przelacznik button.akt{background:var(--accent); color:var(--surface); border-color:var(--accent);}
+.sterowanie .etykieta{font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--text-muted); margin-bottom:4px; display:block;}
+.chipy{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+.chipy button{min-height:40px; padding:6px 12px; font-size:.88rem; border-radius:10px;}
+
+/* ---------- start ---------- */
+.imie{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:0 0 14px;}
+.imie label{font-weight:600;}
+input[type=text]{
+  font:inherit; font-size:1.05rem; padding:9px 12px; min-height:44px;
+  border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text);
+}
+.imie input{width:14rem; max-width:100%;}
+.wznow{border-color:var(--warm); background:var(--warm-soft);}
+.historia{list-style:none; margin:0; padding:0;}
+.historia li{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; padding:8px 0; border-top:1px solid var(--border);}
+.historia li:first-child{border-top:0;}
+
+/* ---------- zadanie ---------- */
+.gora{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px;}
+.gora .quiz-licznik{margin-left:auto;}
+.quiz-licznik{font-size:.78rem; text-transform:uppercase; letter-spacing:.07em; color:var(--text-muted); font-weight:700;}
+.tor{list-style:none; display:flex; gap:4px; padding:0; margin:10px 0 16px;}
+.tor li{flex:1; height:8px; border-radius:4px; background:var(--surface-3);}
+.tor li.o2{background:var(--good);}
+.tor li.o1{background:var(--down);}
+.tor li.o0{background:var(--up);}
+.tor li.akt{background:var(--surface); box-shadow:inset 0 0 0 2px var(--text);}
+.meta{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-bottom:6px;}
+.dzial{font-size:.7rem; text-transform:uppercase; letter-spacing:.07em; color:var(--accent); font-weight:700;}
+.umiejetnosc{font-size:.88rem; color:var(--text-muted);}
+.druga{font-size:.78rem; font-weight:700; color:var(--warm); background:var(--warm-soft); border:1px solid var(--warm); border-radius:999px; padding:1px 9px;}
+.quiz-pyt{font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(1.1rem,3.2vw,1.3rem); font-weight:700; margin:0 0 12px; max-width:60ch; line-height:1.4;}
+.quiz-pyt:focus{outline:none;}
+
+.lista-odp{display:grid; gap:8px; grid-template-columns:1fr;}
+@media (min-width:600px){ .lista-odp{grid-template-columns:1fr 1fr;} }
+.lista-odp button{text-align:left; min-height:52px; line-height:1.35; display:flex; align-items:center; gap:10px; font-size:1.02rem;}
+.lista-odp .lit{flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--surface); border:1px solid var(--border); font-family:'Bricolage Grotesque',sans-serif; font-weight:700; color:var(--accent);}
+.lista-odp button.ok{background:var(--good-soft); border-color:var(--good); color:var(--good);}
+.lista-odp button.zle{background:var(--up-soft); border-color:var(--up);}
+
+.pf{border:1px solid var(--border); border-radius:12px; overflow:hidden;}
+.pf-rzad{display:flex; align-items:center; gap:12px; padding:10px 12px; border-top:1px solid var(--border); background:var(--surface-2);}
+.pf-rzad:first-child{border-top:0;}
+.pf-rzad .zd{flex:1; font-size:1.02rem;}
+.pf-rzad .znak{font-size:.85rem; font-weight:700; min-width:7rem;}
+.pf-rzad .przelacznik{margin:0; flex:none;}
+.pf-rzad .przelacznik button{width:48px; min-height:44px; padding:0; font-size:1rem;}
+.pf-rzad.ok{background:var(--good-soft);} .pf-rzad.ok .znak{color:var(--good);}
+.pf-rzad.zle{background:var(--up-soft);} .pf-rzad.zle .znak{color:var(--up);}
+@media (max-width:560px){ .pf-rzad{flex-wrap:wrap;} .pf-rzad .zd{flex-basis:100%;} }
+
+.liczba{display:flex; flex-wrap:wrap; align-items:center; gap:8px;}
+.liczba .lbl{font-size:1.1rem; font-weight:700;}
+.liczba input{width:9rem; font-size:1.2rem; font-variant-numeric:tabular-nums;}
+.liczba .jedn{font-size:1.05rem; color:var(--text-muted);}
+.liczba input.ok{border:2px solid var(--good); background:var(--good-soft);}
+.liczba input.zle{border:2px solid var(--up); background:var(--up-soft);}
+.podpowiedz{font-size:.88rem; color:var(--text-muted); margin:8px 0 0;}
+.podpowiedz.uwaga{color:var(--up); font-weight:600;}
+
+/* ---------- wynik ---------- */
+.wynik{font-family:'Bricolage Grotesque',sans-serif; font-size:1.5rem; font-weight:800; color:var(--accent);}
+.liczniki{display:grid; gap:10px; grid-template-columns:repeat(3,1fr); margin:12px 0 18px;}
+@media (max-width:480px){ .liczniki{grid-template-columns:1fr;} }
+.liczniki div{border:1px solid var(--border); border-radius:12px; padding:10px 14px; background:var(--surface-2);}
+.liczniki b{display:block; font-family:'Bricolage Grotesque',sans-serif; font-size:1.8rem; line-height:1.15;}
+.liczniki .o2{border-top:4px solid var(--good);} .liczniki .o2 b{color:var(--good);}
+.liczniki .o1{border-top:4px solid var(--down);} .liczniki .o1 b{color:var(--down);}
+.liczniki .o0{border-top:4px solid var(--up);} .liczniki .o0 b{color:var(--up);}
+.mapa-dzial{border-top:1px solid var(--border); padding:10px 0;}
+.mapa-dzial h3{margin:0 0 4px; font-size:.98rem;}
+.mapa-rzad{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px; padding:3px 0; font-size:.95rem;}
+.kropki{display:inline-flex; gap:4px; margin-right:8px; vertical-align:middle;}
+.kropka{width:12px; height:12px; border-radius:50%; display:inline-block;}
+.kropka.o2{background:var(--good);} .kropka.o1{background:var(--down);} .kropka.o0{background:var(--up);}
+.etykieta-o{font-size:.82rem; font-weight:600; padding:1px 9px; border-radius:999px; border:1px solid; white-space:nowrap;}
+.etykieta-o.o2{color:var(--good); border-color:var(--good); background:var(--good-soft);}
+.etykieta-o.o1{color:var(--down); border-color:var(--down); background:var(--down-soft);}
+.etykieta-o.o0{color:var(--up); border-color:var(--up); background:var(--up-soft);}
+.legenda{display:flex; flex-wrap:wrap; gap:4px 16px; font-size:.86rem; color:var(--text-muted); margin-top:8px;}
+.legenda span{display:inline-flex; align-items:center; gap:6px;}
+.tematy{margin:8px 0 0; padding-left:20px;}
+.tematy li{margin-bottom:8px;}
+.tematy .rada{display:block; color:var(--text-muted); font-size:.92rem;}
+.status{min-height:1.5em; margin:8px 0 0; font-size:.9rem; color:var(--good); font-weight:600;}
+
+/* Pasek strony: ten sam ciemny nagłówek co na reszcie witryny. */
+.site-bar{background:#0b1b2b; margin:-20px -16px 22px; padding:10px max(24px, calc((100% - 1120px) / 2 + 24px)); min-height:68px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+.site-bar a{color:#fff; text-decoration:none; font-weight:600;}
+.site-bar a:hover{text-decoration:underline; text-underline-offset:4px;}
+.site-bar .sb-brand{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:20px;}
+:focus-visible{outline:3px solid #fe6015; outline-offset:2px;}
+</style>
+</head>
+<body>
+<nav class="site-bar" aria-label="Strona"><a class="sb-brand" href="../">Michał Weiss</a><a href="../materialy/">Materiały</a></nav>
+<div class="wrap">
+
+<header class="top">
+  <span class="kicker">Matematyka · klasa 8</span>
+  <h1>Powtórka przed egzaminem ósmoklasisty ✏️</h1>
+  <p class="lead">Zadania wyglądają jak w arkuszu: wybór odpowiedzi, prawda albo fałsz i wpisanie wyniku. Po błędzie dostajesz wyjaśnienie i drugą szansę na podobnym zadaniu z innymi liczbami. Na koniec wynik, który możesz wysłać nauczycielowi.</p>
+</header>
+
+<!-- ===== START ===== -->
+<div id="ekran-start">
+  <nav class="spis">
+    <a href="#m1">1. Diagnoza</a>
+    <a href="#m2">2. Trening działu</a>
+    <a href="#m3" id="spis-wyniki" hidden>3. Twoje wyniki</a>
+  </nav>
+
+  <section class="card wznow" id="wznow" hidden>
+    <p><b>Masz niedokończoną sesję:</b> <span id="wznow-opis"></span></p>
+    <div class="btns">
+      <button class="primary" id="wznow-tak">Kontynuuj</button>
+      <button id="wznow-nie">Porzuć i zacznij od nowa</button>
+    </div>
+  </section>
+
+  <section class="card" id="m1">
+    <h2>1. Diagnoza</h2>
+    <p>Zadania ze wszystkich 9 działów egzaminu. Na koniec mapa: co umiesz od razu, co po wyjaśnieniu, a co trzeba powtórzyć.</p>
+    <div class="imie">
+      <label for="imie">Imię</label>
+      <input id="imie" type="text" maxlength="30" autocomplete="given-name" placeholder="np. Ola">
+      <span class="note">nieobowiązkowe, pojawi się w wyniku dla nauczyciela</span>
+    </div>
+    <div class="sterowanie">
+      <span class="etykieta">długość</span>
+      <div class="przelacznik" id="dlugosc">
+        <button data-dlugosc="d9" class="akt" aria-pressed="true">krótka · 9 zadań</button>
+        <button data-dlugosc="d18" aria-pressed="false">pełna · 18 zadań</button>
+      </div>
+    </div>
+    <p class="note" id="czas-diagnozy">Około 10–15 minut.</p>
+    <div class="btns"><button class="primary" id="start-diagnoza">Zacznij diagnozę</button></div>
+  </section>
+
+  <section class="card" id="m2">
+    <h2>2. Trening działu</h2>
+    <p>8 zadań z jednego działu, za każdym razem z innymi liczbami. Na rozgrzewkę na początku lekcji albo jako praca domowa.</p>
+    <div class="chipy" id="dzialy"></div>
+  </section>
+
+  <section class="card" id="m3" hidden>
+    <h2>3. Twoje wyniki</h2>
+    <p class="note">Zapisane tylko w tej przeglądarce.</p>
+    <ul class="historia" id="historia"></ul>
+  </section>
+</div>
+
+<!-- ===== ZADANIE ===== -->
+<section class="card" id="ekran-gra" hidden>
+  <div class="gora">
+    <span class="note" id="tryb-opis"></span>
+    <span class="quiz-licznik" id="licznik"></span>
+  </div>
+  <ol class="tor" id="tor" aria-hidden="true"></ol>
+  <div class="meta">
+    <span class="dzial" id="q-dzial"></span>
+    <span class="umiejetnosc" id="q-umiejetnosc"></span>
+    <span class="druga" id="q-druga" hidden>druga szansa</span>
+  </div>
+  <p class="quiz-pyt" id="q-tekst" tabindex="-1"></p>
+  <div id="odp"></div>
+  <div class="odzew" id="odzew" role="status" aria-live="polite"></div>
+  <div class="btns">
+    <button class="primary" id="dalej" hidden>Dalej</button>
+    <button class="mini" id="przerwij">przerwij</button>
+  </div>
+</section>
+
+<!-- ===== WYNIK ===== -->
+<div id="ekran-wynik" hidden>
+  <section class="card">
+    <span class="quiz-licznik">wynik</span>
+    <h2 class="wynik" id="wynik-h">Wynik</h2>
+    <p class="note" id="wynik-opis"></p>
+    <div class="liczniki" id="liczniki"></div>
+    <div id="mapa"></div>
+  </section>
+
+  <section class="card">
+    <h2>Co powtórzyć</h2>
+    <ul class="tematy" id="powtorka"></ul>
+    <div class="btns" id="powtorka-trening"></div>
+  </section>
+
+  <section class="card">
+    <h2>Wyślij wynik nauczycielowi</h2>
+    <p class="note">Link zawiera tylko imię i wynik. Nic nie jest zapisywane na żadnym serwerze: wynik otworzy się u każdego, kto dostanie link.</p>
+    <div class="imie">
+      <label for="imie-wynik">Imię</label>
+      <input id="imie-wynik" type="text" maxlength="30" autocomplete="given-name" placeholder="np. Ola">
+    </div>
+    <div class="btns">
+      <button class="primary" id="kopiuj-link">Kopiuj link do wyniku</button>
+      <button id="kopiuj-tekst">Kopiuj jako tekst</button>
+      <button id="udostepnij" hidden>Udostępnij…</button>
+    </div>
+    <p class="status" id="kopiuj-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="btns">
+    <button id="jeszcze-raz">Jeszcze raz to samo</button>
+    <button id="do-startu">Wybierz inny tryb</button>
+  </div>
+</div>
+
+<noscript><section class="card"><p>Powtórka działa w przeglądarce i potrzebuje JavaScriptu.</p></section></noscript>
+
+<footer>
+  <span>Zadania losowane, za każdym razem z innymi liczbami. Wyniki zostają w tej przeglądarce.</span>
+  <span>
+    <button class="mini" id="zeruj">wyczyść historię</button>
+    &nbsp;·&nbsp;<a href="../materialy/">wszystkie materiały</a>
+  </span>
+</footer>
+
+</div>
+
+<script src="zadania.js"></script>
+<script>
+(function(){
+  'use strict';
+  var Z = E8.Zadania;
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, tekst){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(tekst != null) e.textContent = tekst;
+    return e;
+  }
+
+  /* ---------------- stan: localStorage w try/catch ----------------
+   * Nazwy kluczy zostały z czasów, gdy strona nazywała się Sztafeta —
+   * dzięki temu uczniowie nie tracą historii wyników. */
+  var KLUCZ = 'sztafeta-v3', HISTORIA = 'sztafeta-historia', IMIE = 'sztafeta-imie';
+  function wczytaj(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+  function zapisz(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function usun(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+  var TRENING = 8, MAX_MS = 5 * 60 * 1000;
+  var OPIS = { 2:'od razu', 1:'po wyjaśnieniu', 0:'do powtórki' };
+  var LITERY = ['A','B','C','D'];
+
+  var sesja = null;      /* bieżąca sesja */
+  var start = 0;         /* kiedy pokazano bieżące zadanie */
+  var wynik = null;      /* wyświetlany wynik: { r, kod } */
+  var dlugosc = 'd9';
+
+  function nazwaDzialu(id){
+    for(var i = 0; i < Z.DZIALY.length; i++) if(Z.DZIALY[i].id === id) return Z.DZIALY[i].name;
+    return id;
+  }
+  function opisTrybu(m){
+    if(m === 'd9') return 'diagnoza krótka';
+    if(m === 'd18') return 'diagnoza pełna';
+    if(m && m.indexOf('t:') === 0) return 'trening: ' + nazwaDzialu(m.slice(2));
+    return 'sesja';
+  }
+  function dzis(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth()+1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function dataPl(iso){
+    var p = String(iso).split('-');
+    return p.length === 3 ? Number(p[2]) + '.' + p[1] + '.' + p[0] : '';
+  }
+  function zlicz(r){
+    var c = { 0:0, 1:0, 2:0 };
+    r.forEach(function(x){ c[x[1]]++; });
+    return c;
+  }
+  function najgorsze(r){
+    var w = {};
+    r.forEach(function(x){ w[x[0]] = Math.min(x[1], w[x[0]] == null ? 2 : w[x[0]]); });
+    return w;
+  }
+
+  function pokaz(ekran){
+    ['ekran-start','ekran-gra','ekran-wynik'].forEach(function(id){ $(id).hidden = id !== ekran; });
+    window.scrollTo(0, 0);
+  }
+  function zapiszImie(v){ v = String(v || '').trim().slice(0, 30); zapisz(IMIE, v); return v; }
+
+  /* ---------------- start ---------------- */
+  function ulozKolejke(tryb){
+    var k = [];
+    if(tryb === 'd9' || tryb === 'd18'){
+      var ile = tryb === 'd9' ? 1 : 2;
+      Z.DZIALY.forEach(function(d){
+        Z.shuffle(Z.skillsOf(d.id)).slice(0, ile).forEach(function(s){ k.push(s.id); });
+      });
+      return k;
+    }
+    var ids = Z.skillsOf(tryb.slice(2)).map(function(s){ return s.id; });
+    while(k.length < TRENING) k = k.concat(Z.shuffle(ids));
+    return k.slice(0, TRENING);
+  }
+
+  function zacznij(tryb){
+    sesja = { mode:tryb, queue:ulozKolejke(tryb), idx:0, attempt:1, q:null, items:[], elapsed:0, after:null, date:dzis() };
+    nastepne();
+  }
+
+  function pokazStart(){
+    var box = $('dzialy');
+    box.textContent = '';
+    Z.DZIALY.forEach(function(d){
+      var b = el('button', null, d.name);
+      b.addEventListener('click', function(){ zapiszImie($('imie').value); zacznij('t:' + d.id); });
+      box.appendChild(b);
+    });
+    $('imie').value = wczytaj(IMIE) || '';
+
+    var s = wczytaj(KLUCZ);
+    $('wznow').hidden = !(s && s.queue);
+    if(s && s.queue){
+      $('wznow-opis').textContent = opisTrybu(s.mode) + ', zadanie ' + Math.min(s.idx + 1, s.queue.length) + ' z ' + s.queue.length + '.';
+    }
+
+    var hist = wczytaj(HISTORIA) || [], lista = $('historia');
+    lista.textContent = '';
+    hist.forEach(function(h){
+      var r = Z.odkoduj(h.code);
+      if(!r) return;
+      var c = zlicz(r.r), li = el('li');
+      li.appendChild(el('span', null, dataPl(r.d) + ' · ' + opisTrybu(r.m) + (r.n ? ' · ' + r.n : '')));
+      var a = el('a', null, c[2] + '/' + r.r.length + ' od razu, zobacz');
+      a.href = '#w=' + h.code;
+      li.appendChild(a);
+      lista.appendChild(li);
+    });
+    $('m3').hidden = $('spis-wyniki').hidden = !lista.children.length;
+    pokaz('ekran-start');
+  }
+
+  /* ---------------- zadanie ---------------- */
+  function nastepne(){
+    if(sesja.idx >= sesja.queue.length){ koniec(); return; }
+    if(!sesja.q) sesja.q = Z.byId[sesja.queue[sesja.idx]].gen();
+    sesja.after = null;
+    zapisz(KLUCZ, sesja);
+    pokazZadanie();
+  }
+
+  function rysujTor(){
+    var t = $('tor');
+    t.textContent = '';
+    sesja.queue.forEach(function(id, i){
+      var li = el('li');
+      if(i < sesja.items.length) li.className = 'o' + sesja.items[i].o;
+      else if(i === sesja.idx) li.className = 'akt';
+      t.appendChild(li);
+    });
+  }
+
+  function pokazZadanie(){
+    pokaz('ekran-gra');
+    var q = sesja.q, sk = Z.byId[sesja.queue[sesja.idx]];
+    $('tryb-opis').textContent = opisTrybu(sesja.mode);
+    $('licznik').textContent = 'zadanie ' + (sesja.idx + 1) + ' z ' + sesja.queue.length;
+    rysujTor();
+    $('q-dzial').textContent = nazwaDzialu(sk.dzial);
+    $('q-umiejetnosc').textContent = sk.name;
+    $('q-druga').hidden = sesja.attempt !== 2;
+    $('q-tekst').textContent = q.text;
+    $('odzew').className = 'odzew';
+    $('odzew').textContent = '';
+    $('dalej').hidden = true;
+
+    var box = $('odp');
+    box.textContent = '';
+    if(q.type === 'abcd') abcd(box, q);
+    else if(q.type === 'pf') prawdaFalsz(box, q);
+    else liczba(box, q);
+    start = Date.now();
+    if(q.type !== 'num') $('q-tekst').focus();
+  }
+
+  function abcd(box, q){
+    var lista = el('div', 'lista-odp');
+    q.choices.forEach(function(c, i){
+      var b = el('button');
+      b.appendChild(el('span', 'lit', LITERY[i]));
+      b.appendChild(el('span', null, c));
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(lista.children, function(x, j){
+          x.disabled = true;
+          if(j === q.correct) x.classList.add('ok');
+          else if(j === i) x.classList.add('zle');
+        });
+        odpowiedz(i === q.correct, LITERY[q.correct] + '. ' + q.choices[q.correct]);
+      });
+      lista.appendChild(b);
+    });
+    box.appendChild(lista);
+    box.appendChild(el('p', 'podpowiedz', 'Możesz też nacisnąć klawisz A, B, C albo D.'));
+  }
+
+  function prawdaFalsz(box, q){
+    var wybor = [null, null];
+    var tabela = el('div', 'pf');
+    var sprawdz = el('button', 'primary', 'Sprawdź');
+    sprawdz.disabled = true;
+    q.statements.forEach(function(st, i){
+      var rzad = el('div', 'pf-rzad');
+      rzad.appendChild(el('span', 'zd', st.text));
+      var grupa = el('div', 'przelacznik');
+      grupa.setAttribute('role', 'group');
+      grupa.setAttribute('aria-label', 'Zdanie ' + (i + 1) + ': prawda czy fałsz');
+      ['P','F'].forEach(function(v){
+        var b = el('button', null, v);
+        b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-label', v === 'P' ? 'Prawda' : 'Fałsz');
+        b.addEventListener('click', function(){
+          wybor[i] = v === 'P';
+          Array.prototype.forEach.call(grupa.children, function(x){
+            x.classList.toggle('akt', x === b);
+            x.setAttribute('aria-pressed', String(x === b));
+          });
+          sprawdz.disabled = wybor[0] === null || wybor[1] === null;
+        });
+        grupa.appendChild(b);
+      });
+      rzad.appendChild(grupa);
+      tabela.appendChild(rzad);
+    });
+    sprawdz.addEventListener('click', function(){
+      var wszystko = true;
+      Array.prototype.forEach.call(tabela.children, function(rzad, i){
+        var ok = wybor[i] === q.statements[i].truth;
+        wszystko = wszystko && ok;
+        rzad.classList.add(ok ? 'ok' : 'zle');
+        rzad.appendChild(el('span', 'znak', (ok ? '✓ ' : '✗ ') + 'poprawnie: ' + (q.statements[i].truth ? 'P' : 'F')));
+        rzad.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
+      });
+      sprawdz.hidden = true;
+      odpowiedz(wszystko, q.statements.map(function(s){ return s.truth ? 'P' : 'F'; }).join(', '));
+    });
+    box.appendChild(tabela);
+    box.appendChild(el('p', 'podpowiedz', 'Za zadanie jest punkt tylko wtedy, gdy oba zdania ocenisz dobrze.'));
+    var b = el('div', 'btns');
+    b.appendChild(sprawdz);
+    box.appendChild(b);
+  }
+
+  function liczba(box, q){
+    var form = el('form', 'liczba');
+    form.noValidate = true;
+    if(q.label) form.appendChild(el('span', 'lbl', q.label));
+    var inp = el('input');
+    inp.type = 'text';
+    inp.inputMode = 'decimal';
+    inp.autocomplete = 'off';
+    inp.setAttribute('aria-label', 'Twoja odpowiedź' + (q.unit ? ' (w ' + q.unit + ')' : ''));
+    form.appendChild(inp);
+    if(q.unit) form.appendChild(el('span', 'jedn', q.unit));
+    var b = el('button', 'primary', 'Sprawdź');
+    b.type = 'submit';
+    form.appendChild(b);
+    var rada = el('p', 'podpowiedz', 'Ułamki dziesiętne wpisuj z przecinkiem, np. 2,5.');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(isNaN(Z.parseNum(inp.value))){
+        rada.textContent = 'Wpisz liczbę, np. 12 albo 2,5.';
+        rada.classList.add('uwaga');
+        inp.focus();
+        return;
+      }
+      var ok = Z.isCorrectNum(q, inp.value);
+      inp.readOnly = true;
+      inp.classList.add(ok ? 'ok' : 'zle');
+      b.hidden = true;
+      odpowiedz(ok, (q.label ? q.label + ' ' : '') + Z.num(q.answer) + (q.unit ? ' ' + q.unit : ''));
+    });
+    box.appendChild(form);
+    box.appendChild(rada);
+    inp.focus();
+  }
+
+  function odpowiedz(ok, poprawna){
+    sesja.elapsed += Math.min(Date.now() - start, MAX_MS);
+    var id = sesja.queue[sesja.idx], tytul;
+    if(ok){
+      sesja.items.push({ s:id, o: sesja.attempt === 1 ? 2 : 1 });
+      sesja.after = 'next';
+      tytul = sesja.attempt === 1 ? 'Dobrze!' : 'Dobrze! Tym razem się udało.';
+    } else if(sesja.attempt === 1){
+      sesja.after = 'retry';
+      tytul = 'Nie tym razem. Przeczytaj wyjaśnienie i spróbuj podobnego zadania.';
+    } else {
+      sesja.items.push({ s:id, o:0 });
+      sesja.after = 'next';
+      tytul = 'Znowu nie. Ten temat trafi do powtórki — to też jest dobra informacja.';
+    }
+    var o = $('odzew');
+    o.className = 'odzew ' + (ok ? 'dobrze' : 'nie');
+    o.textContent = tytul;
+    if(!ok) o.appendChild(el('small', null, 'Poprawna odpowiedź: ' + poprawna + '.'));
+    o.appendChild(el('span', 'wyjasnienie', sesja.q.note));
+
+    var ostatnie = sesja.after === 'next' && sesja.idx === sesja.queue.length - 1;
+    var btn = $('dalej');
+    btn.textContent = sesja.after === 'retry' ? 'Spróbuj podobnego zadania' : (ostatnie ? 'Zobacz wynik' : 'Dalej');
+    btn.hidden = false;
+    rysujTor();
+    zapisz(KLUCZ, sesja);
+    btn.focus({ preventScroll:true });
+    o.scrollIntoView({ block:'nearest' });
+  }
+
+  function dalej(){
+    if(sesja.after === 'retry'){
+      var sk = Z.byId[sesja.queue[sesja.idx]], q, n = 0;
+      do { q = sk.gen(); n++; } while(JSON.stringify(q) === JSON.stringify(sesja.q) && n < 20);
+      sesja.q = q;
+      sesja.attempt = 2;
+    } else {
+      sesja.idx++;
+      sesja.attempt = 1;
+      sesja.q = null;
+    }
+    nastepne();
+  }
+
+  document.addEventListener('keydown', function(e){
+    if($('ekran-gra').hidden || !sesja || !sesja.q || sesja.q.type !== 'abcd' || sesja.after) return;
+    if(e.altKey || e.ctrlKey || e.metaKey) return;
+    var i = LITERY.indexOf(e.key.toUpperCase());
+    if(i < 0) return;
+    var b = $('odp').querySelectorAll('.lista-odp button')[i];
+    if(b && !b.disabled){ e.preventDefault(); b.click(); }
+  });
+
+  /* ---------------- wynik ---------------- */
+  function koniec(){
+    var r = { v:1, n: wczytaj(IMIE) || '', d: sesja.date, m: sesja.mode,
+              t: Math.max(1, Math.round(sesja.elapsed / 60000)),
+              r: sesja.items.map(function(x){ return [x.s, x.o]; }) };
+    var kod = Z.zakoduj(r);
+    var hist = (wczytaj(HISTORIA) || []).filter(function(h){ return h.code !== kod; });
+    hist.unshift({ code:kod });
+    zapisz(HISTORIA, hist.slice(0, 8));
+    usun(KLUCZ);
+    sesja = null;
+    history.replaceState(null, '', '#w=' + kod);
+    pokazWynik(r, kod);
+  }
+
+  function pokazWynik(r, kod){
+    wynik = { r:r, kod:kod };
+    var c = zlicz(r.r);
+    $('wynik-h').textContent = r.n ? 'Wynik: ' + r.n : 'Wynik';
+    $('wynik-opis').textContent = opisTrybu(r.m) + ' · ' + r.r.length + ' zadań' +
+      (r.d ? ' · ' + dataPl(r.d) : '') + (r.t ? ' · około ' + r.t + ' min' : '');
+
+    var lic = $('liczniki');
+    lic.textContent = '';
+    [2, 1, 0].forEach(function(o){
+      var d = el('div', 'o' + o);
+      d.appendChild(el('b', null, String(c[o])));
+      d.appendChild(el('span', null, OPIS[o]));
+      lic.appendChild(d);
+    });
+
+    /* mapa: dział → umiejętność → kropki kolejnych podejść */
+    var mapa = $('mapa');
+    mapa.textContent = '';
+    Z.DZIALY.forEach(function(d){
+      var rzedy = {}, kolejnosc = [];
+      r.r.forEach(function(x){
+        if(Z.byId[x[0]].dzial !== d.id) return;
+        if(!rzedy[x[0]]){ rzedy[x[0]] = []; kolejnosc.push(x[0]); }
+        rzedy[x[0]].push(x[1]);
+      });
+      if(!kolejnosc.length) return;
+      var box = el('div', 'mapa-dzial');
+      box.appendChild(el('h3', null, d.name));
+      kolejnosc.forEach(function(id){
+        var os = rzedy[id], min = Math.min.apply(null, os);
+        var rzad = el('div', 'mapa-rzad'), lewa = el('span'), kropki = el('span', 'kropki');
+        os.forEach(function(o){ var k = el('span', 'kropka o' + o); k.title = OPIS[o]; kropki.appendChild(k); });
+        lewa.appendChild(kropki);
+        lewa.appendChild(document.createTextNode(Z.byId[id].name));
+        rzad.appendChild(lewa);
+        var odRazu = os.filter(function(o){ return o === 2; }).length;
+        rzad.appendChild(el('span', 'etykieta-o o' + min, os.length > 1 ? OPIS[min] + ' (' + odRazu + '/' + os.length + ' od razu)' : OPIS[min]));
+        box.appendChild(rzad);
+      });
+      mapa.appendChild(box);
+    });
+    var leg = el('p', 'legenda');
+    [2, 1, 0].forEach(function(o){ var s = el('span'); s.appendChild(el('span', 'kropka o' + o)); s.appendChild(document.createTextNode(OPIS[o])); leg.appendChild(s); });
+    mapa.appendChild(leg);
+
+    /* co powtórzyć: najpierw „do powtórki”, potem „po wyjaśnieniu” */
+    var w = najgorsze(r.r);
+    var doZrobienia = Object.keys(w).filter(function(id){ return w[id] < 2; }).sort(function(a, b){ return w[a] - w[b]; });
+    var lista = $('powtorka'), tr = $('powtorka-trening');
+    lista.textContent = '';
+    tr.textContent = '';
+    if(!doZrobienia.length) lista.appendChild(el('li', null, 'Wszystko od razu. Spróbuj pełnej diagnozy albo treningu działu, który wydaje Ci się najtrudniejszy.'));
+    var dzialy = [];
+    doZrobienia.forEach(function(id){
+      var sk = Z.byId[id], li = el('li');
+      li.appendChild(el('b', null, sk.name));
+      li.appendChild(document.createTextNode(' · ' + nazwaDzialu(sk.dzial) + ' '));
+      li.appendChild(el('span', 'etykieta-o o' + w[id], OPIS[w[id]]));
+      li.appendChild(el('span', 'rada', sk.tip));
+      lista.appendChild(li);
+      if(dzialy.indexOf(sk.dzial) < 0) dzialy.push(sk.dzial);
+    });
+    dzialy.slice(0, 4).forEach(function(d){
+      var b = el('button', null, 'Ćwicz: ' + nazwaDzialu(d));
+      b.addEventListener('click', function(){ history.replaceState(null, '', location.pathname); zacznij('t:' + d); });
+      tr.appendChild(b);
+    });
+
+    $('imie-wynik').value = r.n || '';
+    $('kopiuj-status').textContent = '';
+    $('udostepnij').hidden = !navigator.share;
+    pokaz('ekran-wynik');
+  }
+
+  function link(){ return location.origin + location.pathname + '#w=' + wynik.kod; }
+  function tekst(){
+    var r = wynik.r, c = zlicz(r.r), w = najgorsze(r.r);
+    function nazwy(o){ return Object.keys(w).filter(function(id){ return w[id] === o; }).map(function(id){ return Z.byId[id].name; }).join('; '); }
+    var linie = [
+      'Powtórka przed egzaminem ósmoklasisty: ' + opisTrybu(r.m) + ', ' + r.r.length + ' zadań',
+      [r.n, dataPl(r.d), r.t ? 'około ' + r.t + ' min' : ''].filter(Boolean).join(' · '),
+      'Od razu: ' + c[2] + ', po wyjaśnieniu: ' + c[1] + ', do powtórki: ' + c[0]
+    ];
+    if(nazwy(0)) linie.push('Do powtórki: ' + nazwy(0));
+    if(nazwy(1)) linie.push('Po wyjaśnieniu: ' + nazwy(1));
+    linie.push(link());
+    return linie.join('\n');
+  }
+
+  /* zmiana imienia na ekranie wyniku przepisuje link i wpis w historii */
+  $('imie-wynik').addEventListener('change', function(){
+    var n = zapiszImie($('imie-wynik').value), stary = wynik.kod;
+    wynik.r.n = n;
+    wynik.kod = Z.zakoduj(wynik.r);
+    zapisz(HISTORIA, (wczytaj(HISTORIA) || []).map(function(h){ return h.code === stary ? { code:wynik.kod } : h; }));
+    history.replaceState(null, '', '#w=' + wynik.kod);
+    $('wynik-h').textContent = n ? 'Wynik: ' + n : 'Wynik';
+  });
+  function zgodneImie(){ if($('imie-wynik').value.trim() !== (wynik.r.n || '')) $('imie-wynik').dispatchEvent(new Event('change')); }
+
+  function kopiuj(t, komunikat){
+    function gotowe(){ $('kopiuj-status').textContent = komunikat; }
+    function zapas(){
+      var ta = el('textarea');
+      ta.value = t;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); gotowe(); }
+      catch(e){ $('kopiuj-status').textContent = 'Nie udało się skopiować. Skopiuj adres z paska przeglądarki.'; }
+      ta.remove();
+    }
+    if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(gotowe, zapas);
+    else zapas();
+  }
+  $('kopiuj-link').addEventListener('click', function(){ zgodneImie(); kopiuj(link(), 'Skopiowano link. Wklej go w wiadomości do nauczyciela.'); });
+  $('kopiuj-tekst').addEventListener('click', function(){ zgodneImie(); kopiuj(tekst(), 'Skopiowano wynik jako tekst, razem z linkiem.'); });
+  $('udostepnij').addEventListener('click', function(){
+    zgodneImie();
+    navigator.share({ title:'Powtórka przed egzaminem ósmoklasisty: wynik', text: tekst().replace(/\n[^\n]*$/, ''), url: link() }).catch(function(){});
+  });
+
+  $('jeszcze-raz').addEventListener('click', function(){
+    var m = wynik.r.m;
+    history.replaceState(null, '', location.pathname);
+    zacznij(m === 'd9' || m === 'd18' || (m && Z.skillsOf(m.slice(2)).length) ? m : 'd9');
+  });
+  $('do-startu').addEventListener('click', function(){ history.replaceState(null, '', location.pathname); pokazStart(); });
+
+  /* ---------------- przyciski startu ---------------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dlugosc]'), function(b, _, wszystkie){
+    b.addEventListener('click', function(){
+      dlugosc = b.getAttribute('data-dlugosc');
+      Array.prototype.forEach.call(wszystkie, function(x){
+        x.classList.toggle('akt', x === b);
+        x.setAttribute('aria-pressed', String(x === b));
+      });
+      $('czas-diagnozy').textContent = dlugosc === 'd9' ? 'Około 10–15 minut.' : 'Około 20–30 minut.';
+    });
+  });
+  $('start-diagnoza').addEventListener('click', function(){ zapiszImie($('imie').value); zacznij(dlugosc); });
+  $('imie').addEventListener('change', function(){ zapiszImie($('imie').value); });
+  $('wznow-tak').addEventListener('click', function(){ sesja = wczytaj(KLUCZ); wznow(); });
+  $('wznow-nie').addEventListener('click', function(){ usun(KLUCZ); pokazStart(); });
+  $('przerwij').addEventListener('click', function(){ zapisz(KLUCZ, sesja); sesja = null; pokazStart(); });
+  $('dalej').addEventListener('click', dalej);
+  $('zeruj').addEventListener('click', function(){
+    if(!window.confirm('Usunąć historię wyników i niedokończoną sesję z tej przeglądarki?')) return;
+    usun(KLUCZ); usun(HISTORIA);
+    history.replaceState(null, '', location.pathname);
+    pokazStart();
+  });
+
+  /* po przeładowaniu w trakcie wyjaśnienia idziemy dalej: wynik zadania jest już zapisany */
+  function wznow(){
+    if(!sesja || !sesja.queue){ pokazStart(); return; }
+    if(sesja.after) dalej();
+    else nastepne();
+  }
+
+  /* ---------------- adres ---------------- */
+  function trasa(){
+    var m = location.hash.match(/^#w=([A-Za-z0-9_-]+)$/);
+    if(m){
+      var r = Z.odkoduj(m[1]);
+      if(r){ pokazWynik(r, m[1]); return; }
+    }
+    if(!$('ekran-start').hidden && sesja === null) return;   /* kotwice spisu (#m1…) */
+    pokazStart();
+  }
+  window.addEventListener('hashchange', trasa);
+
+  try{ localStorage.removeItem('sztafeta-na-szczyt-v2'); }catch(e){}   /* stara wersja dla dwojga */
+  pokazStart();
+  trasa();
+})();
+</script>
+</body>
+</html>
