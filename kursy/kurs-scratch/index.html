@@ -65,8 +65,8 @@ h2.sec{font-size:34px;font-weight:800;margin:0 0 8px}
 .box{border:2px solid var(--ink);border-radius:var(--radius);padding:24px;background:#fff}
 .grid2>.box:last-child:nth-child(odd){grid-column:1/-1}
 .box h3{font-size:22px;margin:0 0 8px}.box p{margin:0;color:var(--muted)}
-.ticks{list-style:none;margin:0;padding:0}.ticks li{display:flex;gap:12px;margin-bottom:10px}
-.ticks li::before{content:"✓";color:var(--cta);font-weight:800;flex:none}
+.ticks{list-style:none;margin:0;padding:0}.ticks li{position:relative;padding-left:24px;margin-bottom:10px}
+.ticks li::before{content:"✓";color:var(--cta);font-weight:800;position:absolute;left:0;top:0}
 table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden}
 th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line-warm);vertical-align:top}
 th{background:var(--ink);color:#fff;font-weight:600}tr:last-child td{border-bottom:0}
