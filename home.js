@@ -4,7 +4,7 @@
  * nieaktywne części atrybutem hidden. Adres steruje widokiem:
  *   #szkoly / #schools          → tryb szkoły (id elementu z data-view)
  *   #matura, #e8, #maths, …     → właściwa zakładka (id panelu)
- *   #doswiadczenie, #experience → rozwinięte <details>
+ *   #badania-wiecej, #research-more → rozwinięte <details>
  */
 (function () {
   'use strict';

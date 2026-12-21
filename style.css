@@ -314,14 +314,13 @@ html:not(.js) .home .tabs { display: none; }
 .home .self .note { margin: 20px 0 0; font-size: 15px; color: var(--muted-warm); }
 
 /* --- badania i doświadczenie ------------------------------------------ */
-.home .why {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
-  padding-top: 24px; padding-bottom: 32px;
-}
-.home .why h2 { font-size: 30px; font-weight: 800; margin: 0 0 8px; }
-.home .why p { margin: 0; color: var(--muted); }
-.home .chips { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; color: var(--muted); }
-.home .chips span { border: 1px solid var(--line-warm); border-radius: 999px; padding: 6px 14px; }
+.home .exp { padding-top: 40px; padding-bottom: 8px; scroll-margin-top: 68px; }
+.home .exp h2, .home .why h2 { font-size: 30px; font-weight: 800; margin: 0 0 8px; }
+.home .exp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.home .exp-cols h3 { font-size: 17px; margin: 18px 0 2px; }
+.home .exp-cols .facts li { font-size: 15px; }
+.home .why { padding-top: 24px; padding-bottom: 24px; scroll-margin-top: 68px; }
+.home .why p { margin: 0; max-width: 72ch; color: var(--muted); }
 
 .home .more { margin-bottom: 56px; scroll-margin-top: 90px; }
 .home [data-view] { scroll-margin-top: 68px; }   /* #szkoly: hero nie chowa się pod nagłówkiem */
@@ -343,7 +342,7 @@ html:not(.js) .home .tabs { display: none; }
 .home .more-body h4 { font-size: 15px; margin: 22px 0 2px; }
 .home .more-body p { color: var(--muted); }
 .home .more-body .facts li { font-size: 15px; }
-.home .more-body blockquote.paper { background: var(--sand); margin-top: 16px; font-size: 15px; }
+.home .more-body blockquote.paper { background: var(--sand); margin-top: 0; font-size: 15px; }
 
 /* --- stopka ------------------------------------------------------------ */
 .home footer .wrap {
@@ -355,7 +354,7 @@ html:not(.js) .home .tabs { display: none; }
 
 /* --- telefon ----------------------------------------------------------- */
 @media (max-width: 760px) {
-  .home .intro .wrap, .home .panel, .home .grid2, .home .why,
+  .home .intro .wrap, .home .panel, .home .grid2, .home .exp-cols,
   .home .more-body, .home .rules ul { grid-template-columns: 1fr; }
   .home .grid4 { grid-template-columns: 1fr 1fr; }
   .home .photo-box { max-width: 190px; order: -1; margin-top: 8px; }
@@ -366,9 +365,10 @@ html:not(.js) .home .tabs { display: none; }
   .home .top .wrap { padding-top: 10px; padding-bottom: 12px; }
   .home .switch { order: 3; width: 100%; }
   .home .switch button { flex: 1; padding: 0 8px; font-size: 14px; }
-  .home .panel, .home .more, .home [data-view] { scroll-margin-top: 0; }
+  .home .panel, .home .more, .home .exp, .home .why, .home [data-view] { scroll-margin-top: 0; }
   .home .more > summary small { display: block; margin-left: 0; }
   .home .more > summary { padding: 10px 16px; }
+  .home .exp-cols { gap: 12px; }
 }
 @media (max-width: 420px) {
   .home .grid4 { grid-template-columns: 1fr; }

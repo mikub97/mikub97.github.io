@@ -134,11 +134,12 @@ Ta strona przeszła pięć wcieleń i warto wiedzieć, dlaczego jest, jaka jest.
 5. **Wariant C** (2026-12-21, obecne) — ta sama treść, nowy układ. Przełącznik
    w nagłówku: **Rodzice i uczniowie** (pytanie „Czego potrzebujesz?”, zakładki
    celów, każdy cel z własnym tematem maila) albo **Szkoły i placówki** (oferta
-   współpracy). Wspólne: materiały, skrót badań, a doświadczenie i pełne badania
-   w zwijanym `<details>`. Adresy do ogłoszeń: `#szkoly`, `#e8`, `#matura`,
-   `#edukacja-domowa`, `#analiza-danych`, `#programowanie`, `#doswiadczenie`
+   współpracy). Wspólne: doświadczenie (widoczne), skrót badań, a pełne badania
+   w zwijanym `<details>`. Link do materiałów jest w pasku u góry. Adresy do ogłoszeń: `#szkoly`, `#e8`, `#matura`,
+   `#edukacja-domowa`, `#analiza-danych`, `#programowanie`, `#doswiadczenie`,
+   `#badania`, `#badania-wiecej` (rozwija badania)
    (EN: `#schools`, `#maths`, `#programming`, `#data-analysis`, `#polish-exams`,
-   `#experience`). Bez JS wszystko jest widoczne jedno pod drugim, a treść
+   `#experience`, `#research`, `#research-more`). Bez JS wszystko jest widoczne jedno pod drugim, a treść
    zostaje w HTML. Fonty: Bricolage Grotesque i Inter z Google Fonts.
 
 ### Dalsze kroki
