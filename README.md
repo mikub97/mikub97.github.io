@@ -21,7 +21,7 @@ materialy/      hub materiałów edukacyjnych (PL): kurs + /regresja, /stereomet
 kursy/          wszystkie kursy:
   kurs-analiza/   „Analiza danych w Pythonie": notebooki, dane, czytnik — patrz niżej
   kurs-scratch/   kurs Scratch dla dzieci 8–11 lat (PL), samodzielny plik HTML
-  kurs-roblox/    kurs Roblox dla dzieci 10–14 lat (PL), luty–maj, 14 spotkań
+  kurs-roblox/    kurs Roblox dla dzieci 10–14 lat (PL), połowa lutego–maj, 14 spotkań
   kurs-python/    kurs Python dla młodzieży 13–17 lat (PL), samodzielny plik HTML
 kurs/, kurs-roblox/  tylko przekierowania ze starych adresów (patrz niżej)
 blog/           WYNIK BUDOWANIA, nie źródło — patrz niżej
