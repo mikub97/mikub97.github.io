@@ -15,6 +15,7 @@ cv.pdf          budowane z ~/Documents/Research/cv/ (patrz tamtejszy README)
 abrahamson-et-al-2026-cjep-ortho.pdf        manuskrypt CJEP
 from-center-to-circle-esri-2026-poster.pdf  poster z ESRI 2026
 img/            portret i flagi
+img/logos/      loga placówek do osi czasu w „Doświadczeniu” (96 px, ze stron placówek)
 materialy/      hub materiałów edukacyjnych (PL): kurs + /regresja, /stereometria, /sztafeta
 kurs-roblox/    strona kursu Roblox dla dzieci 10–14 lat (PL), samodzielny plik HTML
 kurs/           kurs „Analiza danych w Pythonie": notebooki, dane, czytnik — patrz niżej
@@ -134,7 +135,7 @@ Ta strona przeszła pięć wcieleń i warto wiedzieć, dlaczego jest, jaka jest.
 5. **Wariant C** (2026-12-21, obecne) — ta sama treść, nowy układ. Przełącznik
    w nagłówku: **Rodzice i uczniowie** (pytanie „Czego potrzebujesz?”, zakładki
    celów, każdy cel z własnym tematem maila) albo **Szkoły i placówki** (oferta
-   współpracy). Wspólne: doświadczenie (widoczne), skrót badań, a pełne badania
+   współpracy). Wspólne: doświadczenie jako dwie osie czasu z logami placówek (widoczne), skrót badań, a pełne badania
    w zwijanym `<details>`. Link do materiałów jest w pasku u góry. Adresy do ogłoszeń: `#szkoly`, `#e8`, `#matura`,
    `#edukacja-domowa`, `#analiza-danych`, `#programowanie`, `#doswiadczenie`,
    `#badania`, `#badania-wiecej` (rozwija badania)

@@ -318,7 +318,32 @@ html:not(.js) .home .tabs { display: none; }
 .home .exp h2, .home .why h2 { font-size: 30px; font-weight: 800; margin: 0 0 8px; }
 .home .exp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
 .home .exp-cols h3 { font-size: 17px; margin: 18px 0 2px; }
-.home .exp-cols .facts li { font-size: 15px; }
+.home .exp-cols h3 { display: flex; align-items: center; gap: 10px; }
+/* oś czasu: logo placówki jako punkt na pionowej osi */
+.home .timeline { list-style: none; margin: 14px 0 0; padding: 0; }
+.home .timeline li {
+  position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px;
+  padding: 0 0 24px; font-size: 15px; color: var(--muted);
+}
+.home .timeline li:not(:last-child)::before {   /* odcinek osi do następnego punktu */
+  content: ""; position: absolute; left: 25px; top: 52px; bottom: 0;
+  width: 2px; background: var(--brand-soft);
+}
+.home .timeline li:last-child { padding-bottom: 0; }
+.home .timeline strong { color: var(--ink); }
+.home .tl-logo {
+  width: 52px; height: 52px; border-radius: 50%; object-fit: contain; flex: none;
+  background: #fff; border: 2px solid var(--brand-soft); padding: 2px;
+}
+.home .tl-dot {
+  justify-self: center; width: 14px; height: 14px; margin-top: 6px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--brand);
+}
+.home .timeline li:has(.tl-dot):not(:last-child)::before { top: 20px; }
+.home .timeline .when {
+  display: block; color: var(--orange-ink); font-size: 13px; font-weight: 600;
+  letter-spacing: .02em; margin: 2px 0 1px;
+}
 .home .why { padding-top: 24px; padding-bottom: 24px; scroll-margin-top: 68px; }
 .home .why p { margin: 0; max-width: 72ch; color: var(--muted); }
 
