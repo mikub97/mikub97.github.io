@@ -214,14 +214,14 @@ html:not(.js) .home .switch { display: none; }   /* bez JS oba tryby są widoczn
 /* --- tryb rodzica: wstęp ---------------------------------------------- */
 .home .intro { background: var(--sky-bg); }
 .home .intro .wrap {
-  display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: center; padding-top: 56px; padding-bottom: 48px;
+  display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; padding-top: 56px; padding-bottom: 48px;
 }
 .home .intro .text { padding-bottom: 0; }
 .home .intro h1 { font-size: clamp(2.4rem, 6vw, 3.75rem); font-weight: 800; letter-spacing: -.02em; margin: 0 0 16px; }
 .home .intro p { font-size: 19px; margin: 0; max-width: 30em; color: #23384b; }
 .home .intro p.where { font-size: 15px; color: var(--muted); margin-top: 14px; }
 /* Zdjęcie bez ramek: samo zaokrąglenie i cień. */
-.home .photo-box { position: relative; justify-self: center; width: 100%; max-width: 300px; }
+.home .photo-box { position: relative; justify-self: center; width: 100%; max-width: 440px; }
 .home .photo-box img {
   display: block; width: 100%; height: auto; border-radius: 1rem;
   box-shadow: 0 10px 30px rgba(11, 27, 43, .18);
@@ -378,7 +378,7 @@ html:not(.js) .home .tabs { display: none; }
   .home .intro .wrap, .home .panel, .home .grid2, .home .exp-cols,
   .home .more-body, .home .rules ul { grid-template-columns: 1fr; }
   .home .grid4 { grid-template-columns: 1fr 1fr; }
-  .home .photo-box { max-width: 190px; order: -1; margin-top: 8px; }
+  .home .photo-box { max-width: 340px; order: -1; margin-top: 8px; }
   .home .intro .wrap { padding-top: 40px; padding-bottom: 36px; gap: 28px; }
   .home .panel { padding: 24px; }
   .home .panel h2 { font-size: 30px; }
