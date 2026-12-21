@@ -3,25 +3,257 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Michał Weiss</title>
-  <!-- Do 2026-09-02 pod tym adresem stala wersja angielska. Angielski jest teraz
-       w korzeniu, wiec ten plik zostaje wylacznie po to, zeby stary adres nie
-       konczyl sie bledem 404. Hosting jest statyczny: przekierowania 301 nie da
-       sie ustawic, zostaje meta refresh plus canonical dla wyszukiwarek. -->
-  <link rel="canonical" href="https://mikub97.github.io/">
-  <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=./">
-  <style>
-    body { margin: 0; padding: 3rem 1.5rem; background: #f7fafc; color: #0f1720;
-           font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-    main { max-width: 32rem; margin: 0 auto; }
-    a { color: #1f6f8b; }
-  </style>
+  <title>Michał Weiss — maths and programming tutor</title>
+  <meta name="description" content="I teach maths and programming: Polish year-8 exam, matura, A-levels, computer science for home-educated students, Python and data analysis. Over eight years in schools and one to one. Online or in Warsaw.">
+  <link rel="canonical" href="https://mikub97.github.io/index_en.html">
+  <link rel="alternate" href="https://mikub97.github.io/" hreflang="pl">
+  <link rel="alternate" href="https://mikub97.github.io/index_en.html" hreflang="en">
+  <link rel="stylesheet" href="style.css">
+
+  <meta property="og:title" content="Michał Weiss — maths and programming tutor">
+  <meta property="og:description" content="I teach maths and programming, in schools and one to one, in Polish and in English.">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="en_GB">
 </head>
 <body>
-<main>
-  <p>The English version has moved to <a href="./">mikub97.github.io</a>.</p>
-  <p>You should be redirected automatically.</p>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <span class="brand">Michał Weiss</span>
+    <ul>
+      <li><a href="#lessons">Lessons</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#materials">Materials</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="lang" href="./" aria-label="Wersja polska"><img src="img/pl-flag.png" alt="PL"></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="container">
+
+  <section class="hero">
+    <div>
+      <h1>I teach maths and programming.</h1>
+      <p class="lead">
+        For over eight years, in schools and one to one. I prepare students for the
+        Polish year-8 exam, the <em>matura</em> and A-levels, teach computer science to
+        home-educated students, and teach programming from a first program to a project
+        of one's own, carried through to the end.
+      </p>
+      <p class="sub">
+        I am also a doctoral student at the University of Warsaw, where <a href="#research">I study
+        how people learn mathematics</a>. What I learn there goes straight into my lessons.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:mikub97@gmail.com?subject=Lessons%20%E2%80%94%20enquiry">Email me</a>
+        <a class="btn" href="materialy/">Learning materials</a>
+        <a class="btn ghost" href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      </div>
+    </div>
+    <div class="photo-box">
+      <img src="img/michal.png" alt="Michał Weiss" loading="lazy">
+    </div>
+  </section>
+
+  <section id="lessons">
+    <h2>Lessons</h2>
+    <p class="section-intro">
+      Online anywhere, or in person in Saska Kępa, Warsaw. In English or in Polish.
+      One to one and in small groups.
+    </p>
+    <div class="cards cards-2">
+      <div class="card">
+        <h3>Maths: exams</h3>
+        <p class="who">Polish year-8 exam, matura (basic and extended), A-levels</p>
+        <ul>
+          <li>The first lesson is a past paper and a conversation. The plan for the rest of the year comes out of it.</li>
+          <li>Timed past papers from January, then a review of what went wrong.</li>
+          <li>Writing up solutions and step-by-step marking, because that is where marks are lost.</li>
+          <li>Homework between lessons, and I mark it.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Programming</h3>
+        <p class="who">From a first program to a project of one's own</p>
+        <ul>
+          <li>Python from scratch and algorithmic thinking.</li>
+          <li>Databases and SQL.</li>
+          <li>A project of one's own, carried through to the end: from an empty file to a program you can run and show.</li>
+        </ul>
+        <p class="sub" style="margin:.8rem 0 0">I am planning online group classes in programming. Write if you would like to join.</p>
+      </div>
+      <div class="card">
+        <h3>Computer science: home education</h3>
+        <p class="who">Classification exams, years 7–8</p>
+        <ul>
+          <li>Preparation for the practical part, because that is what the exam looks like.</li>
+          <li>Programming, spreadsheets, graphics and documents, depending on what the school requires.</li>
+          <li>I teach these classes at Otwarte Centrum Edukacyjne, in groups and one to one.</li>
+          <li>I have co-written exam sets, so I know how they are put together.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Data analysis</h3>
+        <p class="who">For secondary-school students heading to university</p>
+        <ul>
+          <li>Python and pandas: load data, tidy it up and plot it.</li>
+          <li>The basics of statistics: what a mean says, what a standard deviation says, when a difference is just chance.</li>
+          <li>A small project on real data that can be shown when applying to university.</li>
+        </ul>
+        <p class="sub" style="margin:.8rem 0 0">For an idea of what it looks like, see my <a href="kurs/">data analysis course in Python</a> (in Polish).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Schools</h3>
+        <ul class="facts">
+          <li><strong>Classical School</strong> (formerly Akademeia Tutoring College) — mathematics and computer science, A-level preparation, taught in English.<span class="when">since 2020</span></li>
+          <li><strong>Symposio</strong> — group courses, four groups of 8–20 students: year-8 exam and extended-level matura.<span class="when">2025/2026</span></li>
+          <li><strong>Otwarte Centrum Edukacyjne</strong> — computer science for home-educated students, Ursynów.<span class="when">since 2024</span></li>
+          <li><strong>Liceum w Chmurze</strong> — mathematics and computer science. Despite the name ("high school in the cloud"), an on-site school in the Słodowiec district.<span class="when">2021–2022</span></li>
+          <li><strong>L.O. im. Zuzanny Ginczanki</strong> — mathematics and computer science.<span class="when">2021–2022</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>University of Warsaw</h3>
+        <ul class="facts">
+          <li>
+            <strong>Cognitive Processes Modeling II</strong> — I run the labs on the
+            Cognitive Science master's programme (60 h, 6 ECTS). Modelling memory,
+            categorisation, decision making and motor coordination, in code.
+            <span class="when">2025/2026</span>
+          </li>
+          <li>
+            <strong>Learning, adaptation and uncertainty</strong> — machine learning for
+            cognitive modelling. Co-taught, including part of the lecture series.
+            <span class="when">2025/2026</span>
+          </li>
+        </ul>
+        <p style="margin-top:.8rem">
+          <span class="pill">Python</span><span class="pill">R</span><span class="pill">SQL</span>
+          <span class="pill">Java</span><span class="pill">Statistics</span>
+          <span class="pill">Machine learning</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <h2>Research: how people learn mathematics</h2>
+    <div class="ortho">
+      <figure class="ortho-fig">
+        <canvas id="ortho-demo" aria-label="Animation: two players steer a ball along a track, one axis each; at the end the ball goes to the point (6, 4)"></canvas>
+        <figcaption id="ortho-caption">Each player steers one axis.</figcaption>
+        <button type="button" class="btn sm" id="ortho-play" hidden>Play animation</button>
+      </figure>
+      <div>
+        <p style="margin-top:0">
+          <strong>OЯTHO</strong> is an exhibit at the Copernicus Science Centre in Warsaw:
+          two children steer a ball through a maze on a touch table. One controls horizontal
+          movement, the other vertical. Nobody explains the coordinate system to them. It
+          emerges on its own, as a way of coordinating with each other.
+        </p>
+        <p>
+          With Prof. Dor Abrahamson (UC Berkeley) and the Copernicus team, we analysed the
+          games of more than 1,200 pairs. Children who first steered the ball by movement
+          then solved the coordinate task about 40% faster. Movement and intuition first,
+          symbols later: that is how I try to teach, too.
+        </p>
+        <div class="cta" style="margin-top:1rem">
+          <a class="btn" href="ortho/">Play it with a friend → <span class="sub" style="margin:0; font-weight:400">(in Polish)</span></a>
+        </div>
+      </div>
+    </div>
+
+    <blockquote class="paper" style="margin-top:1.4rem">
+      <strong>"It's Our Move: Mathematical Perception Emerges for Coordinating Joint Action"</strong>
+      <cite>
+        Abrahamson, D., Tancredi, S., Xiao, A., Li, X., <strong>Weiss, M.</strong>,
+        Potega vel Żabik, K., &amp; Dimmel, J. K. (2026).
+        <em>Canadian Journal of Experimental Psychology</em> (in press).
+        <a href="abrahamson-et-al-2026-cjep-ortho.pdf" target="_blank" rel="noopener">Full text (PDF)</a>
+        — accepted manuscript, not the publisher's copy of record.
+      </cite>
+    </blockquote>
+
+    <h3 style="margin:1.5rem 0 .2rem; font-size:1rem">Also</h3>
+    <ul class="facts small">
+      <li>PhD at the Interdisciplinary Doctoral School, University of Warsaw (mathematics and psychology), in the Human Interactivity and Language Lab, Faculty of Psychology.</li>
+      <li>European Varela Award (Mind &amp; Life Europe) for a study of Capoeira Angola as a contemplative practice.<span class="when">2026–2028</span></li>
+      <li>DIMS: an open tool for viewing and analysing interaction data (video, signals, transcripts). <a href="https://dims-network.github.io/" target="_blank" rel="noopener">dims-network.github.io</a></li>
+      <li>Talks and posters: ESRI 2026 (Austria), Peripatetic Conference on Cognitive Systems Modeling (Zakopane, 2022–2024). Full list in the <a href="cv.pdf" target="_blank" rel="noopener">CV</a>.</li>
+    </ul>
+  </section>
+
+  <section id="materials">
+    <h2>Learning materials</h2>
+    <p class="section-intro">Free, in the browser, in Polish. Made for my own lessons and courses.</p>
+    <div class="cards">
+      <div class="card">
+        <h3><a href="materialy/#e8">Year-8 exam</a></h3>
+        <p>Sztafeta na Szczyt: a diagnostic maths game for two students before a course.</p>
+      </div>
+      <div class="card">
+        <h3><a href="materialy/#matura">Matura</a></h3>
+        <p>Solid geometry: naming solids and finding angles, every solid rotatable with a finger. Formulas and past-paper problems by topic are coming.</p>
+      </div>
+      <div class="card">
+        <h3><a href="materialy/#programowanie">Programming and data analysis</a></h3>
+        <p>A 15-lesson course in data analysis with Python, with solutions, and an interactive revision page on linear regression.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="cards">
+      <div class="card">
+        <p style="margin-top:0">
+          Tell me where you are and when you need to be ready. I usually reply the same day.
+        </p>
+        <p><a href="mailto:mikub97@gmail.com">mikub97@gmail.com</a></p>
+        <div class="cta" style="margin-top:1rem">
+          <a class="btn primary" href="mailto:mikub97@gmail.com?subject=Lessons%20%E2%80%94%20enquiry">Email me</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>How I work</h3>
+        <ul>
+          <li>The first lesson is diagnostic. After it we know where the problem actually is
+              and how many lessons it will take.</li>
+          <li>A plan written for the person, not another chapter of a textbook.</li>
+          <li>A fixed slot each week. Exam preparation does not work without one.</li>
+          <li>Cancel up to 24 hours ahead at no charge. Settled monthly by bank transfer,
+              invoice on request.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<footer class="container">
+  <span>© <span id="y"></span> Michał Weiss</span>
+  <span><a href="./">Polski</a> · <a href="https://github.com/mikub97" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
+
+<script src="ortho/engine.js"></script>
+<script src="ortho/view.js"></script>
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  OrthoView.demo(document.getElementById('ortho-demo'), document.getElementById('ortho-caption'), {
+    l1: 'Each player steers one axis.',
+    diag: 'On a diagonal, both have to move together.',
+    l3: 'In the end, two numbers are enough: coordinates.',
+    labels: { x: 'player 1 · x axis', y: 'player 2 · y axis' }
+  }, document.getElementById('ortho-play'));
+</script>
 </body>
 </html>

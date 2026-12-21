@@ -188,3 +188,20 @@ footer {
   color: var(--muted); font-size: .9rem;
   display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
 }
+
+/* --- strona nauczycielska (2026-12) ------------------------------------ */
+/* Cztery karty oferty: na szerokim ekranie 2×2, żeby czwarta nie została sama. */
+@media (min-width: 900px) { .cards.cards-2 { grid-template-columns: repeat(2, 1fr); } }
+
+/* Sekcja Badania: animacja OЯTHO obok tekstu, na telefonie nad nim. */
+.ortho { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.5rem; align-items: center; margin-top: 1rem; }
+.ortho-fig { margin: 0; }
+.ortho-fig canvas { width: 100%; display: block; }
+.ortho-fig figcaption { color: var(--muted); font-size: .92rem; text-align: center; margin-top: .3rem; min-height: 1.5em; }
+.ortho-fig .btn { display: flex; margin: .5rem auto 0; width: max-content; }
+@media (max-width: 860px) { .ortho { grid-template-columns: 1fr; } }
+
+/* Drobniejsza lista pod sekcją, bez nacisku. */
+.facts.small li { font-size: .92rem; padding: .5rem 0; color: var(--muted); }
+.facts.small .when { display: inline; margin-left: .4rem; }
+.ortho-fig .btn[hidden] { display: none; } /* display:flex wyżej przebija atrybut hidden */
