@@ -220,18 +220,12 @@ html:not(.js) .home .switch { display: none; }   /* bez JS oba tryby są widoczn
 .home .intro h1 { font-size: clamp(2.4rem, 6vw, 3.75rem); font-weight: 800; letter-spacing: -.02em; margin: 0 0 16px; }
 .home .intro p { font-size: 19px; margin: 0; max-width: 30em; color: #23384b; }
 .home .intro p.where { font-size: 15px; color: var(--muted); margin-top: 14px; }
-/* Zdjęcie w dwóch ramkach wychylonych w przeciwne strony: pomarańcz ze ściany
-   na zdjęciu i błękit nieba. Same krawędzie, bez wypełnienia (jak przed wariantem C). */
+/* Zdjęcie bez ramek: samo zaokrąglenie i cień. */
 .home .photo-box { position: relative; justify-self: center; width: 100%; max-width: 300px; }
 .home .photo-box img {
   display: block; width: 100%; height: auto; border-radius: 1rem;
-  position: relative; z-index: 1; box-shadow: 0 6px 24px rgba(2, 8, 23, .10);
+  box-shadow: 0 10px 30px rgba(11, 27, 43, .18);
 }
-.home .photo-box::before, .home .photo-box::after {
-  content: ""; position: absolute; inset: -8px -4px; border-radius: 1.1rem; pointer-events: none;
-}
-.home .photo-box::before { border: 2px solid var(--orange); transform: rotate(3.5deg); }
-.home .photo-box::after  { border: 2px solid var(--sky); transform: rotate(-3deg); }
 
 /* --- zakładki celów ---------------------------------------------------- */
 .home .goals { padding-top: 40px; padding-bottom: 56px; }
