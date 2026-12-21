@@ -9,7 +9,6 @@ index.html      POLSKI — strona główna (strona nauczycielska, od 2026-12)
 index_en.html   angielski, ta sama treść, pod flagą
 index_pl.html   zaślepka: stary adres wersji polskiej, meta refresh na korzeń
 style.css       jeden arkusz dla obu wersji, wyłącznie jasny motyw
-ortho/          OЯTHO: animacja na stronę główną i gra dla dwojga pod /ortho — patrz niżej
 cv.pdf          budowane z ~/Documents/Research/cv/ (patrz tamtejszy README)
 abrahamson-et-al-2026-cjep-ortho.pdf        manuskrypt CJEP
 from-center-to-circle-esri-2026-poster.pdf  poster z ESRI 2026
@@ -107,24 +106,6 @@ i pojedynczo pobrany notebook. **Nie zmieniaj nazw plików w `dane/` ani
 ścieżki `/kurs/dane/`** bez przebudowy notebooków: rozjechałyby się z kopiami,
 które ludzie już pobrali.
 
-## `ortho/` — OЯTHO w przeglądarce
-
-Sekcja „Badania” na stronie głównej pokazuje zapętloną animację (canvas, nie GIF),
-a `/ortho/` to gra dla dwojga: oś x klawisze A/D albo dolny suwak, oś y strzałki
-albo boczny suwak, plus tor „Współrzędne” z polami x, y i GO. Tory są moje,
-stylizowane; żadnych grafik, logo ani danych z CNK.
-
-```
-ortho/engine.js   logika bez DOM: tory, ruch, wypadnięcie, checkpoint, poziom 3
-ortho/view.js     rysowanie + animacja demo (OrthoView.demo), wspólne dla obu stron
-ortho/game.js     sterowanie na /ortho/
-ortho/test.js     node ortho/test.js — przejazd torów, wypadnięcia, współrzędne
-```
-
-Trudność ustawiają `SPEED` i `width` torów w `engine.js`. Po zmianie torów
-uruchom `node ortho/test.js`. Animacja na stronie głównej ma własny tor
-(`DEMO_TRACK` w `view.js`) i podpisy podawane z HTML-a, osobno PL i EN.
-
 ## Historia i kierunek
 
 Ta strona przeszła cztery wcielenia i warto wiedzieć, dlaczego jest, jaka jest.
@@ -138,16 +119,27 @@ Ta strona przeszła cztery wcielenia i warto wiedzieć, dlaczego jest, jaka jest
    na pierwszym planie; nauczanie zachowane, ale jako jedna sekcja niżej.
    Angielski był domyślnym językiem, polski pod flagą. **Zachowane na branchu
    `researcher`** (commit `62cc808`); Pages go nie publikuje, to archiwum.
-4. **Strona nauczycielska** (2026-12, obecne) — decyzja o pójściu w edukację:
-   uczniowie i rodzice jako odbiorcy, polski w korzeniu, angielski pod flagą.
-   Kolejność: zajęcia, doświadczenie, badania (OЯTHO z animacją + krótka lista,
-   bez nacisku), materiały, kontakt. Kontakt tylko mailowo (mikub97@gmail.com),
-   bez rezerwacji online.
+4. **Strona nauczycielska** (2026-12, obecne) — decyzja o pójściu w edukację.
+   Dwóch odbiorców: **rodzice i uczniowie** oraz **szkoły i placówki**, które
+   mogą polecać uczniów i współpracować (kursy E8/matura, informatyka
+   i programowanie, analiza danych w liceum, polecenia uczniów). Polski
+   w korzeniu, angielski pod flagą. Kolejność: zajęcia, dla szkół,
+   doświadczenie, badania (OЯTHO tekstem + krótka lista, bez nacisku),
+   materiały, kontakt. Kontakt tylko mailowo (mikub97@gmail.com), bez
+   rezerwacji online. Animacja i gra OЯTHO były na stronie przez jeden dzień
+   (commit `4f0b4d4`) i zostały zdjęte: nie pasowały. Kod jest w historii gita.
 
-Kierunek na następne etapy: ujednolicony styl `/stereometria`, `/sztafeta`,
-`/regresja` i wzory do stereometrii; potem baza zadań maturalnych ułożonych
-tematycznie; podstrona z zapisami na grupowe zajęcia online z programowania,
-kiedy oferta będzie konkretna.
+### Dalsze kroki
+
+1. **Artykuł o uczeniu się ucieleśnionym** (embodied learning): czym jest, co
+   mówią badania (OЯTHO jako przykład: najpierw ruch, potem symbole), jak to
+   wygląda na lekcji. Pisany dla rodziców i nauczycieli, nie dla recenzentów.
+2. **Materiały z matematyki**: ujednolicony styl `/stereometria`, `/sztafeta`,
+   `/regresja` i wzory do stereometrii.
+3. **Baza zadań maturalnych** ułożonych tematycznie. Wcześniej trzeba sprawdzić
+   warunki wykorzystania arkuszy CKE.
+4. **Grupowe zajęcia online z programowania**: podstrona z zapisami, kiedy
+   oferta będzie konkretna.
 
 ## Zasady, które łatwo złamać przez przypadek
 
@@ -192,9 +184,10 @@ Wynika z etyki projektu EVA i z tego, czyje to są dane:
   i bez odnośników do repozytoriów. Mimo to zapytaj obie: projekty są rozpoznawalne.
 * **Brak ORCID.** Dotyczy głównie wersji badawczej (branch `researcher`). Jak
   założysz, dopisz link tam, a na stronie nauczycielskiej w liście „Poza tym”.
-* **OЯTHO pod nazwą stanowiska.** `/ortho/` to moja przeróbka z własnymi torami,
-  z podpisem autorów gry i bez grafik CNK. Warto mimo to dać znać K. Potedze
-  vel Żabik / CNK, że taka strona istnieje, zanim ktoś ją pokaże szerzej.
+* **Oferta dla szkół.** Sekcja „Dla szkół” opisuje formy współpracy wybrane
+  2026-12 (kursy, informatyka, analiza danych, polecenia uczniów). Przy
+  „informowaniu nauczyciela o postępach” obowiązuje zgoda rodziców — tak jest
+  na stronie i tak ma zostać.
 
 ## Jak to jest opublikowane
 
