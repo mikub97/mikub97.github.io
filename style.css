@@ -151,6 +151,9 @@ footer.container { padding-top: 28px; padding-bottom: 28px; }   /* .container ze
      jako akcenty: obrys fokusu, łuk pod zdjęciem. */
   --cta: #c9470b; --cta-hover: #a93c09;
   --radius: 20px;
+  /* TEST: przyciski akcji w kolorze nieba ze zdjęcia (biały tekst ma kontrast 5,5:1).
+     Żeby wrócić do pomarańczu, wystarczy usunąć te dwie zmienne. */
+  --cta: #3867ab; --cta-hover: #2c5594;
 
   margin: 0; background: #fff; color: var(--ink);
   font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
