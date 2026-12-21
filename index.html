@@ -8,162 +8,215 @@
   <link rel="canonical" href="https://mikub97.github.io/">
   <link rel="alternate" href="https://mikub97.github.io/" hreflang="pl">
   <link rel="alternate" href="https://mikub97.github.io/index_en.html" hreflang="en">
-  <link rel="stylesheet" href="style.css">
 
   <meta property="og:title" content="Michał Weiss — matematyka i programowanie">
   <meta property="og:description" content="Uczę matematyki i programowania. Egzamin ósmoklasisty, matura, edukacja domowa, Python i analiza danych.">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="pl_PL">
+
+  <script>document.documentElement.className = 'js';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Przejdź do treści</a>
 
-<header>
-  <nav class="nav" aria-label="Główna">
-    <span class="brand">Michał Weiss</span>
-    <ul>
-      <li><a href="#zajecia">Zajęcia</a></li>
-      <li><a href="#szkoly">Dla szkół</a></li>
-      <li><a href="#doswiadczenie">Doświadczenie</a></li>
-      <li><a href="#badania">Badania</a></li>
-      <li><a href="#materialy">Materiały</a></li>
-      <li><a href="#kontakt">Kontakt</a></li>
-      <li><a class="lang" href="index_en.html" aria-label="English version"><img src="img/uk-flag.jpg" alt="EN"></a></li>
-    </ul>
-  </nav>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">Michał Weiss</a>
+    <div class="switch" role="group" aria-label="Dla kogo">
+      <button type="button" data-mode="rodzic" aria-pressed="true">Rodzice i uczniowie</button>
+      <button type="button" data-mode="szkola" aria-pressed="false">Szkoły i placówki</button>
+    </div>
+    <a class="lang" href="index_en.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+  </div>
 </header>
 
-<main id="main" class="container">
+<main id="main">
 
-  <section class="hero">
-    <div>
-      <h1>Uczę matematyki i programowania.</h1>
-      <p class="lead">
-        Od ponad ośmiu lat, w szkołach i indywidualnie. Przygotowuję do egzaminu
-        ósmoklasisty i matury, uczę informatyki w edukacji domowej, a programowania
-        od pierwszego programu do własnego projektu doprowadzonego do końca.
-      </p>
-      <p class="sub">
-        Jestem też doktorantem Uniwersytetu Warszawskiego i <a href="#badania">badam,
-        jak ludzie uczą się matematyki</a>. Wnioski z badań trafiają prosto na moje lekcje.
-      </p>
-      <div class="cta">
-        <a class="btn primary" href="mailto:mikub97@gmail.com?subject=Zaj%C4%99cia%20%E2%80%94%20zapytanie">Napisz do mnie</a>
-        <a class="btn" href="#szkoly">Współpraca ze szkołą</a>
-        <a class="btn" href="materialy/">Materiały do nauki</a>
-        <a class="btn ghost" href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+<!-- ===== TRYB: RODZICE I UCZNIOWIE ===== -->
+<div id="rodzice" data-view="rodzic">
+  <section class="intro">
+    <div class="wrap">
+      <div class="text">
+        <h1>Czego potrzebujesz?</h1>
+        <p>Uczę matematyki i programowania od ponad ośmiu lat, w szkołach i indywidualnie. Wybierz cel, a zobaczysz, jak wyglądają zajęcia.</p>
+        <p class="where">Online w całej Polsce albo stacjonarnie na Saskiej Kępie. Po polsku i po angielsku, indywidualnie i w małych grupach.</p>
       </div>
-    </div>
-    <div class="photo-box">
-      <img src="img/michal.png" alt="Michał Weiss" loading="lazy">
+      <img src="img/michal.png" alt="Michał Weiss" width="320" height="300">
     </div>
   </section>
 
-  <section id="zajecia">
-    <h2>Zajęcia</h2>
-    <p class="section-intro">
-      Online w całej Polsce albo stacjonarnie na Saskiej Kępie. Po polsku i po angielsku.
-      Indywidualnie i w małych grupach.
-    </p>
-    <div class="cards cards-2">
-      <div class="card">
-        <h3>Matematyka: egzamin ósmoklasisty i matura</h3>
-        <p class="who">Egzamin ósmoklasisty, matura podstawowa i rozszerzona</p>
-        <ul>
+  <section class="wrap goals" id="zajecia" aria-labelledby="zajecia-h">
+    <h2 id="zajecia-h" class="sr-only">Zajęcia</h2>
+    <div class="tabs" role="tablist" aria-label="Cel zajęć">
+      <button type="button" role="tab" id="t-e8" aria-controls="e8" aria-selected="true">Egzamin ósmoklasisty</button>
+      <button type="button" role="tab" id="t-matura" aria-controls="matura" aria-selected="false" tabindex="-1">Matura</button>
+      <button type="button" role="tab" id="t-edukacja-domowa" aria-controls="edukacja-domowa" aria-selected="false" tabindex="-1">Edukacja domowa</button>
+      <button type="button" role="tab" id="t-analiza-danych" aria-controls="analiza-danych" aria-selected="false" tabindex="-1">Analiza danych</button>
+      <button type="button" role="tab" id="t-programowanie" aria-controls="programowanie" aria-selected="false" tabindex="-1">Programowanie</button>
+    </div>
+
+    <!-- Bez JS wszystkie panele są widoczne jeden pod drugim; home.js dodaje hidden. -->
+    <div class="panel" role="tabpanel" id="e8" aria-labelledby="t-e8">
+      <div>
+        <div class="for">Klasa 8</div>
+        <h2>Egzamin ósmoklasisty z matematyki</h2>
+        <ul class="ticks">
           <li>Pierwsza lekcja to arkusz i rozmowa. Z tego wychodzi plan na resztę roku.</li>
           <li>Od stycznia arkusze CKE na czas, potem omówienie tego, co poszło źle.</li>
-          <li>Zapis rozwiązania i punktowanie krok po kroku, bo tam giną punkty.</li>
           <li>Zadania między lekcjami, sprawdzane.</li>
         </ul>
       </div>
-      <div class="card">
-        <h3>Programowanie</h3>
-        <p class="who">Od pierwszego programu do własnego projektu</p>
-        <ul>
-          <li>Python od podstaw i myślenie algorytmiczne.</li>
-          <li>Bazy danych i SQL.</li>
-          <li>Własny projekt prowadzony do końca: od pustego pliku do programu, który da się uruchomić i pokazać.</li>
-        </ul>
-        <p class="sub" style="margin:.8rem 0 0">Planuję grupowe zajęcia online z programowania. Napisz, jeśli chcesz dołączyć.</p>
+      <div class="start">
+        <div><b>Jak zaczynamy</b><p>Pierwsza lekcja jest diagnostyczna. Potem plan pod Ciebie i stały termin w tygodniu. Odwołanie do 24 h bez opłaty.</p></div>
+        <a class="button button-cta" href="mailto:mikub97@gmail.com?subject=Egzamin%20%C3%B3smoklasisty%20%E2%80%94%20zapytanie">Zapytaj o przygotowanie do E8</a>
       </div>
-      <div class="card">
-        <h3>Informatyka: edukacja domowa</h3>
-        <p class="who">Egzaminy klasyfikacyjne, klasy 7–8</p>
-        <ul>
-          <li>Przygotowanie do części praktycznej, bo tak wygląda ten egzamin.</li>
-          <li>Programowanie, arkusze, grafika, praca z dokumentem, zależnie od wymagań szkoły.</li>
+    </div>
+
+    <div class="panel" role="tabpanel" id="matura" aria-labelledby="t-matura">
+      <div>
+        <div class="for">Liceum, poziom podstawowy i rozszerzony</div>
+        <h2>Matura z matematyki</h2>
+        <ul class="ticks">
+          <li>Diagnoza na arkuszu i plan do maja.</li>
+          <li>Zapis rozwiązania i punktowanie krok po kroku, bo tam giną punkty.</li>
+          <li>Od stycznia arkusze CKE na czas, potem omówienie błędów.</li>
+        </ul>
+      </div>
+      <div class="start">
+        <div><b>Jak zaczynamy</b><p>Pierwsza lekcja jest diagnostyczna. Potem plan pod Ciebie i stały termin w tygodniu. Odwołanie do 24 h bez opłaty.</p></div>
+        <a class="button button-cta" href="mailto:mikub97@gmail.com?subject=Matura%20z%20matematyki%20%E2%80%94%20zapytanie">Zapytaj o przygotowanie do matury</a>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="edukacja-domowa" aria-labelledby="t-edukacja-domowa">
+      <div>
+        <div class="for">Klasy 7–8, egzaminy klasyfikacyjne</div>
+        <h2>Informatyka w edukacji domowej</h2>
+        <ul class="ticks">
+          <li>Przygotowanie do części praktycznej, bo tak wygląda ten egzamin: programowanie, arkusze, grafika, praca z dokumentem, zależnie od wymagań szkoły.</li>
           <li>Prowadzę takie zajęcia w Otwartym Centrum Edukacyjnym, grupowo i indywidualnie.</li>
           <li>Współtworzyłem zestawy egzaminacyjne, więc wiem, jak są układane.</li>
         </ul>
       </div>
-      <div class="card">
-        <h3>Analiza danych</h3>
-        <p class="who">Dla licealistów, którzy wybierają się na studia</p>
-        <ul>
+      <div class="start">
+        <div><b>Jak zaczynamy</b><p>Pierwsza lekcja jest diagnostyczna. Potem plan pod wymagania szkoły i stały termin w tygodniu.</p></div>
+        <a class="button button-cta" href="mailto:mikub97@gmail.com?subject=Informatyka%20%E2%80%94%20edukacja%20domowa">Zapytaj o egzamin z informatyki</a>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="analiza-danych" aria-labelledby="t-analiza-danych">
+      <div>
+        <div class="for">Licealiści, którzy wybierają się na studia</div>
+        <h2>Analiza danych w Pythonie</h2>
+        <ul class="ticks">
           <li>Python i pandas: wczytać dane, uporządkować je i narysować wykres.</li>
           <li>Podstawy statystyki: co mówi średnia, co odchylenie, kiedy różnica jest przypadkiem.</li>
-          <li>Mały projekt na prawdziwych danych, który można pokazać przy rekrutacji na studia.</li>
+          <li>Mały projekt na prawdziwych danych, który można pokazać przy rekrutacji na studia. Jak to wygląda, widać w moim <a href="kurs/">kursie analizy danych</a>.</li>
         </ul>
-        <p class="sub" style="margin:.8rem 0 0">Jak to wygląda, widać w moim <a href="kurs/">kursie analizy danych w Pythonie</a>.</p>
+      </div>
+      <div class="start">
+        <div><b>Jak zaczynamy</b><p>Pierwsza lekcja jest diagnostyczna. Potem plan pod Ciebie i stały termin w tygodniu.</p></div>
+        <a class="button button-cta" href="mailto:mikub97@gmail.com?subject=Analiza%20danych%20%E2%80%94%20zapytanie">Zapytaj o analizę danych</a>
       </div>
     </div>
-  </section>
 
-  <section id="szkoly">
-    <h2>Dla szkół i placówek</h2>
-    <p class="section-intro">
-      Od lat uczę w szkołach i współpracuję z placówkami edukacyjnymi: Classical School,
-      Symposio, Otwarte Centrum Edukacyjne, warszawskie licea. Mogę poprowadzić zajęcia
-      u Was albo zająć się uczniami, którzy potrzebują wsparcia poza lekcjami.
-    </p>
-    <div class="cards cards-2">
-      <div class="card">
+    <div class="panel" role="tabpanel" id="programowanie" aria-labelledby="t-programowanie">
+      <div>
+        <div class="for">Od pierwszego programu do własnego projektu</div>
+        <h2>Programowanie</h2>
+        <ul class="ticks">
+          <li>Python od podstaw i myślenie algorytmiczne.</li>
+          <li>Bazy danych i SQL.</li>
+          <li>Własny projekt prowadzony do końca: od pustego pliku do programu, który da się uruchomić i pokazać.</li>
+        </ul>
+      </div>
+      <div class="start">
+        <div><b>Grupy online</b><p>Planuję grupowe zajęcia online z programowania. Napisz, jeśli chcesz dołączyć albo wolisz zajęcia indywidualne.</p></div>
+        <a class="button button-cta" href="mailto:mikub97@gmail.com?subject=Grupy%20online%20%E2%80%94%20programowanie">Zapisz się na listę grup online</a>
+      </div>
+    </div>
+
+    <div class="rules">
+      <h2>Jak pracuję</h2>
+      <ul>
+        <li><b>Pierwsza lekcja jest diagnostyczna.</b> Po niej wiadomo, gdzie naprawdę jest problem i ile lekcji będzie potrzeba.</li>
+        <li><b>Program pod konkretną osobę,</b> a nie kolejny rozdział z podręcznika.</li>
+        <li><b>Stały termin w tygodniu.</b> Bez tego przygotowanie do egzaminu nie działa.</li>
+        <li><b>Odwołanie do 24 godzin</b> przed zajęciami bez opłaty. Rozliczenie miesięczne, przelewem, faktura na życzenie.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ===== TRYB: SZKOŁY I PLACÓWKI ===== -->
+<div id="szkoly" data-view="szkola">
+  <section class="school-hero">
+    <div class="wrap">
+      <h1>Współpraca ze szkołą</h1>
+      <p>Kursy, lekcje informatyki, analiza danych w liceum i wsparcie dla uczniów, których polecacie. Od lat uczę w szkołach i współpracuję z placówkami: Classical School, Symposio, Otwarte Centrum Edukacyjne, warszawskie licea.</p>
+    </div>
+  </section>
+  <section class="wrap offer" aria-label="Oferta dla szkół">
+    <div class="grid2">
+      <div class="box">
         <h3>Kursy przygotowawcze</h3>
-        <p class="who">Egzamin ósmoklasisty i matura z matematyki</p>
-        <p>
-          Kursy grupowe stacjonarnie albo online. Prowadziłem już równolegle cztery
-          grupy po 8–20 osób. Na początek diagnoza, potem praca na arkuszach CKE
-          i zapis rozwiązań pod kryteria oceniania.
-        </p>
+        <p>Egzamin ósmoklasisty i matura z matematyki, stacjonarnie albo online. Prowadziłem już równolegle cztery grupy po 8–20 osób. Na początek diagnoza, potem praca na arkuszach CKE i zapis rozwiązań pod kryteria oceniania.</p>
       </div>
-      <div class="card">
+      <div class="box">
         <h3>Informatyka i programowanie</h3>
-        <p class="who">Zajęcia, koła, edukacja domowa</p>
-        <p>
-          Lekcje informatyki i koła programowania w Pythonie. Dla placówek edukacji
-          domowej: przygotowanie do egzaminów klasyfikacyjnych z informatyki, tak jak
-          w Otwartym Centrum Edukacyjnym.
-        </p>
+        <p>Lekcje informatyki i koła programowania w Pythonie. Dla placówek edukacji domowej: przygotowanie do egzaminów klasyfikacyjnych z informatyki, tak jak w Otwartym Centrum Edukacyjnym.</p>
       </div>
-      <div class="card">
+      <div class="box">
         <h3>Analiza danych w liceum</h3>
-        <p class="who">Warsztaty albo cykl zajęć</p>
-        <p>
-          Python i praca z prawdziwymi danymi dla uczniów, którzy myślą o studiach
-          ścisłych, ekonomicznych albo przyrodniczych. Materiałem jest mój
-          <a href="kurs/">kurs analizy danych</a>: 15 lekcji z zadaniami i rozwiązaniami.
-        </p>
+        <p>Warsztaty albo cykl zajęć dla uczniów, którzy myślą o studiach ścisłych, ekonomicznych albo przyrodniczych. Materiałem jest mój <a href="kurs/">kurs analizy danych</a>: 15 lekcji z zadaniami i rozwiązaniami.</p>
       </div>
-      <div class="card">
-        <h3>Wsparcie indywidualne dla uczniów</h3>
-        <p class="who">Polecenia ze szkoły</p>
-        <p>
-          Jeśli uczeń potrzebuje pomocy poza lekcjami, szkoła może mu mnie polecić.
-          Za zgodą rodziców mogę informować nauczyciela o postępach i uzgadniać z nim,
-          nad czym pracujemy.
-        </p>
+      <div class="box">
+        <h3>Wsparcie poleconych uczniów</h3>
+        <p>Jeśli uczeń potrzebuje pomocy poza lekcjami, szkoła może mu mnie polecić. Za zgodą rodziców informuję nauczyciela o postępach i uzgadniam z nim, nad czym pracujemy.</p>
       </div>
     </div>
-    <div class="cta" style="margin-top:1.1rem">
-      <a class="btn" href="mailto:mikub97@gmail.com?subject=Wsp%C3%B3%C5%82praca%20ze%20szko%C5%82%C4%85">Napisz w sprawie współpracy</a>
+    <div class="row-cta">
+      <a class="button button-brand" href="mailto:mikub97@gmail.com?subject=Wsp%C3%B3%C5%82praca%20ze%20szko%C5%82%C4%85">Napisz w sprawie współpracy</a>
+      <a href="cv.pdf" target="_blank" rel="noopener">Pobierz CV (PDF)</a>
     </div>
   </section>
+</div>
 
-  <section id="doswiadczenie">
-    <h2>Doświadczenie</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Szkoły i kursy</h3>
+<!-- ===== WSPÓLNE DLA OBU TRYBÓW ===== -->
+<section class="self" id="materialy" aria-labelledby="materialy-h">
+  <div class="wrap">
+    <div class="head"><h2 id="materialy-h">Ucz się sam</h2><span>Darmowe materiały, bez umawiania zajęć</span></div>
+    <div class="grid4">
+      <a class="mat" href="materialy/#e8"><small>Egzamin ósmoklasisty</small><b>Sztafeta na Szczyt</b><span>Zadania z matematyki w formie gry</span></a>
+      <a class="mat" href="materialy/#matura"><small>Matura</small><b>Stereometria 3D</b><span>Bryły do obracania i kąty w bryłach</span></a>
+      <a class="mat" href="materialy/#programowanie"><small>Python</small><b>Kurs analizy danych</b><span>15 lekcji w notebookach, z rozwiązaniami</span></a>
+      <div class="mat soon"><small>Wkrótce</small><b>Wzory, baza zadań maturalnych, artykuł o uczeniu się ucieleśnionym</b></div>
+    </div>
+    <p class="note">Wszystko działa w przeglądarce, także na telefonie. <a href="materialy/">Wszystkie materiały</a></p>
+  </div>
+</section>
+
+<section class="wrap why" id="badania" aria-labelledby="badania-h">
+  <div>
+    <h2 id="badania-h">Najpierw ruch, potem symbole.</h2>
+    <p>Jestem doktorantem Uniwersytetu Warszawskiego i badam, jak ludzie uczą się matematyki. Z prof. Dorem Abrahamsonem (UC Berkeley) i Centrum Nauki Kopernik przeanalizowaliśmy gry ponad 1200 par dzieci: te, które najpierw sterowały ruchem, rozwiązywały potem zadanie na współrzędnych o około 40% szybciej. Tak staram się też uczyć.</p>
+  </div>
+  <div class="chips" aria-label="Gdzie uczę i uczyłem">
+    <span>Classical School</span><span>Symposio</span><span>Otwarte Centrum Edukacyjne</span><span>Uniwersytet Warszawski</span><span>Liceum w Chmurze</span><span>L.O. im. Zuzanny Ginczanki</span>
+  </div>
+</section>
+
+<div class="wrap">
+  <details class="more" id="doswiadczenie">
+    <summary><span>Doświadczenie i badania <small>szkoły, uczelnia, publikacje</small></span></summary>
+    <div class="more-body">
+      <div>
+        <h3>Doświadczenie</h3>
+        <h4>Szkoły i kursy</h4>
         <ul class="facts">
           <li><strong>Classical School</strong> (d. Akademeia Tutoring College) — matematyka i informatyka, przygotowanie do A-levels, zajęcia po angielsku.<span class="when">od 2020</span></li>
           <li><strong>Symposio</strong> — kursy grupowe, cztery grupy po 8–20 osób: egzamin ósmoklasisty i matura rozszerzona.<span class="when">2025/2026</span></li>
@@ -171,86 +224,54 @@
           <li><strong>Liceum w Chmurze</strong> — matematyka i informatyka. Mimo nazwy liceum stacjonarne, na Słodowcu.<span class="when">2021–2022</span></li>
           <li><strong>L.O. im. Zuzanny Ginczanki</strong> — matematyka i informatyka.<span class="when">2021–2022</span></li>
         </ul>
-      </div>
-      <div class="card">
-        <h3>Uniwersytet Warszawski</h3>
+        <h4>Uniwersytet Warszawski</h4>
         <ul class="facts">
-          <li>
-            <strong>Cognitive Processes Modeling II</strong> — prowadzę laboratoria na
-            magisterskiej kognitywistyce (60 godz., 6 ECTS). Modelowanie pamięci,
-            kategoryzacji, decyzji i koordynacji ruchowej, w kodzie.
-            <span class="when">2025/2026</span>
-          </li>
-          <li>
-            <strong>Learning, adaptation and uncertainty</strong> — uczenie maszynowe
-            w modelowaniu poznania. Współprowadzenie, w tym część wykładów.
-            <span class="when">2025/2026</span>
-          </li>
+          <li><strong>Cognitive Processes Modeling II</strong> — prowadzę laboratoria na magisterskiej kognitywistyce (60 godz., 6 ECTS). Modelowanie pamięci, kategoryzacji, decyzji i koordynacji ruchowej, w kodzie.<span class="when">2025/2026</span></li>
+          <li><strong>Learning, adaptation and uncertainty</strong> — uczenie maszynowe w modelowaniu poznania. Współprowadzenie, w tym część wykładów.<span class="when">2025/2026</span></li>
         </ul>
-        <p style="margin-top:.8rem">
+        <p>
           <span class="pill">Python</span><span class="pill">R</span><span class="pill">SQL</span>
           <span class="pill">Java</span><span class="pill">Statystyka</span>
           <span class="pill">Uczenie maszynowe</span>
         </p>
       </div>
-    </div>
-  </section>
-
-  <section id="badania">
-    <h2>Badania: jak ludzie uczą się matematyki</h2>
-    <p class="section-intro" style="max-width:70ch">
-      <strong>OЯTHO</strong> to stanowisko w Centrum Nauki Kopernik: dwoje dzieci prowadzi
-      kulkę przez labirynt na dotykowym stole. Jedno steruje ruchem w poziomie, drugie
-      w pionie. Nikt nie tłumaczy im układu współrzędnych. Pojawia się sam, jako sposób
-      na dogadanie się.
-    </p>
-    <p class="section-intro" style="max-width:70ch">
-      Razem z prof. Dorem Abrahamsonem (UC Berkeley) i zespołem CNK przeanalizowaliśmy
-      gry ponad 1200 par. Dzieci, które najpierw sterowały kulką ruchem, potem rozwiązywały
-      zadanie na współrzędnych o około 40% szybciej. Najpierw ruch i intuicja, potem
-      symbole: tak staram się też uczyć.
-    </p>
-
-    <blockquote class="paper" style="margin-top:1.4rem">
-      <strong>„It's Our Move: Mathematical Perception Emerges for Coordinating Joint Action"</strong>
-      <cite>
-        Abrahamson, D., Tancredi, S., Xiao, A., Li, X., <strong>Weiss, M.</strong>,
-        Potega vel Żabik, K., &amp; Dimmel, J. K. (2026).
-        <em>Canadian Journal of Experimental Psychology</em> (w druku).
-        <a href="abrahamson-et-al-2026-cjep-ortho.pdf" target="_blank" rel="noopener">Pełny tekst (PDF)</a>
-        — wersja zaakceptowana do publikacji, nie ostateczna wersja wydawcy.
-      </cite>
-    </blockquote>
-
-    <h3 style="margin:1.5rem 0 .2rem; font-size:1rem">Poza tym</h3>
-    <ul class="facts small">
-      <li>Doktorat w Międzydziedzinowej Szkole Doktorskiej UW (matematyka i psychologia), w Human Interactivity and Language Lab na Wydziale Psychologii.</li>
-      <li>European Varela Award (Mind &amp; Life Europe) na badanie capoeira angola jako praktyki kontemplacyjnej.<span class="when">2026–2028</span></li>
-      <li>DIMS: otwarte narzędzie do oglądania i analizy danych z interakcji (wideo, sygnały, transkrypcje). <a href="https://dims-network.github.io/" target="_blank" rel="noopener">dims-network.github.io</a></li>
-      <li>Wystąpienia: ESRI 2026 (Austria), Peripatetic Conference on Cognitive Systems Modeling (Zakopane, 2022–2024). Pełna lista w <a href="cv.pdf" target="_blank" rel="noopener">CV</a>.</li>
-    </ul>
-  </section>
-
-  <section id="materialy">
-    <h2>Materiały do nauki</h2>
-    <p class="section-intro">Za darmo, w przeglądarce. Przygotowane do moich lekcji i kursów.</p>
-    <div class="cards">
-      <div class="card">
-        <h3><a href="materialy/#e8">Egzamin ósmoklasisty</a></h3>
-        <p>Sztafeta na Szczyt: gra diagnostyczna z matematyki dla dwojga uczniów przed kursem.</p>
-      </div>
-      <div class="card">
-        <h3><a href="materialy/#matura">Matura</a></h3>
-        <p>Stereometria: nazwy brył, kąty w bryłach, wszystko obracane palcem. Wkrótce wzory i zadania z matur ułożone tematycznie.</p>
-      </div>
-      <div class="card">
-        <h3><a href="materialy/#programowanie">Programowanie i analiza danych</a></h3>
-        <p>Kurs analizy danych w Pythonie (15 lekcji z rozwiązaniami) i interaktywna powtórka z regresji liniowej.</p>
+      <div>
+        <h3>Badania: jak ludzie uczą się matematyki</h3>
+        <p>
+          <strong>OЯTHO</strong> to stanowisko w Centrum Nauki Kopernik: dwoje dzieci prowadzi
+          kulkę przez labirynt na dotykowym stole. Jedno steruje ruchem w poziomie, drugie
+          w pionie. Nikt nie tłumaczy im układu współrzędnych. Pojawia się sam, jako sposób
+          na dogadanie się.
+        </p>
+        <p>
+          Razem z prof. Dorem Abrahamsonem (UC Berkeley) i zespołem CNK przeanalizowaliśmy
+          gry ponad 1200 par. Dzieci, które najpierw sterowały kulką ruchem, potem rozwiązywały
+          zadanie na współrzędnych o około 40% szybciej. Najpierw ruch i intuicja, potem
+          symbole: tak staram się też uczyć.
+        </p>
+        <blockquote class="paper">
+          <strong>„It's Our Move: Mathematical Perception Emerges for Coordinating Joint Action"</strong>
+          <cite>
+            Abrahamson, D., Tancredi, S., Xiao, A., Li, X., <strong>Weiss, M.</strong>,
+            Potega vel Żabik, K., &amp; Dimmel, J. K. (2026).
+            <em>Canadian Journal of Experimental Psychology</em> (w druku).
+            <a href="abrahamson-et-al-2026-cjep-ortho.pdf" target="_blank" rel="noopener">Pełny tekst (PDF)</a>
+            — wersja zaakceptowana do publikacji, nie ostateczna wersja wydawcy.
+          </cite>
+        </blockquote>
+        <h4>Poza tym</h4>
+        <ul class="facts small">
+          <li>Doktorat w Międzydziedzinowej Szkole Doktorskiej UW (matematyka i psychologia), w Human Interactivity and Language Lab na Wydziale Psychologii.</li>
+          <li>European Varela Award (Mind &amp; Life Europe) na badanie capoeira angola jako praktyki kontemplacyjnej.<span class="when">2026–2028</span></li>
+          <li>DIMS: otwarte narzędzie do oglądania i analizy danych z interakcji (wideo, sygnały, transkrypcje). <a href="https://dims-network.github.io/" target="_blank" rel="noopener">dims-network.github.io</a></li>
+          <li>Wystąpienia: ESRI 2026 (Austria), Peripatetic Conference on Cognitive Systems Modeling (Zakopane, 2022–2024). Pełna lista w <a href="cv.pdf" target="_blank" rel="noopener">CV</a>.</li>
+        </ul>
       </div>
     </div>
-  </section>
+  </details>
+</div>
 
-  <!-- Projekty uczniów: czekają na zgodę obu uczennic (README, „Do sprawdzenia
+<!-- Projekty uczniów: czekają na zgodę obu uczennic (README, „Do sprawdzenia
        przez człowieka”). Po zgodzie: usunąć ten komentarz wokół sekcji.
   <section id="projekty">
     <h2>Projekty uczniów</h2>
@@ -288,44 +309,15 @@
   </section>
   -->
 
-  <section id="kontakt">
-    <h2>Kontakt</h2>
-    <div class="cards">
-      <div class="card">
-        <p style="margin-top:0">
-          <strong>Rodzice i uczniowie:</strong> napiszcie, na czym stoicie i do kiedy
-          potrzebujecie.
-        </p>
-        <p>
-          <strong>Szkoły i placówki:</strong> napiszcie, jakiej współpracy szukacie.
-          Chętnie się spotkam i opowiem więcej.
-        </p>
-        <p><a href="mailto:mikub97@gmail.com">mikub97@gmail.com</a>. Odpisuję zwykle tego samego dnia.</p>
-        <div class="cta" style="margin-top:1rem">
-          <a class="btn primary" href="mailto:mikub97@gmail.com?subject=Zaj%C4%99cia%20%E2%80%94%20zapytanie">Napisz do mnie</a>
-        </div>
-      </div>
-      <div class="card">
-        <h3>Jak pracuję</h3>
-        <ul>
-          <li>Pierwsza lekcja jest diagnostyczna. Po niej wiadomo, gdzie naprawdę jest
-              problem i ile lekcji będzie potrzeba.</li>
-          <li>Program pisany pod konkretną osobę, a nie kolejny rozdział z podręcznika.</li>
-          <li>Stały termin w tygodniu. Bez tego przygotowanie do egzaminu nie działa.</li>
-          <li>Odwołanie do 24 godzin przed zajęciami bez opłaty. Rozliczenie miesięczne,
-              przelewem, faktura na życzenie.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
 </main>
 
-<footer class="container">
-  <span>© <span id="y"></span> Michał Weiss</span>
-  <span><a href="index_en.html">English</a> · <a href="https://github.com/mikub97" target="_blank" rel="noopener">GitHub</a></span>
+<footer id="kontakt">
+  <div class="wrap">
+    <span><a href="mailto:mikub97@gmail.com">mikub97@gmail.com</a> · odpisuję zwykle tego samego dnia</span>
+    <span>© <span id="y">2026</span> Michał Weiss · Online i Saska Kępa · <a href="cv.pdf" target="_blank" rel="noopener">CV</a> · <a href="https://github.com/mikub97" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
 </footer>
 
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+<script src="home.js"></script>
 </body>
 </html>

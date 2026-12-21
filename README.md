@@ -6,9 +6,11 @@ pełny podgląd, nie przybliżenie.
 
 ```
 index.html      POLSKI — strona główna (strona nauczycielska, od 2026-12)
-index_en.html   angielski, ta sama treść, pod flagą
+index_en.html   angielski, ten sam układ, pod linkiem „EN”
 index_pl.html   zaślepka: stary adres wersji polskiej, meta refresh na korzeń
-style.css       jeden arkusz dla obu wersji, wyłącznie jasny motyw
+style.css       jeden arkusz, wyłącznie jasny motyw: na górze komponenty podstron,
+                na dole strona główna (wszystko pod body.home)
+home.js         strona główna: przełącznik rodzic/szkoła i zakładki celów
 cv.pdf          budowane z ~/Documents/Research/cv/ (patrz tamtejszy README)
 abrahamson-et-al-2026-cjep-ortho.pdf        manuskrypt CJEP
 from-center-to-circle-esri-2026-poster.pdf  poster z ESRI 2026
@@ -77,7 +79,7 @@ wersją sprzed przejścia na `posts.json`.
 
 `/materialy/` to ręcznie pisana strona z kartami: kurs i trzy interaktywne
 powtórki. Nowa powtórka = nowy katalog w korzeniu + karta tutaj. Strona główna
-linkuje do huba jedną linijką w sekcji Teaching / Nauczanie (EN i PL).
+linkuje do huba z sekcji „Ucz się sam” / „Learn on your own” (EN i PL).
 
 ```
 kurs/
@@ -108,7 +110,7 @@ które ludzie już pobrali.
 
 ## Historia i kierunek
 
-Ta strona przeszła cztery wcielenia i warto wiedzieć, dlaczego jest, jaka jest.
+Ta strona przeszła pięć wcieleń i warto wiedzieć, dlaczego jest, jaka jest.
 
 1. **Wizytówka badacza** (commit `c43f27d`, 2025-09) — trzy akapity bio,
    bez dorobku, z dopiskiem o lekcjach.
@@ -119,7 +121,7 @@ Ta strona przeszła cztery wcielenia i warto wiedzieć, dlaczego jest, jaka jest
    na pierwszym planie; nauczanie zachowane, ale jako jedna sekcja niżej.
    Angielski był domyślnym językiem, polski pod flagą. **Zachowane na branchu
    `researcher`** (commit `62cc808`); Pages go nie publikuje, to archiwum.
-4. **Strona nauczycielska** (2026-12, obecne) — decyzja o pójściu w edukację.
+4. **Strona nauczycielska** (2026-12) — decyzja o pójściu w edukację.
    Dwóch odbiorców: **rodzice i uczniowie** oraz **szkoły i placówki**, które
    mogą polecać uczniów i współpracować (kursy E8/matura, informatyka
    i programowanie, analiza danych w liceum, polecenia uczniów). Polski
@@ -128,6 +130,15 @@ Ta strona przeszła cztery wcielenia i warto wiedzieć, dlaczego jest, jaka jest
    materiały, kontakt. Kontakt tylko mailowo (mikub97@gmail.com), bez
    rezerwacji online. Animacja i gra OЯTHO były na stronie przez jeden dzień
    (commit `4f0b4d4`) i zostały zdjęte: nie pasowały. Kod jest w historii gita.
+5. **Wariant C** (2026-12-21, obecne) — ta sama treść, nowy układ. Przełącznik
+   w nagłówku: **Rodzice i uczniowie** (pytanie „Czego potrzebujesz?”, zakładki
+   celów, każdy cel z własnym tematem maila) albo **Szkoły i placówki** (oferta
+   współpracy). Wspólne: materiały, skrót badań, a doświadczenie i pełne badania
+   w zwijanym `<details>`. Adresy do ogłoszeń: `#szkoly`, `#e8`, `#matura`,
+   `#edukacja-domowa`, `#analiza-danych`, `#programowanie`, `#doswiadczenie`
+   (EN: `#schools`, `#maths`, `#programming`, `#data-analysis`, `#polish-exams`,
+   `#experience`). Bez JS wszystko jest widoczne jedno pod drugim, a treść
+   zostaje w HTML. Fonty: Bricolage Grotesque i Inter z Google Fonts.
 
 ### Dalsze kroki
 
@@ -150,10 +161,15 @@ Ta strona przeszła cztery wcielenia i warto wiedzieć, dlaczego jest, jaka jest
 * **Pomarańcz tylko w liniach i tekście, nigdy jako wypełnione tło.** Krótka
   kreska pod nagłówkiem sekcji, daty w listach, krawędź cytatu, obwódki pigułek.
   Jedynym wypełnieniem jest przycisk akcji. Wyróżniona kolorowym tłem karta była
-  i została zdjęta — czytała się jak ranking.
-* **Nowego CSS praktycznie nie potrzeba.** Cała strona składa się z komponentów,
-  które już są w `style.css`. Jeśli piszesz nowy — sprawdź najpierw, czy nie
-  powielasz `.cards`, `.facts`, `.pill` albo `blockquote.paper`.
+  i została zdjęta — czytała się jak ranking. Na stronie głównej przycisk akcji
+  ma kolor `#c9470b`, a nie `#fe6015`, bo biały tekst na jasnym pomarańczu nie
+  ma kontrastu 4.5:1. Jasna brzoskwinia pod „Jak zaczynamy” to tło ramki, nie akcent.
+* **Nowego CSS praktycznie nie potrzeba.** Podstrony (`materialy/`, `kurs/`,
+  `hub/`) składają się z komponentów z górnej części `style.css`. Jeśli piszesz
+  nowy, sprawdź najpierw, czy nie powielasz `.cards`, `.facts`, `.pill` albo
+  `blockquote.paper`. Strona główna ma własne komponenty pod `body.home` i zeruje
+  tam stare reguły dla `header`, `section` i `footer`. Nie zdejmuj tych
+  zer, dopóki podstrony nie przejdą na nowy styl.
 * **`index.html` jest po polsku** (od 2026-12). Łatwo o pomyłkę, bo od września
   do grudnia 2026 było odwrotnie. Zmiana treści = zmiana w obu plikach,
   `index.html` i `index_en.html`.
