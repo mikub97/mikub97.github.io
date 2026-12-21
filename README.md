@@ -16,6 +16,7 @@ abrahamson-et-al-2026-cjep-ortho.pdf        manuskrypt CJEP
 from-center-to-circle-esri-2026-poster.pdf  poster z ESRI 2026
 img/            portret i flagi
 materialy/      hub materiałów edukacyjnych (PL): kurs + /regresja, /stereometria, /sztafeta
+kurs-roblox/    strona kursu Roblox dla dzieci 10–14 lat (PL), samodzielny plik HTML
 kurs/           kurs „Analiza danych w Pythonie": notebooki, dane, czytnik — patrz niżej
 blog/           WYNIK BUDOWANIA, nie źródło — patrz niżej
 .nojekyll       Pages ma nie próbować budować tego Jekyllem
