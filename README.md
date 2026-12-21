@@ -17,7 +17,9 @@ from-center-to-circle-esri-2026-poster.pdf  poster z ESRI 2026
 img/            portret i flagi
 img/logos/      loga placówek do osi czasu w „Doświadczeniu” (96 px, ze stron placówek)
 materialy/      hub materiałów edukacyjnych (PL): kurs + /regresja, /stereometria, /sztafeta
-kurs-roblox/    strona kursu Roblox dla dzieci 10–14 lat (PL), samodzielny plik HTML
+kurs-scratch/   strona kursu Scratch dla dzieci 8–11 lat (PL), samodzielny plik HTML
+kurs-roblox/    strona kursu Roblox dla dzieci 10–14 lat (PL), luty–maj, 14 spotkań
+kurs-python/    strona kursu Python dla młodzieży 13–17 lat (PL), samodzielny plik HTML
 kurs/           kurs „Analiza danych w Pythonie": notebooki, dane, czytnik — patrz niżej
 blog/           WYNIK BUDOWANIA, nie źródło — patrz niżej
 .nojekyll       Pages ma nie próbować budować tego Jekyllem
@@ -133,7 +135,7 @@ Ta strona przeszła pięć wcieleń i warto wiedzieć, dlaczego jest, jaka jest.
    rezerwacji online. Animacja i gra OЯTHO były na stronie przez jeden dzień
    (commit `4f0b4d4`) i zostały zdjęte: nie pasowały. Kod jest w historii gita.
 5. **Wariant C** (2026-12-21, obecne) — ta sama treść, nowy układ. Przełącznik
-   w nagłówku: **Rodzice i uczniowie** (pytanie „Czego potrzebujesz?”, zakładki
+   w nagłówku: **Rodzice i uczniowie** (pytanie „Jak mogę Ci pomóc?”, zakładki
    celów, każdy cel z własnym tematem maila) albo **Szkoły i placówki** (oferta
    współpracy). Wspólne: doświadczenie jako dwie osie czasu z logami placówek (widoczne), skrót badań, a pełne badania
    w zwijanym `<details>`. Link do materiałów jest w pasku u góry. Adresy do ogłoszeń: `#szkoly`, `#e8`, `#matura`,

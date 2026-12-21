@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs Scratch online: dzieci programują własną grę | Michał Weiss</title>
+<meta name="description" content="Kurs online w małych grupach: dzieci 8–11 lat układają z bloczków własną grę w Scratchu. 6 spotkań po 1 h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1b2b;--ink-2:#1c3247;--muted:#3d4b58;--muted-warm:#5b5648;--sky-bg:#e3f1f8;--sand:#f6f3ee;--peach:#fff4ec;--line-warm:#c9c0ab;--brand:#17627c;--brand-dark:#0f2f3d;--brand-soft:#c4dbe5;--cta:#c9470b;--orange:#fe6015;--sky:#7fb9d4;--radius:20px}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{overflow-x:hidden}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
+a{color:var(--brand)}a:hover{color:#0f4457}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:var(--ink);color:#fff;padding:.5rem .75rem;border-radius:.5rem;z-index:20}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+/* nagłówek */
+.top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;min-height:68px}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+.switch{display:flex;gap:4px;background:var(--ink-2);border-radius:999px;padding:4px}
+.switch button{border:0;border-radius:999px;min-height:40px;padding:0 16px;font:600 15px Inter,sans-serif;background:transparent;color:#fff;cursor:pointer}
+.switch button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.back{color:#fff;font-weight:600;font-size:14px;text-decoration:none;border:1px solid #4a6378;border-radius:6px;padding:4px 10px}
+/* hero */
+.hero{background:var(--sky-bg)}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 16px}
+.hero p.lead{font-size:19px;margin:0 0 20px;max-width:32em;color:#23384b}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.facts li{background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn-cta{background:var(--cta);color:#fff}.btn-cta:hover{background:#a93c09;color:#fff}
+.btn-brand{background:var(--brand);color:#fff}.btn-brand:hover{background:#0f4457;color:#fff}
+/* okienko kodu przy animacji */
+.scene{position:relative}
+.code{position:relative;margin:14px 0 0 auto;width:88%;background:#0d1720;color:#d6e2ea;border-radius:14px;border:2px solid var(--ink);box-shadow:0 10px 24px rgba(11,27,43,.25);font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden}
+.code .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#1c3247;font-family:Inter,sans-serif;font-size:12px;color:#c4dbe5}
+.code .bar i{width:10px;height:10px;border-radius:50%;background:#fe6015}.code .bar i+i{background:#ffc928}.code .bar i+i+i{background:#3fae5a;margin-right:6px}
+.code pre{margin:0;padding:12px 14px;white-space:pre;overflow-x:auto}
+.code .ln{display:block;opacity:.25;animation:typeIn 9s steps(1) infinite}
+.code .ln:nth-child(2){animation-delay:.6s}.code .ln:nth-child(3){animation-delay:1.2s}.code .ln:nth-child(4){animation-delay:1.8s}.code .ln:nth-child(5){animation-delay:2.4s}.code .ln:nth-child(6){animation-delay:3s}.code .ln:nth-child(7){animation-delay:3.6s}.code .ln:nth-child(8){animation-delay:4.2s}.code .ln:nth-child(9){animation-delay:4.8s}.code .ln:nth-child(10){animation-delay:5.4s}
+.k{color:#ff9e64}.f{color:#7fd1ff}.s{color:#a5e07a}.c{color:#7d8b97}.n{color:#ffc928}
+@keyframes typeIn{0%{opacity:.25}5%,90%{opacity:1}100%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.code .ln{animation:none;opacity:1}}
+/* sekcje */
+section.block{padding-top:56px;padding-bottom:56px}
+.sand{background:var(--sand)}
+h2.sec{font-size:34px;font-weight:800;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:46em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.hero .wrap>*,.two>*,.grid2>*,.grid3>*{min-width:0} /* <pre> z kodem nie rozpycha kolumny na telefonie */
+.video{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:2px solid var(--ink)}
+.video button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.video img{width:100%;height:100%;object-fit:cover;display:block}
+.video .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:54px;border-radius:14px;background:var(--cta);display:grid;place-items:center}
+.video .play::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:5px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:14px;color:var(--muted);margin-top:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.box{border:2px solid var(--ink);border-radius:var(--radius);padding:24px;background:#fff}
+.grid2>.box:last-child:nth-child(odd){grid-column:1/-1}
+.box h3{font-size:22px;margin:0 0 8px}.box p{margin:0;color:var(--muted)}
+.ticks{list-style:none;margin:0;padding:0}.ticks li{display:flex;gap:12px;margin-bottom:10px}
+.ticks li::before{content:"✓";color:var(--cta);font-weight:800;flex:none}
+table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line-warm);vertical-align:top}
+th{background:var(--ink);color:#fff;font-weight:600}tr:last-child td{border-bottom:0}
+td:first-child{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;width:56px}
+.start{background:var(--peach);border-radius:16px;padding:24px}
+.school-hero{background:var(--brand-dark);color:#fff}
+.school-hero .wrap{padding-top:48px;padding-bottom:48px}
+.school-hero h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;margin:0 0 12px}
+.school-hero p{font-size:18px;margin:0;max-width:40em;color:var(--brand-soft)}
+details{border-bottom:1px solid var(--line-warm);padding:14px 0}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+details p{margin:8px 0 0;color:var(--muted)}
+.cta-band{background:var(--ink);color:#fff;text-align:center}
+.cta-band .wrap{padding-top:56px;padding-bottom:56px}
+.cta-band h2{font-size:34px;margin:0 0 12px}.cta-band p{color:#c4d0da;margin:0 0 24px}
+footer{background:var(--ink);color:#c4d0da;border-top:1px solid var(--ink-2)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;padding-bottom:24px;font-size:14px}
+footer a{color:#fff}
+@media (max-width:760px){
+ .stage{height:220px}
+ .hero .wrap,.two,.grid3,.grid2{grid-template-columns:1fr}
+ .top{position:static}.top .wrap{padding-top:10px;padding-bottom:12px}
+ .switch{order:3;width:100%}.switch button{flex:1;padding:0 8px;font-size:14px}
+ th,td{padding:10px}
+}
+/* scratch */
+.crs{display:block;text-decoration:none;color:var(--ink)}.crs:hover{background:var(--sky-bg);color:var(--ink)}.crs h3::after{content:" →"}
+#inne-kursy .grid2>.box:last-child:nth-child(odd){grid-column:auto}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--sand);padding:1px 5px;border-radius:4px}
+.code code,.term pre{background:none;padding:0}
+.stage{position:relative;height:250px;margin:0;border-radius:24px;background:#fff;border:2px solid var(--ink);overflow:hidden;background-image:linear-gradient(var(--sky-bg) 1px,transparent 1px),linear-gradient(90deg,var(--sky-bg) 1px,transparent 1px);background-size:25px 25px}
+.stage figcaption{position:absolute;left:14px;top:10px;font-size:13px;font-weight:600;color:var(--ink-2);background:rgba(255,255,255,.85);padding:2px 8px;border-radius:6px}
+.stage .path{position:absolute;left:calc(50% - 75px);top:62px;width:150px;height:150px;border:3px dashed var(--brand-soft);border-radius:4px}
+.sprite{position:absolute;left:calc(50% - 95px);top:42px;width:40px;height:40px;animation:sq 8s linear infinite}
+.sprite::before{content:"";position:absolute;inset:0;border-radius:50% 50% 45% 45%;background:var(--orange);border:2px solid var(--ink)}
+.sprite i{position:absolute;right:6px;top:11px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+@keyframes sq{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(150px,0) rotate(0)}25%{transform:translate(150px,0) rotate(90deg)}45%{transform:translate(150px,150px) rotate(90deg)}50%{transform:translate(150px,150px) rotate(180deg)}70%{transform:translate(0,150px) rotate(180deg)}75%{transform:translate(0,150px) rotate(270deg)}95%{transform:translate(0,0) rotate(270deg)}100%{transform:translate(0,0) rotate(360deg)}}
+.blocks{margin:14px 0 0 auto;width:fit-content;max-width:100%;font:600 14px Inter,sans-serif;color:#fff}
+.b{border-radius:6px;padding:8px 12px;margin-bottom:3px;border:1px solid rgba(0,0,0,.18);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.b.ev{background:#c88330;border-radius:18px 18px 6px 6px;padding-top:12px}
+.b.ctl{background:#cf8b17;padding-bottom:14px}
+.b.mo{background:#4c7fd6}.b.snd{background:#b046c9}
+.b .inner{margin:8px 0 0 14px}
+.b .inner .b{animation:hl 8s steps(1) infinite}
+.b .inner .b:nth-child(2){animation-delay:1.6s}.b .inner .b:nth-child(3){animation-delay:1.8s}
+@keyframes hl{0%{box-shadow:0 0 0 3px #ffe066}20%,100%{box-shadow:0 2px 0 rgba(0,0,0,.15)}}
+.b .v{display:inline-block;background:#fff;color:var(--ink);border-radius:999px;padding:0 9px;margin:0 3px;font-weight:600}
+.flag-i{display:inline-block;width:14px;height:12px;background:#3fae5a;vertical-align:-1px;margin-left:4px;border-left:2px solid #1d5e2c;clip-path:polygon(0 0,100% 0,80% 50%,100% 100%,0 100%)}
+@media (prefers-reduced-motion:reduce){.sprite,.b .inner .b{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="../">Michał Weiss</a>
+ <div class="switch" role="group" aria-label="Dla kogo">
+  <button type="button" data-mode="rodzic" aria-pressed="true">Dla rodziców</button>
+  <button type="button" data-mode="szkola" aria-pressed="false">Dla szkół i placówek</button>
+ </div>
+ <a class="back" href="../">← Strona główna</a>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+ <div>
+  <h1>Pierwsza własna gra, złożona z klocków.</h1>
+  <p class="lead">Kurs Scratcha online w małej grupie. W sześć tygodni dziecko układa z kolorowych bloczków własną grę: z postacią sterowaną strzałkami, punktami i kolejnymi poziomami. Na koniec wysyła rodzinie link, żeby zagrała.</p>
+  <ul class="facts">
+   <li>6 spotkań × 1 h</li><li>8–11 lat</li><li>grupy 4–8 osób</li><li>online na żywo</li><li>od lutego 2027</li>
+  </ul>
+  <a class="btn btn-cta" href="mailto:mikub97@gmail.com?subject=Kurs%20Scratch%20%E2%80%94%20zapis">Zapytaj o wolne miejsce</a>
+ </div>
+ <div class="scene">
+  <figure class="stage" aria-label="Animacja: postać obchodzi scenę po kwadracie, bo skrypt obok każe jej cztery razy przejść kawałek i obrócić się o 90 stopni">
+   <figcaption>Scena: postać robi dokładnie to, co mówi skrypt</figcaption>
+   <div class="path" aria-hidden="true"></div>
+   <div class="sprite" aria-hidden="true"><i></i></div>
+  </figure>
+  <div class="blocks" aria-label="Przykładowy skrypt ze Scratcha: kiedy kliknięto zieloną flagę, powtórz 4 razy: przesuń o 100 kroków, obróć o 90 stopni, zagraj dźwięk">
+   <div class="b ev">kiedy kliknięto <span class="flag-i" aria-hidden="true"></span></div>
+   <div class="b ctl">powtórz <span class="v">4</span> razy
+    <div class="inner">
+     <div class="b mo">przesuń o <span class="v">100</span> kroków</div>
+     <div class="b mo">obróć o <span class="v">90</span> stopni</div>
+     <div class="b snd">zagraj dźwięk <span class="v">pop</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="block wrap" id="co-to">
+ <h2 class="sec">Co to jest Scratch?</h2>
+ <p class="sub">Scratch to darmowy język programowania z MIT, stworzony dla dzieci. Zamiast pisać kod, dziecko układa go z bloczków, które pasują do siebie jak puzzle: nie da się zrobić literówki, więc całą uwagę zostawia na pomysł i logikę. Działa w przeglądarce, na stronie <a href="https://scratch.mit.edu/" target="_blank" rel="noopener">scratch.mit.edu</a>.</p>
+ <div class="two">
+  <div class="start">
+   <h3 style="margin-top:0">Dlaczego od Scratcha</h3>
+   <ul class="ticks">
+    <li>Pętle, warunki i zmienne są tu takie same jak w „dorosłych” językach, tylko widać je jako klocki.</li>
+    <li>Efekt widać od razu: postać rusza się na scenie, więc dziecko samo sprawdza, czy program robi to, co miał.</li>
+    <li>Po Scratchu łatwiej przejść do Pythona, a w klasach 4–6 na informatyce i tak często się go używa.</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3>Przy okazji trochę matematyki</h3>
+   <p>Postać na scenie ma położenie <b>x</b> i <b>y</b>, obraca się o stopnie, a punkty liczy zmienna. Żeby narysować kwadrat, trzeba wiedzieć, o ile stopni skręcić. Dzieci ćwiczą układ współrzędnych i kąty, zanim spotkają je w szkole na tablicy.</p>
+  </div>
+ </div>
+</section>
+
+<section class="block sand"><div class="wrap">
+ <h2 class="sec">Czego dziecko się nauczy</h2>
+ <p class="sub">Scratch to tylko opakowanie. W środku są umiejętności, które przydadzą się w każdym języku programowania i w szkole.</p>
+ <div class="grid3">
+  <div class="box"><h3>Programowanie</h3><p>Zdarzenia, pętle, warunki „jeżeli”, zmienne i komunikaty między postaciami. To te same pojęcia, które potem wracają w Pythonie.</p></div>
+  <div class="box"><h3>Myślenie projektowe</h3><p>Od pomysłu przez szkic i testy do poprawek. Dziecko uczy się, że błąd w programie to coś do znalezienia, a nie porażka.</p></div>
+  <div class="box"><h3>Praca w grupie</h3><p>Dzieci testują swoje gry nawzajem i dają sobie informację zwrotną. Na koniec każde prezentuje swoją grę.</p></div>
+ </div>
+</div></section>
+
+<section class="block wrap" id="program">
+ <h2 class="sec">Program: 6 spotkań</h2>
+ <p class="sub">Przez cały kurs każde dziecko rozwija jedną własną grę zręcznościową. Po każdym spotkaniu jest krótka praca domowa, około 20 minut.</p>
+ <table>
+  <thead><tr><th>#</th><th>Temat</th><th>Co dziecko ma na koniec</th></tr></thead>
+  <tbody>
+   <tr><td>1</td><td>Scratch od środka: scena, duszki, tła, pierwszy skrypt pod zieloną flagą.</td><td>Animowana scenka z dźwiękiem</td></tr>
+   <tr><td>2</td><td>Ruch i sterowanie: strzałki, współrzędne x i y, kierunek.</td><td>Postać sterowana z klawiatury</td></tr>
+   <tr><td>3</td><td>Pętle i warunki: „zawsze”, „jeżeli dotyka”, odbijanie się od brzegu.</td><td>Przeszkody, których trzeba unikać</td></tr>
+   <tr><td>4</td><td>Zmienne: punkty, życia i czas.</td><td>Gra z licznikiem punktów</td></tr>
+   <tr><td>5</td><td>Poziomy i klony, komunikaty między duszkami, testy w grupie.</td><td>Gra z rosnącą trudnością, przetestowana przez kolegów</td></tr>
+   <tr><td>6</td><td>Ekran startowy i końcowy, dopracowanie, udostępnienie, prezentacje.</td><td>Gotowa gra i link dla rodziny</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<!-- ===== DLA RODZICÓW ===== -->
+<div data-view="rodzic" id="rodzice">
+<section class="block sand"><div class="wrap">
+ <h2 class="sec">Dla rodziców: konkretnie</h2>
+ <div class="grid2">
+  <div class="box"><h3>Sprzęt</h3><p>Komputer albo laptop z myszką, kamera i mikrofon. Scratch działa w przeglądarce, więc wystarczy też <b>Chromebook</b>. Tablet się nie sprawdzi, bo układanie bloczków palcem jest niewygodne. Przed pierwszym spotkaniem robimy 15-minutowy test, żeby wszystko działało.</p></div>
+  <div class="box"><h3>Konto i bezpieczeństwo</h3><p>Dzieci pracują na kontach klasowych, które zakładam przez konto nauczyciela Scratch, bez adresu e-mail dziecka. Projekty udostępniamy tylko w klasie albo linkiem dla rodziny. Nie nagrywam zajęć i nie publikuję wizerunku dzieci.</p></div>
+  <div class="box"><h3>Jak wyglądają zajęcia</h3><p>Spotkanie na żywo przez Google Meet, raz w tygodniu. Krótki pokaz na udostępnionym ekranie, potem dzieci budują, a ja pomagam każdemu po kolei. Godzina to dobra długość dla tego wieku. Płatność przelewem przed startem, faktura na życzenie.</p></div>
+ </div>
+</div></section>
+</div>
+
+<!-- ===== DLA SZKÓŁ ===== -->
+<div data-view="szkola" id="szkoly">
+<section class="school-hero"><div class="wrap">
+ <h2>Kurs Scratch dla szkoły lub placówki</h2>
+ <p>Gotowy cykl 6 spotkań z programowania dla klas 2–5. Prowadzę zajęcia z informatyki w Otwartym Centrum Edukacyjnym, także dla uczniów w edukacji domowej.</p>
+</div></section>
+<section class="block wrap">
+ <div class="grid2">
+  <div class="box"><h3>Co dostaje placówka</h3><ul class="ticks"><li>Prowadzenie zajęć online na żywo, grupa 4–8 uczniów.</li><li>Konta klasowe Scratch dla uczniów, bez ich adresów e-mail.</li><li>Ankietę dla uczniów i rodziców oraz krótkie podsumowanie po kursie.</li></ul></div>
+  <div class="box"><h3>Powiązanie z informatyką</h3><p>Kurs ćwiczy algorytmikę i programowanie z podstawy programowej informatyki w szkole podstawowej: sekwencje, pętle, warunki, zmienne, testowanie i poprawianie programu. Mogę przygotować zestawienie z wymaganiami.</p></div>
+  <div class="box"><h3>Formy współpracy</h3><p><b>A:</b> placówka oferuje kurs jako własne zajęcia i rozlicza się ze mną za grupę. <b>B:</b> placówka poleca kurs rodzinom, a ja rozliczam się z rodzicami, uczniowie placówki mają pierwszeństwo zapisów.</p></div>
+  <div class="box"><h3>Wymagania</h3><p>Każdy uczeń potrzebuje komputera z przeglądarką i myszką, wystarczy Chromebook. Zajęcia mogą też odbyć się w szkolnej pracowni.</p></div>
+ </div>
+ <p style="margin-top:28px"><a class="btn btn-brand" href="mailto:mikub97@gmail.com?subject=Kurs%20Scratch%20%E2%80%94%20wsp%C3%B3%C5%82praca%20ze%20szko%C5%82%C4%85">Napisz w sprawie współpracy</a></p>
+</section>
+</div>
+
+<section class="block wrap" id="pytania">
+ <h2 class="sec">Częste pytania</h2>
+ <details><summary>Moje dziecko nigdy nie programowało. Da radę?</summary><p>Tak, kurs jest właśnie od zera. Wystarczy, że dziecko czyta krótkie zdania, bo bloczki mają napisy. Szybsze dzieci dostają zadania dodatkowe.</p></details>
+ <details><summary>Czy trzeba coś instalować albo kupować?</summary><p>Nie. Scratch jest darmowy i działa w przeglądarce.</p></details>
+ <details><summary>Moje dziecko zna już Scratcha. Co dalej?</summary><p>Napisz, sprawdzimy poziom. Dla starszych i bardziej zaawansowanych jest <a href="../kurs-roblox/">kurs Roblox</a> (10–14 lat) albo <a href="../kurs-python/">kurs Pythona</a> (13–17 lat).</p></details>
+ <details><summary>Co, jeśli dziecko opuści spotkanie?</summary><p>Wysyłam krótkie podsumowanie i zadanie, żeby mogło nadrobić przed kolejnymi zajęciami.</p></details>
+ <details><summary>Kto prowadzi?</summary><p>Michał Weiss, doktorant Uniwersytetu Warszawskiego. Uczy matematyki i programowania od ponad ośmiu lat, prowadzi informatykę w Otwartym Centrum Edukacyjnym.</p></details>
+</section>
+
+<section class="block sand" id="inne-kursy"><div class="wrap">
+ <h2 class="sec">Inne kursy programowania</h2>
+ <p class="sub">Ten sam układ zajęć, inny wiek i inne narzędzie.</p>
+ <div class="grid2"><a class="box crs" href="../kurs-roblox/"><h3>Roblox</h3><p>10–14 lat</p></a><a class="box crs" href="../kurs-python/"><h3>Python</h3><p>13–17 lat</p></a></div>
+</div></section>
+
+<section class="cta-band"><div class="wrap">
+ <h2>Pierwsza grupa startuje w lutym 2027</h2>
+ <p>Liczba miejsc jest mała, żeby każde dziecko dostało pomoc. Napisz, a odpowiem zwykle tego samego dnia.</p>
+ <a class="btn btn-cta" href="mailto:mikub97@gmail.com?subject=Kurs%20Scratch%20%E2%80%94%20zapis">Zapytaj o wolne miejsce</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span><a href="mailto:mikub97@gmail.com">mikub97@gmail.com</a></span><span>© 2026 Michał Weiss · Scratch to projekt Scratch Foundation; kurs nie jest z nią powiązany.</span></div></footer>
+
+<script>
+(function(){
+ var views=document.querySelectorAll('[data-view]'),btns=document.querySelectorAll('.switch button');
+ function setMode(m,push){views.forEach(function(v){v.hidden=v.dataset.view!==m});btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m))});if(push)history.replaceState(null,'',m==='szkola'?'#szkoly':location.pathname)}
+ btns.forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode,true)})});
+ setMode(location.hash==='#szkoly'?'szkola':'rodzic',false);
+ window.addEventListener('hashchange',function(){setMode(location.hash==='#szkoly'?'szkola':'rodzic',false)});
+})();
+</script>
+</body>
+</html>
