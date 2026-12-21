@@ -1,0 +1,9 @@
+# Biblioteki potrzebne do wszystkich 15 lekcji kursu „Analiza danych w Pythonie”.
+# Instalacja (w aktywnym środowisku wirtualnym):  pip install -r requirements.txt
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.8
+seaborn>=0.13
+scipy>=1.11
+scikit-learn>=1.4
+ipykernel

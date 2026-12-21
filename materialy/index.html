@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materiały edukacyjne · Michał Weiss</title>
+  <meta name="description" content="Materiały do nauki: kurs analizy danych w Pythonie w notebookach Jupyter oraz interaktywne powtórki z regresji liniowej, stereometrii i matematyki przed egzaminem ósmoklasisty.">
+  <link rel="canonical" href="https://mikub97.github.io/materialy/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../kurs/kurs.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header>
+  <nav class="nav" aria-label="Główna">
+    <a class="brand" href="../">Michał Weiss</a>
+    <ul>
+      <li><a class="here" href="./" aria-current="page">Materiały</a></li>
+      <li><a href="../kurs/">Kurs</a></li>
+      <li><a href="../index_pl.html">O mnie</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="container">
+
+  <section class="page-head">
+    <h1>Materiały edukacyjne</h1>
+    <p class="lead">
+      Materiały, które przygotowałem do swoich lekcji i kursów: kurs programowania
+      w notebookach i krótkie interaktywne powtórki z matematyki.
+    </p>
+  </section>
+
+  <section>
+    <h2>Kurs</h2>
+    <div class="cards">
+      <div class="card">
+        <h3><a href="../kurs/">Analiza danych w Pythonie</a></h3>
+        <p class="who">15 lekcji · notebooki Jupyter · z rozwiązaniami</p>
+        <p>
+          Od pierwszej zmiennej w Pythonie przez pandas, wykresy i SQL do statystyki,
+          regresji i klasyfikacji, na prawdziwych danych. Lekcje można czytać w przeglądarce,
+          pobrać albo otworzyć w Google Colab. Jest też instrukcja, jak przygotować komputer.
+        </p>
+        <p><span class="pill">Python</span><span class="pill">pandas</span><span class="pill">SQL</span><span class="pill">Uczenie maszynowe</span></p>
+        <div class="cta" style="margin-top:.8rem">
+          <a class="btn sm read" href="../kurs/">Lekcje</a>
+          <a class="btn sm" href="../kurs/start.html">Jak zacząć</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Interaktywne powtórki</h2>
+    <p class="section-intro">Krótkie strony do przećwiczenia jednego tematu. Działają w przeglądarce, także na telefonie.</p>
+    <div class="cards">
+      <div class="card">
+        <h3><a href="../regresja/">Dopasuj prostą</a></h3>
+        <p class="who">regresja liniowa</p>
+        <p>
+          Suwaki <em>a</em> i <em>b</em>, reszty, kwadraty reszt i metoda najmniejszych
+          kwadratów, na danych sklepu internetowego.
+        </p>
+        <p><span class="pill">Statystyka</span><span class="pill">Liceum i studia</span></p>
+      </div>
+      <div class="card">
+        <h3><a href="../stereometria/">Stereometria</a></h3>
+        <p class="who">powtórka przed maturą</p>
+        <p>
+          Nazwy brył, dopasowywanie nazw i szukanie kątów w bryłach. Wszystkie bryły
+          można obracać palcem albo myszką.
+        </p>
+        <p><span class="pill">Matura</span><span class="pill">Geometria</span></p>
+      </div>
+      <div class="card">
+        <h3><a href="../sztafeta/">Sztafeta na Szczyt</a></h3>
+        <p class="who">gra diagnostyczna z matematyki</p>
+        <p>
+          Gra dla dwojga uczniów na jednym komputerze przed kursem do egzaminu
+          ósmoklasisty: tryb drużynowy albo rywalizacja, 20 pytań i runda zagadek.
+        </p>
+        <p><span class="pill">Egzamin ósmoklasisty</span><span class="pill">Gra</span></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="container">
+  <span>© <span id="y"></span> Michał Weiss</span>
+  <span><a href="../index_pl.html">Strona główna</a> · <a href="../">English</a></span>
+</footer>
+
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

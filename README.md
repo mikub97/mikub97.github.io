@@ -13,6 +13,8 @@ cv.pdf          budowane z ~/Documents/Research/cv/ (patrz tamtejszy README)
 abrahamson-et-al-2026-cjep-ortho.pdf        manuskrypt CJEP
 from-center-to-circle-esri-2026-poster.pdf  poster z ESRI 2026
 img/            portret i flagi
+materialy/      hub materiałów edukacyjnych (PL): kurs + /regresja, /stereometria, /sztafeta
+kurs/           kurs „Analiza danych w Pythonie": notebooki, dane, czytnik — patrz niżej
 blog/           WYNIK BUDOWANIA, nie źródło — patrz niżej
 .nojekyll       Pages ma nie próbować budować tego Jekyllem
 .github/workflows/static.yml   deploy: wysyła katalog jak leży
@@ -70,6 +72,39 @@ Historia i pełne oryginały zdjęć zostają w prywatnym `mikub97/brasil-blog`.
 To repozytorium nie jest już z niego budowane — `scripts/build_for_site.sh`
 i `_config.site.yml` tam zostały, ale ich nie uruchamiaj: nadpisałyby `blog/`
 wersją sprzed przejścia na `posts.json`.
+
+## `kurs/` i `materialy/` — materiały edukacyjne
+
+`/materialy/` to ręcznie pisana strona z kartami: kurs i trzy interaktywne
+powtórki. Nowa powtórka = nowy katalog w korzeniu + karta tutaj. Strona główna
+linkuje do huba jedną linijką w sekcji Teaching / Nauczanie (EN i PL).
+
+```
+kurs/
+  index.html        spis lekcji, zip, źródła danych
+  lekcja.html       czytnik: ?nr=3 (zadania), ?nr=3&rozw=1 (rozwiązania)
+  start.html        „Jak zacząć": Google Colab i VS Code + venv
+  lekcje.json       ← JEDYNE źródło listy lekcji (tytuł, opis, liczba zadań, dane)
+  kurs.js, kurs.css spis + renderer .ipynb; style tylko ponad style.css
+  vendor/           marked 18.4.2 i highlight.js 11.13.0, przypięte, bez CDN
+  NN_*.ipynb        notebooki — WYNIK generatora z _generator/, patrz kurs/README.md
+  dane/             pliki danych, serwowane też pojedynczo (komórka z danymi ich używa)
+  requirements.txt
+```
+
+Czytnik renderuje `.ipynb` w przeglądarce (fetch, jak blog), więc nie ma kopii
+w HTML i nie działa z `file://` — podgląd przez `python3 -m http.server`.
+
+**Zip kursu nie leży w repo.** `kurs/analiza-danych-python.zip` buduje krok
+„Zip kursu" w `.github/workflows/static.yml` przy każdym deployu (notebooki,
+`dane/`, README, requirements, bez `_generator/`). Lokalnie link do zipa daje 404;
+plik jest w `.gitignore`.
+
+Każda lekcja zaczyna się komórką, która pobiera brakujące pliki z
+`https://mikub97.github.io/kurs/dane/` — dzięki niej działa przycisk Colab
+i pojedynczo pobrany notebook. **Nie zmieniaj nazw plików w `dane/` ani
+ścieżki `/kurs/dane/`** bez przebudowy notebooków: rozjechałyby się z kopiami,
+które ludzie już pobrali.
 
 ## Historia i kierunek
 

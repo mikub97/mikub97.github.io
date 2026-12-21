@@ -13,3 +13,11 @@
 # Kopia zapasowa tych plików: gałąź `brazylia` prywatnego repo
 # mikub97/brasil-blog. Tutaj nie ma żadnej — skasowane znikają.
 blog/_drafts/
+
+# Zip kursu budowany przy deployu (.github/workflows/static.yml), nie w repo.
+kurs/*.zip
+# Pliki, które lekcje zapisują do dane/ przy przebudowie generatorem.
+kurs/dane/climate_wyniki.txt
+kurs/dane/drogie_dzielnice.csv
+kurs/dane/*.png
+__pycache__/

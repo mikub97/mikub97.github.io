@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jak zacząć · Analiza danych w Pythonie</title>
+  <meta name="description" content="Jak przygotować się do kursu analizy danych w Pythonie: Google Colab bez instalacji albo VS Code z Pythonem na własnym komputerze.">
+  <link rel="canonical" href="https://mikub97.github.io/kurs/start.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="kurs.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header>
+  <nav class="nav" aria-label="Główna">
+    <a class="brand" href="../">Michał Weiss</a>
+    <ul>
+      <li><a href="../materialy/">Materiały</a></li>
+      <li><a href="./">Kurs</a></li>
+      <li><a class="here" href="start.html" aria-current="page">Jak zacząć</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="container">
+
+  <section class="page-head">
+    <p class="crumbs"><a href="./">Analiza danych w Pythonie</a> / jak zacząć</p>
+    <h1>Jak zacząć</h1>
+    <p class="lead">
+      Lekcje to notebooki Jupyter: pliki <code>.ipynb</code>, w których tekst przeplata się
+      z kodem, a kod można uruchamiać kawałek po kawałku. Są dwie drogi, żeby z nimi pracować.
+    </p>
+    <div class="cards">
+      <div class="card">
+        <h3><a href="#colab">Google Colab</a></h3>
+        <p class="who">bez instalacji · wystarczy konto Google</p>
+        <p style="margin:0">Notebook otwiera się w przeglądarce, a kod liczy się na serwerach Google.
+        Dobre na początek i na komputer, na którym nie można nic instalować.</p>
+      </div>
+      <div class="card">
+        <h3><a href="#vscode">VS Code + Python</a></h3>
+        <p class="who">na własnym komputerze · ok. 20 minut przygotowania</p>
+        <p style="margin:0">Wszystko leży u Ciebie, działa bez internetu i nic nie znika po zamknięciu
+        karty. Lepsze, jeśli chcesz programować dłużej niż ten kurs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="colab">
+    <h2>Google Colab</h2>
+    <ol class="steps">
+      <li>Na <a href="./">liście lekcji</a> kliknij <strong>Colab</strong> przy wybranej lekcji
+        (w czytniku: <strong>Otwórz w Colabie</strong>). Zaloguj się kontem Google.</li>
+      <li>Wybierz <strong>Plik → Zapisz kopię na Dysku</strong>. Kopia otworzy się w nowej karcie:
+        pracuj w niej. Zmian w notebooku otwartym prosto z GitHuba Colab nie zapisze.</li>
+      <li>Uruchom pierwszą komórkę kodu: kliknij w nią i naciśnij <kbd>Shift</kbd>+<kbd>Enter</kbd>.
+        Colab ostrzeże, że notebook nie pochodzi od Google. Wybierz <strong>Uruchom mimo to</strong>.
+        Komórka pobierze pliki danych tej lekcji do folderu <code>dane/</code>.</li>
+      <li>Dalej uruchamiaj komórki po kolei, od góry. Zadania rozwiązuj w komórkach
+        z komentarzem <code># Twój kod</code>.</li>
+    </ol>
+    <p class="sub" style="margin-top:1rem">
+      Biblioteki potrzebne w kursie są w Colabie zainstalowane. Po dłuższej bezczynności Colab
+      rozłącza sesję i kasuje pobrane pliki, ale notebook na Dysku zostaje. Po powrocie uruchom
+      ponownie pierwszą komórkę, a potem te, z których korzystasz.
+    </p>
+  </section>
+
+  <section id="vscode">
+    <h2>VS Code + Python</h2>
+    <ol class="steps">
+      <li>
+        <strong>Zainstaluj Pythona</strong> (wersja 3.11 lub nowsza) z
+        <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a>.
+        <span class="os">Windows: w pierwszym oknie instalatora zaznacz <strong>Add python.exe to PATH</strong>.</span>
+        <span class="os">Sprawdzenie w terminalu: <code>python3 --version</code> (macOS, Linux) albo <code>py --version</code> (Windows).</span>
+      </li>
+      <li>
+        <strong>Zainstaluj VS Code</strong> z
+        <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a>,
+        a w nim (zakładka Extensions, <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>)
+        rozszerzenia <strong>Python</strong> i <strong>Jupyter</strong> od Microsoftu.
+      </li>
+      <li>
+        <strong>Pobierz kurs</strong>: <a href="analiza-danych-python.zip" download>analiza-danych-python.zip</a>
+        (ok. 8 MB) i rozpakuj, na przykład do Dokumentów. Powstanie folder:
+<pre class="term">analiza-danych-python/
+├── 01_python_podstawy.ipynb
+├── 01_python_podstawy_rozwiazania.ipynb
+├── …
+├── dane/
+└── requirements.txt</pre>
+      </li>
+      <li>
+        W VS Code wybierz <strong>File → Open Folder…</strong> i wskaż folder
+        <code>analiza-danych-python</code>. Potem <strong>Terminal → New Terminal</strong>.
+      </li>
+      <li>
+        <strong>Utwórz środowisko wirtualne</strong>: osobny „pojemnik” na biblioteki kursu,
+        który nie miesza się z resztą systemu. Wpisz w terminalu:
+        <span class="os">macOS i Linux:</span>
+<pre class="term">python3 -m venv .venv
+source .venv/bin/activate</pre>
+        <span class="os">Windows:</span>
+<pre class="term">py -m venv .venv
+.venv\Scripts\Activate.ps1</pre>
+        Na początku linii w terminalu powinno pojawić się <code>(.venv)</code>.
+      </li>
+      <li>
+        <strong>Zainstaluj biblioteki</strong> (to potrwa kilka minut):
+<pre class="term">pip install -r requirements.txt</pre>
+      </li>
+      <li>
+        Otwórz <code>01_python_podstawy.ipynb</code>. W prawym górnym rogu kliknij
+        <strong>Select Kernel → Python Environments</strong> i wybierz <code>.venv</code>.
+        VS Code zapamięta ten wybór dla folderu.
+      </li>
+      <li>
+        Uruchom pierwszą komórkę: <kbd>Shift</kbd>+<kbd>Enter</kbd>. Jeśli pod nią pojawi się wynik, wszystko działa.
+      </li>
+    </ol>
+  </section>
+
+  <section id="problemy">
+    <h2>Najczęstsze problemy</h2>
+    <dl class="faq">
+      <dt><code>FileNotFoundError: … dane/…</code></dt>
+      <dd>Notebook nie widzi folderu <code>dane/</code>. Uruchom pierwszą komórkę lekcji, która pobierze
+        brakujące pliki, albo sprawdź, czy notebook leży w tym samym folderze co <code>dane/</code>.
+        W VS Code otwieraj cały folder kursu, a nie pojedynczy plik.</dd>
+
+      <dt><code>ModuleNotFoundError: No module named 'pandas'</code></dt>
+      <dd>Notebook działa w złym środowisku. Wybierz kernel <code>.venv</code> (prawy górny róg notebooka).
+        Jeśli go nie ma na liście, wróć do kroków 5 i 6.</dd>
+
+      <dt>Windows: „running scripts is disabled on this system”</dt>
+      <dd>PowerShell blokuje skrypt aktywujący środowisko. Wpisz raz
+        <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>, potwierdź i aktywuj ponownie.</dd>
+
+      <dt>Windows: <code>python</code> otwiera Microsoft Store</dt>
+      <dd>Używaj polecenia <code>py</code> zamiast <code>python</code> albo zainstaluj Pythona ponownie
+        z zaznaczonym <strong>Add python.exe to PATH</strong>.</dd>
+
+      <dt>Wynik wychodzi inny niż w rozwiązaniach</dt>
+      <dd>Uruchom notebook od góry (<strong>Run All</strong>). Komórki zależą od siebie, a uruchamiane
+        w innej kolejności mogą liczyć na innych danych. W lekcji 10 jedno z ostatnich zadań pobiera
+        aktualne notowania Nike, więc tam liczby będą inne niż w rozwiązaniach.</dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="container">
+  <span>© <span id="y"></span> Michał Weiss</span>
+  <span><a href="./">Wszystkie lekcje</a> · <a href="../materialy/">Materiały</a></span>
+</footer>
+
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

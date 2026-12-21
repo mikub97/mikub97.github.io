@@ -28,6 +28,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Zip kursu nie leży w repozytorium: budujemy go przy każdym deployu,
+      # więc zawsze ma aktualne notebooki. W środku jest jeden folder, żeby
+      # po rozpakowaniu pliki nie rozsypały się po Pobranych. Bez _generator/.
+      - name: Zip kursu
+        run: |
+          Z="$RUNNER_TEMP/zip/analiza-danych-python"
+          mkdir -p "$Z"
+          cp -r kurs/README.md kurs/requirements.txt kurs/*.ipynb kurs/dane "$Z"/
+          (cd "$RUNNER_TEMP/zip" && zip -qr "$GITHUB_WORKSPACE/kurs/analiza-danych-python.zip" analiza-danych-python)
+          ls -la kurs/analiza-danych-python.zip
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

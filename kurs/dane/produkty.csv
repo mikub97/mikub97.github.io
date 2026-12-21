@@ -1,0 +1,13 @@
+produkt_id,nazwa,kategoria,koszt_zakupu
+P01,Kubek termiczny,Dom,22.0
+P02,Butelka filtrująca,Dom,41.0
+P03,Słuchawki bezprzewodowe,Elektronika,165.0
+P04,Powerbank 10000,Elektronika,108.0
+P05,Lampka biurkowa LED,Dom,52.0
+P06,Notes A5,Biuro,6.0
+P07,Zestaw piór,Biuro,14.0
+P08,Organizer na biurko,Biuro,25.0
+P09,Mysz bezprzewodowa,Elektronika,78.0
+P10,Koc polarowy,Dom,30.0
+P11,Świeca sojowa,Dom,11.0
+P12,Klawiatura mechaniczna,Elektronika,299.0

@@ -1,0 +1,125 @@
+{
+  "tytul": "Analiza danych w Pythonie",
+  "lekcje": [
+    {
+      "nr": 1,
+      "plik": "01_python_podstawy",
+      "tytul": "Podstawy Pythona",
+      "opis": "Liczby, zmienne, listy, słowniki, pętle, warunki i funkcje na przykładach z pieniędzmi: procent składany i mały portfel akcji.",
+      "zadania": 6,
+      "dane": []
+    },
+    {
+      "nr": 2,
+      "plik": "02_numpy",
+      "tytul": "NumPy: obliczenia na tablicach",
+      "opis": "Obliczenia na tablicach liczb, czyli fundament, na którym stoi pandas.",
+      "zadania": 5,
+      "dane": ["climate.txt"]
+    },
+    {
+      "nr": 3,
+      "plik": "03_pandas_podstawy",
+      "tytul": "Pandas: tabele danych",
+      "opis": "Wczytywanie, wybieranie i filtrowanie tabel na danych o domach w Kalifornii i o krajach świata.",
+      "zadania": 13,
+      "dane": ["housing.csv", "countries.csv"]
+    },
+    {
+      "nr": 4,
+      "plik": "04_groupby",
+      "tytul": "Grupowanie: groupby",
+      "opis": "Dzielenie tabeli na grupy i liczenie w każdej tego samego, na notowaniach ośmiu spółek.",
+      "zadania": 9,
+      "dane": ["kursy_gielda.csv", "housing.csv"]
+    },
+    {
+      "nr": 5,
+      "plik": "05_wykresy",
+      "tytul": "Wykresy: matplotlib, pandas i seaborn",
+      "opis": "Wykresy liniowe, słupkowe, histogramy i wykresy rozrzutu w matplotlib, pandas i seaborn.",
+      "zadania": 8,
+      "dane": ["kursy_gielda.csv", "housing.csv", "anscombe.csv"]
+    },
+    {
+      "nr": 6,
+      "plik": "06_czyszczenie_i_daty",
+      "tytul": "Czyszczenie danych i daty",
+      "opis": "Braki, duplikaty, literówki, wartości niemożliwe i daty, czyli porządki przed liczeniem.",
+      "zadania": 11,
+      "dane": ["italy-covid-daywise.csv", "zamowienia.csv"]
+    },
+    {
+      "nr": 7,
+      "plik": "07_laczenie_tabel",
+      "tytul": "Łączenie i przekształcanie tabel",
+      "opis": "merge, concat, pivot_table i melt: łączenie tabel i zmiana ich układu.",
+      "zadania": 9,
+      "dane": ["countries.csv", "covid-countries-data.csv", "kursy_gielda.csv", "zamowienia_czyste.csv", "produkty.csv"]
+    },
+    {
+      "nr": 8,
+      "plik": "08_sql",
+      "tytul": "SQL w Pythonie",
+      "opis": "Zapytania SQL do bazy SQLite wysyłane z pandas, z wynikiem w DataFrame.",
+      "zadania": 9,
+      "dane": ["zamowienia_czyste.csv", "produkty.csv", "klienci.csv", "transakcje.csv"]
+    },
+    {
+      "nr": 9,
+      "plik": "09_gielda_zwroty_ryzyko",
+      "tytul": "Giełda: zwroty, ryzyko, korelacje i beta",
+      "opis": "Zwroty, zmienność, obsunięcia i beta na trzech latach notowań S&P 500 i siedmiu spółek.",
+      "zadania": 8,
+      "dane": ["kursy_usa.csv"]
+    },
+    {
+      "nr": 10,
+      "plik": "10_zmiennosc_30min",
+      "tytul": "Zmienność w ciągu dnia: kurs co 30 minut",
+      "opis": "Kurs co 30 minut, z-score i wstęgi Bollingera: jak zmierzyć niestabilność notowań i co ta miara naprawdę mierzy.",
+      "zadania": 13,
+      "dane": ["kursy_30min.csv"]
+    },
+    {
+      "nr": 11,
+      "plik": "11_statystyka_testy",
+      "tytul": "Statystyka: rozkłady, przedziały ufności i testy",
+      "opis": "Rozkłady, przedziały ufności i testy statystyczne w scipy.stats.",
+      "zadania": 7,
+      "dane": ["kursy_usa.csv", "zamowienia_czyste.csv"]
+    },
+    {
+      "nr": 12,
+      "plik": "12_regresja_liniowa",
+      "tytul": "Regresja liniowa",
+      "opis": "Dopasowanie prostej, reszty i model z wieloma zmiennymi w scikit-learn.",
+      "zadania": 7,
+      "dane": ["housing.csv", "anscombe.csv", "kursy_usa.csv"]
+    },
+    {
+      "nr": 13,
+      "plik": "13_train_test_przeuczenie",
+      "tytul": "Zbiór uczący i testowy, przeuczenie",
+      "opis": "Ocena modelu na danych, których nie widział, i rozpoznawanie przeuczenia.",
+      "zadania": 8,
+      "dane": ["housing.csv", "kursy_usa.csv"]
+    },
+    {
+      "nr": 14,
+      "plik": "14_klasyfikacja_drzewo",
+      "tytul": "Klasyfikacja: drzewo decyzyjne",
+      "opis": "Rozpoznawanie gatunku piosenki ze Spotify po cechach dźwięku drzewem decyzyjnym.",
+      "zadania": 5,
+      "dane": ["spotify_songs.csv"]
+    },
+    {
+      "nr": 15,
+      "plik": "15_scoring_i_fraud",
+      "tytul": "Scoring kredytowy i wykrywanie oszustw",
+      "opis": "Dwa zadania analityka w banku: ocena ryzyka kredytowego i wykrywanie oszukańczych transakcji.",
+      "zadania": 8,
+      "dane": ["kredyty.csv", "transakcje.csv"]
+    }
+  ]
+}
