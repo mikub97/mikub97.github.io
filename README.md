@@ -23,6 +23,7 @@ kursy/          wszystkie kursy:
   kurs-scratch/   kurs Scratch dla dzieci 8–11 lat (PL), samodzielny plik HTML
   kurs-roblox/    kurs Roblox dla dzieci 10–14 lat (PL), połowa lutego–maj, 14 spotkań
   kurs-python/    kurs Python dla młodzieży 13–17 lat (PL), samodzielny plik HTML
+  matura-podstawowa/  zadania z matur PP według działów — patrz niżej
 kurs/, kurs-roblox/  tylko przekierowania ze starych adresów (patrz niżej)
 blog/           WYNIK BUDOWANIA, nie źródło — patrz niżej
 .nojekyll       Pages ma nie próbować budować tego Jekyllem
@@ -162,8 +163,8 @@ Ta strona przeszła pięć wcieleń i warto wiedzieć, dlaczego jest, jaka jest.
    2026-12-21: `materialy/`, `kursy/kurs-analiza/` i `hub/` biorą wygląd ze `style.css`,
    a `stereometria/`, `egzamin-osmoklasisty/` i `regresja/` mają własne style z tą samą paletą, fontami
    i ciemnym paskiem u góry.
-3. **Baza zadań maturalnych** ułożonych tematycznie. Wcześniej trzeba sprawdzić
-   warunki wykorzystania arkuszy CKE.
+3. **Baza zadań maturalnych**: poziom podstawowy jest (`kursy/matura-podstawowa/`, 2026-12-22),
+   rozszerzony jeszcze nie.
 4. **Grupowe zajęcia online z programowania**: podstrona z zapisami, kiedy
    oferta będzie konkretna.
 
@@ -216,6 +217,22 @@ Wynika z etyki projektu EVA i z tego, czyje to są dane:
   `brasil-blog`, `Zuzia_Internal`, `storytelling_study`
 * niesfinansowany wniosek Impulsy — odrzucone wnioski nie są dorobkiem
 
+## Zadania maturalne: `kursy/matura-podstawowa/`
+
+```
+spis-zadan.xlsx   źródło: każde zadanie z działem, tematem, arkuszem, punktami, typem i odpowiedzią
+zadania/          13 zbiorów w PDF (NN-dzial.pdf), rozwiazania/ tak samo
+arkusze/          pełne arkusze, tylko lokalnie (.gitignore): strona linkuje do CKE
+_generator/       zbuduj.py + szablon.html → index.html
+```
+
+`index.html` jest generowany, nie edytuj go ręcznie. Po zmianie spisu albo PDF-ów:
+`python3 _generator/zbuduj.py` (potrzebuje `openpyxl` i `pdftotext` z poppler). Generator
+sam znajduje w PDF-ach strony zadań i rozwiązań (znacznik „4/7 ·”) i wypisuje różnice ze
+spisem. Linki do arkuszy są w słowniku `ARKUSZE` w `zbuduj.py`. CKE publikuje tylko maj,
+próbne i diagnostyczne. Czerwiec i sierpień prowadzą do arkusze.pl (kolumna „Strona z
+arkuszem” w spisie). Nowy arkusz z CKE trzeba tam dopisać, inaczej generator się zatrzyma.
+
 ## Do sprawdzenia przez człowieka
 
 * **Licencje zdjęć w posterze ESRI.** `from-center-to-circle-esri-2026-poster.pdf`
@@ -227,6 +244,9 @@ Wynika z etyki projektu EVA i z tego, czyje to są dane:
   jeszcze do opublikowanego artykułu. Adnotacja, że to wersja zaakceptowana,
   a nie ostateczna, musi zostać — nagłówek pliku mówi wprost, że prawa ma
   Canadian Psychological Association.
+* **Zadania CKE na stronie.** Zbiory w `kursy/matura-podstawowa/` to wycinki z arkuszy CKE.
+  Źródło jest podpisane w PDF-ach i w stopce strony. Warto potwierdzić w regulaminie CKE,
+  że takie wykorzystanie (edukacyjne, bez opłat) jest w porządku.
 * **Zgoda uczniów.** „Malina W." i „Zuzia D." — imię plus inicjał, bez nazwisk
   i bez odnośników do repozytoriów. Mimo to zapytaj obie: projekty są rozpoznawalne.
 * **Brak ORCID.** Dotyczy głównie wersji badawczej (branch `researcher`). Jak

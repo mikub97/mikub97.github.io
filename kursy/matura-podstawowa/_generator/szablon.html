@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matura podstawowa z matematyki: zadania według działów · Michał Weiss</title>
+  <meta name="description" content="{{N_ZAD}} z {{N_ARK}} arkuszy CKE ({{LATA}}, formuła 2023) ułożonych w {{N_DZ}} działów matury podstawowej z matematyki. Zbiory zadań i rozwiązań w PDF, wyszukiwarka zadań i odpowiedzi.">
+  <link rel="canonical" href="https://mikub97.github.io/kursy/matura-podstawowa/">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../kurs-analiza/kurs.css">
+  <meta property="og:title" content="Matura podstawowa z matematyki: zadania według działów">
+  <meta property="og:description" content="{{N_ZAD}} z arkuszy CKE w {{N_DZ}} działach, z rozwiązaniami.">
+  <style>
+    /* Strona generowana: kursy/matura-podstawowa/_generator/zbuduj.py. Nie edytuj index.html ręcznie. */
+    .dzial { grid-template-columns: 2.6rem 1fr auto; }
+    .dzial .meta { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .7rem; }
+    .bar { display: inline-block; width: 120px; height: 6px; background: var(--sky-bg); border-radius: 3px; overflow: hidden; }
+    .bar span { display: block; height: 100%; background: var(--brand); }
+    .tematy { list-style: none; margin: .55rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem .5rem; }
+    .tematy li a {
+      display: inline-flex; align-items: center; gap: .35rem; min-height: 32px; padding: .15rem .65rem;
+      border: 1px solid var(--line-warm); border-radius: 999px; font-size: .88rem; color: var(--ink); text-decoration: none; background: #fff;
+    }
+    .tematy li a:hover { border-color: var(--brand); color: var(--brand); }
+    .tematy .n { color: var(--muted); font-size: .8rem; }
+    .btn .kb { font-weight: 400; color: var(--muted); font-size: .8rem; margin-left: .25rem; }
+
+    /* wyszukiwarka */
+    .filtry { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .8rem; margin: 0 0 1rem; }
+    .filtry label { display: flex; flex-direction: column; gap: .25rem; font-size: .88rem; font-weight: 600; color: var(--muted); }
+    .filtry select {
+      font: inherit; font-size: .95rem; min-height: 44px; padding: .3rem .6rem; color: var(--ink);
+      border: 2px solid var(--ink); border-radius: 12px; background: #fff;
+    }
+    .pasek { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 .6rem; }
+    .pasek .ile { color: var(--muted); }
+    .tabela { overflow-x: auto; }
+    table.zad { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+    table.zad th { text-align: left; font-size: .82rem; color: var(--muted); font-weight: 600; border-bottom: 1.5px solid var(--muted); padding: .4rem .5rem; }
+    table.zad td { border-bottom: 1px solid var(--border); padding: .45rem .5rem; vertical-align: middle; }
+    table.zad tr.los td { background: var(--peach); }
+    table.zad .nr { font-weight: 700; color: var(--orange-ink); white-space: nowrap; }
+    table.zad .tem small { display: block; color: var(--muted); font-size: .8rem; }
+    table.zad .ark { white-space: nowrap; }
+    table.zad .odp button {
+      font: inherit; font-size: .85rem; min-height: 36px; padding: .2rem .7rem; cursor: pointer;
+      border: 1.5px solid var(--brand); color: var(--brand-strong); background: #fff; border-radius: 10px;
+    }
+    table.zad .odp .wynik { font-weight: 700; }
+    table.zad .gdzie { white-space: nowrap; }
+    table.zad .gdzie a { display: inline-flex; align-items: center; min-height: 36px; margin-right: .6rem; }
+    @media (max-width: 760px) {
+      .dzial { grid-template-columns: 2.2rem 1fr; }
+      table.zad thead { display: none; }
+      table.zad, table.zad tbody, table.zad tr, table.zad td { display: block; }
+      table.zad tr { border-bottom: 1px solid var(--border); padding: .6rem 0; display: grid; grid-template-columns: auto 1fr; gap: .1rem .7rem; }
+      table.zad td { border: 0; padding: .1rem 0; }
+      table.zad .nr { grid-row: span 2; }
+      table.zad .pk { display: none; }
+      table.zad .odp, table.zad .gdzie { grid-column: 2; }
+    }
+
+    /* arkusze */
+    #arkusze h3 { font-size: 1.05rem; margin: 1.4rem 0 .2rem; }
+    .arkusze { list-style: none; margin: 0; padding: 0; }
+    .arkusze li { display: grid; grid-template-columns: minmax(14rem, 1.2fr) 10rem 1fr; gap: .2rem 1rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--border); }
+    .arkusze .ile { color: var(--muted); font-size: .88rem; }
+    .arkusze .links a { display: inline-flex; align-items: center; min-height: 36px; }
+    .arkusze .src { color: var(--muted); font-size: .8rem; margin-left: .3rem; }
+    @media (max-width: 760px) { .arkusze li { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header>
+  <nav class="nav" aria-label="Główna">
+    <a class="brand" href="../../">Michał Weiss</a>
+    <ul>
+      <li><a href="../../materialy/">Materiały</a></li>
+      <li><a href="#dzialy">Działy</a></li>
+      <li><a href="#szukaj">Szukaj zadania</a></li>
+      <li><a href="#arkusze">Arkusze</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="container">
+
+  <section class="page-head">
+    <p class="crumbs"><a href="../../materialy/">Materiały</a> / matura podstawowa</p>
+    <h1>Matura podstawowa z matematyki: zadania według działów</h1>
+    <p class="lead">
+      {{N_ZAD}} z {{N_ARK}} arkuszy CKE z lat {{LATA}}, ułożonych w {{N_DZ}} działów.
+      Do każdego działu jest zbiór zadań i zbiór rozwiązań w PDF. W każdym temacie
+      najnowsze zadania są na początku.
+    </p>
+    <p class="sub">
+      Zadania pochodzą z matur (maj, czerwiec, sierpień), egzaminów próbnych i arkusza
+      pokazowego CKE w formule 2023, czyli tej, która obowiązuje teraz. Rozwiązania są
+      zgodne z zasadami oceniania CKE.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#dzialy">Wybierz dział</a>
+      <a class="btn" href="#szukaj">Szukaj zadania</a>
+      <a class="btn ghost" href="#arkusze">Całe arkusze</a>
+    </div>
+  </section>
+
+  <section id="dzialy">
+    <h2>Działy</h2>
+    <p class="section-intro">
+      Procent mówi, ile punktów ze wszystkich {{N_ARK}} arkuszy przypadło na dział, czyli jak
+      bardzo opłaca się go powtórzyć. Kliknięcie tematu otwiera PDF od razu na jego zadaniach.
+    </p>
+    <ol class="lessons">
+{{DZIALY}}
+    </ol>
+  </section>
+
+  <section id="szukaj">
+    <h2>Szukaj zadania</h2>
+    <p class="section-intro">
+      Wybierz dział, temat albo konkretny arkusz. „Zadanie” otwiera zbiór na stronie z tym
+      zadaniem, „rozwiązanie” zbiór rozwiązań. Odpowiedź do zadania zamkniętego pojawia się
+      po kliknięciu, więc najpierw można spróbować samemu.
+    </p>
+    <form class="filtry" id="filtry" onsubmit="return false">
+      <label>Dział <select id="f-dzial"><option value="">wszystkie</option></select></label>
+      <label>Temat <select id="f-temat"><option value="">wszystkie</option></select></label>
+      <label>Arkusz <select id="f-ark"><option value="">wszystkie</option></select></label>
+      <label>Typ zadania <select id="f-typ"><option value="">wszystkie</option></select></label>
+    </form>
+    <div class="pasek">
+      <span class="ile" id="ile" aria-live="polite"></span>
+      <button class="btn sm read" type="button" id="losuj">Wylosuj zadanie</button>
+      <button class="btn sm" type="button" id="wyczysc">Wyczyść filtry</button>
+    </div>
+    <div class="tabela">
+      <table class="zad">
+        <thead><tr><th>Nr</th><th>Temat</th><th>Arkusz</th><th class="pk">Pkt</th><th>Odpowiedź</th><th>Otwórz</th></tr></thead>
+        <tbody id="wyniki"></tbody>
+      </table>
+    </div>
+    <noscript><p class="sub">Wyszukiwarka potrzebuje JavaScriptu. Zbiory w PDF powyżej działają bez niego.</p></noscript>
+  </section>
+
+  <section id="arkusze">
+    <h2>Całe arkusze</h2>
+    <p class="section-intro">
+      Do ćwiczenia na czas, jak na egzaminie. Arkusze i zasady oceniania prowadzą na stronę
+      CKE. CKE nie publikuje arkuszy z terminu dodatkowego (czerwiec) i poprawkowego
+      (sierpień), dlatego te linki prowadzą do kopii na arkusze.pl.
+    </p>
+{{ARKUSZE}}
+  </section>
+
+</main>
+
+<footer class="container">
+  <span>© <span id="y"></span> Michał Weiss · zadania i zasady oceniania: Centralna Komisja Egzaminacyjna</span>
+  <span><a href="../../materialy/">Materiały</a> · <a href="../../">Strona główna</a></span>
+</footer>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+(function () {
+  var D = {{DANE}};
+  var M = D.meta, Z = D.z;
+  // wiersz: [nr, dzial, temat, arkusz, zadanie w arkuszu, pkt, typ, odpowiedź, strona zadania, strona rozwiązania]
+  var $ = function (id) { return document.getElementById(id); };
+  var fD = $('f-dzial'), fT = $('f-temat'), fA = $('f-ark'), fY = $('f-typ'), tb = $('wyniki');
+
+  function opt(sel, value, text) { var o = document.createElement('option'); o.value = value; o.textContent = text; sel.appendChild(o); }
+  M.dzialy.forEach(function (d, i) { opt(fD, i, (i + 1) + '. ' + d); });
+  M.arkusze.forEach(function (a) { opt(fA, a, a); });
+  ['zamknięte', 'otwarte / z luką', 'mieszane'].forEach(function (t) { opt(fY, t, t); });
+
+  function tematy() {
+    var d = fD.value, seen = {};
+    fT.length = 1;
+    Z.forEach(function (z) {
+      if ((d === '' || z[1] == d) && !seen[z[2]]) { seen[z[2]] = 1; opt(fT, z[2], M.tematy[z[2]]); }
+    });
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function odpowiedz(z) {
+    var o = z[7], fr = M.pliki[z[1]][1] + '#page=' + z[9];
+    if (o === 'zob. rozwiązania') return '<a href="' + fr + '">w rozwiązaniach</a>';
+    o = esc(o).replace(/zob\. rozwiązania/g, 'w rozwiązaniach');
+    return '<button type="button" data-o="' + o + '" aria-label="Pokaż odpowiedź do zadania ' + z[0] + '">Pokaż</button>';
+  }
+
+  var widoczne = [];
+  function pokaz() {
+    var d = fD.value, t = fT.value, a = fA.value, y = fY.value;
+    widoczne = Z.filter(function (z) {
+      return (d === '' || z[1] == d) && (t === '' || z[2] == t) && (a === '' || z[3] === a) && (y === '' || z[6] === y);
+    });
+    tb.innerHTML = widoczne.map(function (z, i) {
+      var p = M.pliki[z[1]];
+      return '<tr id="z-' + z[0].replace('/', '-') + '"><td class="nr">' + z[0] + '</td>' +
+        '<td class="tem">' + esc(M.tematy[z[2]]) + '<small>' + esc(M.dzialy[z[1]]) + ' · ' + z[6] + '</small></td>' +
+        '<td class="ark">' + esc(z[3]) + ', zad. ' + z[4] + '</td>' +
+        '<td class="pk">' + z[5] + '</td>' +
+        '<td class="odp">' + odpowiedz(z) + '</td>' +
+        '<td class="gdzie"><a href="' + p[0] + '#page=' + z[8] + '">zadanie</a><a href="' + p[1] + '#page=' + z[9] + '">rozwiązanie</a></td></tr>';
+    }).join('');
+    var n = widoczne.length;
+    $('ile').textContent = 'Pokazuję ' + n + ' z ' + Z.length + ' zadań.';
+  }
+
+  tb.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-o]');
+    if (!b) return;
+    var s = document.createElement('span'); s.className = 'wynik'; s.textContent = b.getAttribute('data-o').replace(/&amp;/g, '&');
+    b.replaceWith(s);
+  });
+  fD.addEventListener('change', function () { tematy(); pokaz(); });
+  [fT, fA, fY].forEach(function (s) { s.addEventListener('change', pokaz); });
+  $('wyczysc').addEventListener('click', function () { fD.value = fA.value = fY.value = ''; tematy(); pokaz(); });
+  $('losuj').addEventListener('click', function () {
+    if (!widoczne.length) return;
+    var z = widoczne[Math.floor(Math.random() * widoczne.length)];
+    var tr = $('z-' + z[0].replace('/', '-'));
+    document.querySelectorAll('tr.los').forEach(function (r) { r.classList.remove('los'); });
+    tr.classList.add('los');
+    tr.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    var a = tr.querySelector('.gdzie a'); if (a) a.focus({ preventScroll: true });
+  });
+  tematy(); pokaz();
+})();
+</script>
+</body>
+</html>

@@ -21,3 +21,11 @@ kursy/kurs-analiza/dane/climate_wyniki.txt
 kursy/kurs-analiza/dane/drogie_dzielnice.csv
 kursy/kurs-analiza/dane/*.png
 __pycache__/
+
+# CPM II: surowe materiały, rozwiązania, PDF-y z wykładów i artykuły.
+# Repo jest publiczne, więc to NIGDY nie może trafić do commita.
+# Publiczny kurs (bez linku ze strony) leży w kursy/cpm2/.
+cpm2/
+
+# Pełne arkusze maturalne: strona linkuje do CKE, kopii nie publikujemy.
+kursy/matura-podstawowa/arkusze/

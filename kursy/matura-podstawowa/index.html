@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matura podstawowa z matematyki: zadania według działów · Michał Weiss</title>
+  <meta name="description" content="593 zadania z 19 arkuszy CKE (2022–2026, formuła 2023) ułożonych w 13 działów matury podstawowej z matematyki. Zbiory zadań i rozwiązań w PDF, wyszukiwarka zadań i odpowiedzi.">
+  <link rel="canonical" href="https://mikub97.github.io/kursy/matura-podstawowa/">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../kurs-analiza/kurs.css">
+  <meta property="og:title" content="Matura podstawowa z matematyki: zadania według działów">
+  <meta property="og:description" content="593 zadania z arkuszy CKE w 13 działach, z rozwiązaniami.">
+  <style>
+    /* Strona generowana: kursy/matura-podstawowa/_generator/zbuduj.py. Nie edytuj index.html ręcznie. */
+    .dzial { grid-template-columns: 2.6rem 1fr auto; }
+    .dzial .meta { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .7rem; }
+    .bar { display: inline-block; width: 120px; height: 6px; background: var(--sky-bg); border-radius: 3px; overflow: hidden; }
+    .bar span { display: block; height: 100%; background: var(--brand); }
+    .tematy { list-style: none; margin: .55rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem .5rem; }
+    .tematy li a {
+      display: inline-flex; align-items: center; gap: .35rem; min-height: 32px; padding: .15rem .65rem;
+      border: 1px solid var(--line-warm); border-radius: 999px; font-size: .88rem; color: var(--ink); text-decoration: none; background: #fff;
+    }
+    .tematy li a:hover { border-color: var(--brand); color: var(--brand); }
+    .tematy .n { color: var(--muted); font-size: .8rem; }
+    .btn .kb { font-weight: 400; color: var(--muted); font-size: .8rem; margin-left: .25rem; }
+
+    /* wyszukiwarka */
+    .filtry { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .8rem; margin: 0 0 1rem; }
+    .filtry label { display: flex; flex-direction: column; gap: .25rem; font-size: .88rem; font-weight: 600; color: var(--muted); }
+    .filtry select {
+      font: inherit; font-size: .95rem; min-height: 44px; padding: .3rem .6rem; color: var(--ink);
+      border: 2px solid var(--ink); border-radius: 12px; background: #fff;
+    }
+    .pasek { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 .6rem; }
+    .pasek .ile { color: var(--muted); }
+    .tabela { overflow-x: auto; }
+    table.zad { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+    table.zad th { text-align: left; font-size: .82rem; color: var(--muted); font-weight: 600; border-bottom: 1.5px solid var(--muted); padding: .4rem .5rem; }
+    table.zad td { border-bottom: 1px solid var(--border); padding: .45rem .5rem; vertical-align: middle; }
+    table.zad tr.los td { background: var(--peach); }
+    table.zad .nr { font-weight: 700; color: var(--orange-ink); white-space: nowrap; }
+    table.zad .tem small { display: block; color: var(--muted); font-size: .8rem; }
+    table.zad .ark { white-space: nowrap; }
+    table.zad .odp button {
+      font: inherit; font-size: .85rem; min-height: 36px; padding: .2rem .7rem; cursor: pointer;
+      border: 1.5px solid var(--brand); color: var(--brand-strong); background: #fff; border-radius: 10px;
+    }
+    table.zad .odp .wynik { font-weight: 700; }
+    table.zad .gdzie { white-space: nowrap; }
+    table.zad .gdzie a { display: inline-flex; align-items: center; min-height: 36px; margin-right: .6rem; }
+    @media (max-width: 760px) {
+      .dzial { grid-template-columns: 2.2rem 1fr; }
+      table.zad thead { display: none; }
+      table.zad, table.zad tbody, table.zad tr, table.zad td { display: block; }
+      table.zad tr { border-bottom: 1px solid var(--border); padding: .6rem 0; display: grid; grid-template-columns: auto 1fr; gap: .1rem .7rem; }
+      table.zad td { border: 0; padding: .1rem 0; }
+      table.zad .nr { grid-row: span 2; }
+      table.zad .pk { display: none; }
+      table.zad .odp, table.zad .gdzie { grid-column: 2; }
+    }
+
+    /* arkusze */
+    #arkusze h3 { font-size: 1.05rem; margin: 1.4rem 0 .2rem; }
+    .arkusze { list-style: none; margin: 0; padding: 0; }
+    .arkusze li { display: grid; grid-template-columns: minmax(14rem, 1.2fr) 10rem 1fr; gap: .2rem 1rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--border); }
+    .arkusze .ile { color: var(--muted); font-size: .88rem; }
+    .arkusze .links a { display: inline-flex; align-items: center; min-height: 36px; }
+    .arkusze .src { color: var(--muted); font-size: .8rem; margin-left: .3rem; }
+    @media (max-width: 760px) { .arkusze li { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header>
+  <nav class="nav" aria-label="Główna">
+    <a class="brand" href="../../">Michał Weiss</a>
+    <ul>
+      <li><a href="../../materialy/">Materiały</a></li>
+      <li><a href="#dzialy">Działy</a></li>
+      <li><a href="#szukaj">Szukaj zadania</a></li>
+      <li><a href="#arkusze">Arkusze</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="container">
+
+  <section class="page-head">
+    <p class="crumbs"><a href="../../materialy/">Materiały</a> / matura podstawowa</p>
+    <h1>Matura podstawowa z matematyki: zadania według działów</h1>
+    <p class="lead">
+      593 zadania z 19 arkuszy CKE z lat 2022–2026, ułożonych w 13 działów.
+      Do każdego działu jest zbiór zadań i zbiór rozwiązań w PDF. W każdym temacie
+      najnowsze zadania są na początku.
+    </p>
+    <p class="sub">
+      Zadania pochodzą z matur (maj, czerwiec, sierpień), egzaminów próbnych i arkusza
+      pokazowego CKE w formule 2023, czyli tej, która obowiązuje teraz. Rozwiązania są
+      zgodne z zasadami oceniania CKE.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#dzialy">Wybierz dział</a>
+      <a class="btn" href="#szukaj">Szukaj zadania</a>
+      <a class="btn ghost" href="#arkusze">Całe arkusze</a>
+    </div>
+  </section>
+
+  <section id="dzialy">
+    <h2>Działy</h2>
+    <p class="section-intro">
+      Procent mówi, ile punktów ze wszystkich 19 arkuszy przypadło na dział, czyli jak
+      bardzo opłaca się go powtórzyć. Kliknięcie tematu otwiera PDF od razu na jego zadaniach.
+    </p>
+    <ol class="lessons">
+      <li class="lesson dzial" id="dzial-1">
+        <span class="num">1</span>
+        <div>
+          <h3><a href="zadania/01-liczby-rzeczywiste.pdf">Liczby rzeczywiste</a></h3>
+          <p class="meta">86 zadań · 107 pkt, czyli 12% wszystkich punktów
+            <span class="bar" aria-hidden="true"><span style="width:68%"></span></span></p>
+          <ul class="tematy"><li><a href="zadania/01-liczby-rzeczywiste.pdf#page=1">Potęgi, pierwiastki i działania <span class="n">29</span></a></li><li><a href="zadania/01-liczby-rzeczywiste.pdf#page=7">Logarytmy <span class="n">18</span></a></li><li><a href="zadania/01-liczby-rzeczywiste.pdf#page=11">Procent składany <span class="n">7</span></a></li><li><a href="zadania/01-liczby-rzeczywiste.pdf#page=13">Wartość bezwzględna i przedziały <span class="n">12</span></a></li><li><a href="zadania/01-liczby-rzeczywiste.pdf#page=17">Dowody podzielności <span class="n">20</span></a></li></ul>
+        </div>
+        <div class="acts">
+          <a class="btn sm read" href="zadania/01-liczby-rzeczywiste.pdf">Zadania <span class="kb">PDF, 3,3 MB</span></a>
+          <a class="btn sm" href="rozwiazania/01-liczby-rzeczywiste-rozwiazania.pdf">Rozwiązania <span class="kb">PDF, 2,5 MB</span></a>
+        </div>
+      </li>
+      <li class="lesson dzial" id="dzial-2">
+        <span class="num">2</span>
+        <div>
+          <h3><a href="zadania/02-wyrazenia-algebraiczne.pdf">Wyrażenia algebraiczne</a></h3>
+          <p class="meta">31 zadań · 32 pkt, czyli 4% wszystkich punktów
+            <span class="bar" aria-hidden="true"><span style="width:20%"></span></span></p>
+          <ul class="tematy"><li><a href="zadania/02-wyrazenia-algebraiczne.pdf#page=1">Wzory skróconego mnożenia <span class="n">14</span></a></li><li><a href="zadania/02-wyrazenia-algebraiczne.pdf#page=4">Wyrażenia wymierne <span class="n">11</span></a></li><li><a href="zadania/02-wyrazenia-algebraiczne.pdf#page=8">Wielomiany <span class="n">6</span></a></li></ul>
+        </div>
+        <div class="acts">
+          <a class="btn sm read" href="zadania/02-wyrazenia-algebraiczne.pdf">Zadania <span class="kb">PDF, 1,7 MB</span></a>
+          <a class="btn sm" href="rozwiazania/02-wyrazenia-algebraiczne-rozwiazania.pdf">Rozwiązania <span class="kb">PDF, 1,8 MB</span></a>
+        </div>
+      </li>
+      <li class="lesson dzial" id="dzial-3">
+        <span class="num">3</span>
+        <div>
+          <h3><a href="zadania/03-rownania-i-nierownosci.pdf">Równania i nierówności</a></h3>
+          <p class="meta">48 zadań · 80 pkt, czyli 9% wszystkich punktów
+            <span class="bar" aria-hidden="true"><span style="width:51%"></span></span></p>
+          <ul class="tematy"><li><a href="zadania/03-rownania-i-nierownosci.pdf#page=1">Równania i nierówności liniowe <span class="n">9</span></a></li><li><a href="zadania/03-rownania-i-nierownosci.pdf#page=4">Nierówności kwadratowe <span class="n">11</span></a></li><li><a href="zadania/03-rownania-i-nierownosci.pdf#page=6">Równania wielomianowe <span class="n">16</span></a></li><li><a href="zadania/03-rownania-i-nierownosci.pdf#page=9">Równania wymierne <span class="n">12</span></a></li></ul>
+        </div>
+        <div class="acts">
+          <a class="btn sm read" href="zadania/03-rownania-i-nierownosci.pdf">Zadania <span class="kb">PDF, 2,5 MB</span></a>
+          <a class="btn sm" href="rozwiazania/03-rownania-i-nierownosci-rozwiazania.pdf">Rozwiązania <span class="kb">PDF, 2,3 MB</span></a>
+        </div>
+      </li>
+      <li class="lesson dzial" id="dzial-4">
+        <span class="num">4</span>
+        <div>
+          <h3><a href="zadania/04-uklady-rownan.pdf">Układy równań</a></h3>
+          <p class="meta">21 zadań · 28 pkt, czyli 3% wszystkich punktów
+            <span class="bar" aria-hidden="true"><span style="width:18%"></span></span></p>
+          <ul class="tematy"><li><a href="zadania/04-uklady-rownan.pdf#page=1">Układy równań i ich interpretacja <span class="n">11</span></a></li><li><a href="zadania/04-uklady-rownan.pdf#page=9">Zadania tekstowe <span class="n">10</span></a></li></ul>
+        </div>
+        <div class="acts">
+          <a class="btn sm read" href="zadania/04-uklady-rownan.pdf">Zadania <span class="kb">PDF, 1,4 MB</span></a>
+          <a class="btn sm" href="rozwiazania/04-uklady-rownan-rozwiazania.pdf">Rozwiązania <span class="kb">PDF, 1,4 MB</span></a>
+        </div>
+      </li>
+      <li class="lesson dzial" id="dzial-5">
+        <span class="num">5</span>
+        <div>
+          <h3><a href="zadania/05-funkcje.pdf">Funkcje</a></h3>
+          <p class="meta">72 zadania · 157 pkt, czyli 17% wszystkich punktów
+            <span class="bar" aria-hidden="true"><span style="width:100%"></span></span></p>
+          <ul class="tematy"><li><a href="zadania/05-funkcje.pdf#page=1">Własności funkcji i odczytywanie z wykresu <span class="n">19</span></a></li><li><a href="zadania/05-funkcje.pdf#page=20">Funkcja liniowa <span class="n">23</span></a></li><li><a href="zadania/05-funkcje.pdf#page=29">Funkcja kwadratowa <span class="n">24</span></a></li><li><a href="zadania/05-funkcje.pdf#page=47">Inne funkcje (wykładnicza, logarytmiczna, proporcjonalność) <span class="n">6</span></a></li></ul>
+        </div>
+        <div class="acts">
+          <a class="btn sm read" href="zadania/05-funkcje.pdf">Zadania <span class="kb">PDF, 3,9 MB</span></a>
+          <a class="btn sm" href="rozwiazania/05-funkcje-rozwiazania.pdf">Rozwiązania <span class="kb">PDF, 2,4 MB</span></a>
+        </div>
+      </li>
+      <li class="lesson dzial" id="dzial-6">
+        <span class="num">6</span>
+        <div>
+          <h3><a href="zadania/06-ciagi.pdf">Ciągi</a></h3>
+          <p class="meta">55 zadań · 78 pkt, czyli 9% wszystkich punktów
+            <span class="bar" aria-hidden="true"><span style="width:50%"></span></span></p>
+          <ul class="tematy"><li><a href="zadania/06-ciagi.pdf#page=1">Ciąg określony wzorem lub rekurencyjnie <span class="n">18</span></a></li><li><a href="zadania/06-ciagi.pdf#page=7">Ciąg arytmetyczny <span class="n">16</span></a></li><li><a href="zadania/06-ciagi.pdf#page=11">Ciąg geometryczny <span class="n">21</span></a></li></ul>
+        </div>
+        <div class="acts">
+          <a class="btn sm read" href="zadania/06-ciagi.pdf">Zadania <span class="kb">PDF, 2,4 MB</span></a>
+          <a class="btn sm" href="rozwiazania/06-ciagi-rozwiazania.pdf">Rozwiązania <span class="kb">PDF, 2,4 MB</span></a>
+        </div>
+      </li>
+      <li class="lesson dzial" id="dzial-7">
+        <span class="num">7</span>
+        <div>
+          <h3><a href="zadania/07-trygonometria.pdf">Trygonometria</a></h3>
+          <p class="meta">41 zadań · 50 pkt, czyli 5% wszystkich punktów
+            <span class="bar" aria-hidden="true"><span style="width:32%"></span></span></p>
+          <ul class="tematy"><li><a href="zadania/07-trygonometria.pdf#page=1">Definicje, tożsamości i wartości funkcji <span class="n">28</span></a></li><li><a href="zadania/07-trygonometria.pdf#page=12">Zastosowania w trójkątach i pole trójkąta <span class="n">13</span></a></li></ul>
+        </div>
+        <div class="acts">
+          <a class="btn sm read" href="zadania/07-trygonometria.pdf">Zadania <span class="kb">PDF, 2,0 MB</span></a>
+          <a class="btn sm" href="rozwiazania/07-trygonometria-rozwiazania.pdf">Rozwiązania <span class="kb">PDF, 2,2 MB</span></a>
+        </div>
+      </li>
+      <li class="lesson dzial" id="dzial-8">
+        <span class="num">8</span>
+        <div>
+          <h3><a href="zadania/08-planimetria.pdf">Planimetria</a></h3>
+          <p class="meta">59 zadań · 78 pkt, czyli 9% wszystkich punktów
+            <span class="bar" aria-hidden="true"><span style="width:50%"></span></span></p>
+          <ul class="tematy"><li><a href="zadania/08-planimetria.pdf#page=1">Kąty i okręgi <span class="n">22</span></a></li><li><a href="zadania/08-planimetria.pdf#page=15">Podobieństwo <span class="n">19</span></a></li><li><a href="zadania/08-planimetria.pdf#page=24">Trójkąty i czworokąty <span class="n">18</span></a></li></ul>
+        </div>
+        <div class="acts">
+          <a class="btn sm read" href="zadania/08-planimetria.pdf">Zadania <span class="kb">PDF, 2,5 MB</span></a>
+          <a class="btn sm" href="rozwiazania/08-planimetria-rozwiazania.pdf">Rozwiązania <span class="kb">PDF, 2,2 MB</span></a>
+        </div>
+      </li>
+      <li class="lesson dzial" id="dzial-9">
+        <span class="num">9</span>
+        <div>
+          <h3><a href="zadania/09-geometria-analityczna.pdf">Geometria analityczna</a></h3>
+          <p class="meta">53 zadania · 75 pkt, czyli 8% wszystkich punktów
+            <span class="bar" aria-hidden="true"><span style="width:48%"></span></span></p>
+          <ul class="tematy"><li><a href="zadania/09-geometria-analityczna.pdf#page=1">Proste <span class="n">27</span></a></li><li><a href="zadania/09-geometria-analityczna.pdf#page=10">Odległości, środek odcinka i figury <span class="n">11</span></a></li><li><a href="zadania/09-geometria-analityczna.pdf#page=13">Okręgi <span class="n">15</span></a></li></ul>
+        </div>
+        <div class="acts">
+          <a class="btn sm read" href="zadania/09-geometria-analityczna.pdf">Zadania <span class="kb">PDF, 2,4 MB</span></a>
+          <a class="btn sm" href="rozwiazania/09-geometria-analityczna-rozwiazania.pdf">Rozwiązania <span class="kb">PDF, 1,9 MB</span></a>
+        </div>
+      </li>
+      <li class="lesson dzial" id="dzial-10">
+        <span class="num">10</span>
+        <div>
+          <h3><a href="zadania/10-stereometria.pdf">Stereometria</a></h3>
+          <p class="meta">46 zadań · 74 pkt, czyli 8% wszystkich punktów
+            <span class="bar" aria-hidden="true"><span style="width:47%"></span></span></p>
+          <ul class="tematy"><li><a href="zadania/10-stereometria.pdf#page=1">Graniastosłupy <span class="n">18</span></a></li><li><a href="zadania/10-stereometria.pdf#page=11">Ostrosłupy <span class="n">18</span></a></li><li><a href="zadania/10-stereometria.pdf#page=18">Bryły obrotowe <span class="n">10</span></a></li></ul>
+        </div>
+        <div class="acts">
+          <a class="btn sm read" href="zadania/10-stereometria.pdf">Zadania <span class="kb">PDF, 2,3 MB</span></a>
+          <a class="btn sm" href="rozwiazania/10-stereometria-rozwiazania.pdf">Rozwiązania <span class="kb">PDF, 1,7 MB</span></a>
+        </div>
+      </li>
+      <li class="lesson dzial" id="dzial-11">
+        <span class="num">11</span>
+        <div>
+          <h3><a href="zadania/11-kombinatoryka.pdf">Kombinatoryka</a></h3>
+          <p class="meta">18 zadań · 19 pkt, czyli 2% wszystkich punktów
+            <span class="bar" aria-hidden="true"><span style="width:12%"></span></span></p>
+          <ul class="tematy"><li><a href="zadania/11-kombinatoryka.pdf#page=1">Zliczanie <span class="n">18</span></a></li></ul>
+        </div>
+        <div class="acts">
+          <a class="btn sm read" href="zadania/11-kombinatoryka.pdf">Zadania <span class="kb">PDF, 1,3 MB</span></a>
+          <a class="btn sm" href="rozwiazania/11-kombinatoryka-rozwiazania.pdf">Rozwiązania <span class="kb">PDF, 1,2 MB</span></a>
+        </div>
+      </li>
+      <li class="lesson dzial" id="dzial-12">
+        <span class="num">12</span>
+        <div>
+          <h3><a href="zadania/12-prawdopodobienstwo-i-statystyka.pdf">Prawdopodobieństwo i statystyka</a></h3>
+          <p class="meta">45 zadań · 73 pkt, czyli 8% wszystkich punktów
+            <span class="bar" aria-hidden="true"><span style="width:46%"></span></span></p>
+          <ul class="tematy"><li><a href="zadania/12-prawdopodobienstwo-i-statystyka.pdf#page=1">Prawdopodobieństwo <span class="n">20</span></a></li><li><a href="zadania/12-prawdopodobienstwo-i-statystyka.pdf#page=6">Statystyka <span class="n">25</span></a></li></ul>
+        </div>
+        <div class="acts">
+          <a class="btn sm read" href="zadania/12-prawdopodobienstwo-i-statystyka.pdf">Zadania <span class="kb">PDF, 2,8 MB</span></a>
+          <a class="btn sm" href="rozwiazania/12-prawdopodobienstwo-i-statystyka-rozwiazania.pdf">Rozwiązania <span class="kb">PDF, 2,2 MB</span></a>
+        </div>
+      </li>
+      <li class="lesson dzial" id="dzial-13">
+        <span class="num">13</span>
+        <div>
+          <h3><a href="zadania/13-optymalizacja.pdf">Optymalizacja</a></h3>
+          <p class="meta">18 zadań · 59 pkt, czyli 6% wszystkich punktów
+            <span class="bar" aria-hidden="true"><span style="width:38%"></span></span></p>
+          <ul class="tematy"><li><a href="zadania/13-optymalizacja.pdf#page=1">Optymalizacja <span class="n">18</span></a></li></ul>
+        </div>
+        <div class="acts">
+          <a class="btn sm read" href="zadania/13-optymalizacja.pdf">Zadania <span class="kb">PDF, 1,5 MB</span></a>
+          <a class="btn sm" href="rozwiazania/13-optymalizacja-rozwiazania.pdf">Rozwiązania <span class="kb">PDF, 1,6 MB</span></a>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="szukaj">
+    <h2>Szukaj zadania</h2>
+    <p class="section-intro">
+      Wybierz dział, temat albo konkretny arkusz. „Zadanie” otwiera zbiór na stronie z tym
+      zadaniem, „rozwiązanie” zbiór rozwiązań. Odpowiedź do zadania zamkniętego pojawia się
+      po kliknięciu, więc najpierw można spróbować samemu.
+    </p>
+    <form class="filtry" id="filtry" onsubmit="return false">
+      <label>Dział <select id="f-dzial"><option value="">wszystkie</option></select></label>
+      <label>Temat <select id="f-temat"><option value="">wszystkie</option></select></label>
+      <label>Arkusz <select id="f-ark"><option value="">wszystkie</option></select></label>
+      <label>Typ zadania <select id="f-typ"><option value="">wszystkie</option></select></label>
+    </form>
+    <div class="pasek">
+      <span class="ile" id="ile" aria-live="polite"></span>
+      <button class="btn sm read" type="button" id="losuj">Wylosuj zadanie</button>
+      <button class="btn sm" type="button" id="wyczysc">Wyczyść filtry</button>
+    </div>
+    <div class="tabela">
+      <table class="zad">
+        <thead><tr><th>Nr</th><th>Temat</th><th>Arkusz</th><th class="pk">Pkt</th><th>Odpowiedź</th><th>Otwórz</th></tr></thead>
+        <tbody id="wyniki"></tbody>
+      </table>
+    </div>
+    <noscript><p class="sub">Wyszukiwarka potrzebuje JavaScriptu. Zbiory w PDF powyżej działają bez niego.</p></noscript>
+  </section>
+
+  <section id="arkusze">
+    <h2>Całe arkusze</h2>
+    <p class="section-intro">
+      Do ćwiczenia na czas, jak na egzaminie. Arkusze i zasady oceniania prowadzą na stronę
+      CKE. CKE nie publikuje arkuszy z terminu dodatkowego (czerwiec) i poprawkowego
+      (sierpień), dlatego te linki prowadzą do kopii na arkusze.pl.
+    </p>
+      <h3>2026</h3>
+      <ul class="arkusze"><li><span class="ark">grudzień 2026 (próbna)</span> <span class="ile">34 zadania w zbiorach</span><span class="links"><a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/probny_egzamin/2026_grudzien/matematyka/MMAP-P0-100-A-2612-arkusz.pdf">arkusz</a> · <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/probny_egzamin/2026_grudzien/matematyka/MMAP-P0-100-2612-zasady.pdf">zasady oceniania</a> <span class="src">CKE</span></span></li><li><span class="ark">sierpień 2026 (poprawkowa)</span> <span class="ile">30 zadań w zbiorach</span><span class="links"><a href="https://arkusze.pl/matura-poprawkowa-matematyka-2026-sierpien-poziom-podstawowy/">arkusz i odpowiedzi</a> <span class="src">arkusze.pl</span></span></li><li><span class="ark">czerwiec 2026 (dodatkowa)</span> <span class="ile">32 zadania w zbiorach</span><span class="links"><a href="https://arkusze.pl/matura-matematyka-2026-czerwiec-poziom-podstawowy/">arkusz i odpowiedzi</a> <span class="src">arkusze.pl</span></span></li><li><span class="ark">maj 2026 (główna)</span> <span class="ile">33 zadania w zbiorach</span><span class="links"><a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Matematyka/poziom_podstawowy/MMAP-P0-100-A-2605-arkusz.pdf">arkusz</a> · <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Matematyka/poziom_podstawowy/MMAP-P0-100-2605-zasady.pdf">zasady oceniania</a> <span class="src">CKE</span></span></li><li><span class="ark">marzec 2026 (próbna)</span> <span class="ile">32 zadania w zbiorach</span><span class="links"><a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/probny_egzamin/2026_marzec/Matematyka/MMAP-P0-100-A-2601-arkusz.pdf">arkusz</a> · <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/probny_egzamin/2026_marzec/Matematyka/MMAP-P0-100-2601-zasady.pdf">zasady oceniania</a> <span class="src">CKE</span></span></li></ul>
+      <h3>2025</h3>
+      <ul class="arkusze"><li><span class="ark">sierpień 2025 (poprawkowa)</span> <span class="ile">31 zadań w zbiorach</span><span class="links"><a href="https://arkusze.pl/matura-poprawkowa-matematyka-2025-sierpien-poziom-podstawowy/">arkusz i odpowiedzi</a> <span class="src">arkusze.pl</span></span></li><li><span class="ark">czerwiec 2025 (dodatkowa)</span> <span class="ile">31 zadań w zbiorach</span><span class="links"><a href="https://arkusze.pl/matura-matematyka-2025-czerwiec-poziom-podstawowy/">arkusz i odpowiedzi</a> <span class="src">arkusze.pl</span></span></li><li><span class="ark">maj 2025 (główna)</span> <span class="ile">31 zadań w zbiorach</span><span class="links"><a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/Matematyka/poziom_podstawowy/MMAP-P0-100-A-2505-arkusz.pdf">arkusz</a> · <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/zasady_oceniania/MMAP-P0-100-2505-zasady.pdf">zasady oceniania</a> <span class="src">CKE</span></span></li></ul>
+      <h3>2024</h3>
+      <ul class="arkusze"><li><span class="ark">grudzień 2024 (próbna)</span> <span class="ile">30 zadań w zbiorach</span><span class="links"><a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Probny/2024/Matematyka/poziom_podstawowy/MMAP-P0-100-A-2412-arkusz.pdf">arkusz</a> · <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Probny/2024/Matematyka/poziom_podstawowy/MMAP-P0-100-200-300-400-700-Q00-K00-MMAU-2412-zasady.pdf">zasady oceniania</a> <span class="src">CKE</span></span></li><li><span class="ark">sierpień 2024 (poprawkowa)</span> <span class="ile">30 zadań w zbiorach</span><span class="links"><a href="https://arkusze.pl/matura-poprawkowa-matematyka-2024-sierpien-poziom-podstawowy/">arkusz i odpowiedzi</a> <span class="src">arkusze.pl</span></span></li><li><span class="ark">czerwiec 2024 (dodatkowa)</span> <span class="ile">32 zadania w zbiorach</span><span class="links"><a href="https://arkusze.pl/matura-matematyka-2024-czerwiec-poziom-podstawowy/">arkusz i odpowiedzi</a> <span class="src">arkusze.pl</span></span></li><li><span class="ark">maj 2024 (główna)</span> <span class="ile">31 zadań w zbiorach</span><span class="links"><a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2024/Matematyka/poziom_podstawowy/MMAP-P0-100-A-2405-arkusz.pdf">arkusz</a> · <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2024/Matematyka/poziom_podstawowy/MMAP-P0-100-2405-zasady.pdf">zasady oceniania</a> <span class="src">CKE</span></span></li></ul>
+      <h3>2023</h3>
+      <ul class="arkusze"><li><span class="ark">grudzień 2023 (próbna)</span> <span class="ile">30 zadań w zbiorach</span><span class="links"><a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/diagnostyczne_12_23/matematyka/MMAP-P0-100-A-2312-arkusz.pdf">arkusz</a> · <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/diagnostyczne_12_23/matematyka/MMAP-P0-100-200-300-400-660-Q00-K00-MMAU-100-2312-zasady.pdf">zasady oceniania</a> <span class="src">CKE</span></span></li><li><span class="ark">sierpień 2023 (poprawkowa)</span> <span class="ile">33 zadania w zbiorach</span><span class="links"><a href="https://arkusze.pl/matura-poprawkowa-matematyka-2023-sierpien-poziom-podstawowy/">arkusz i odpowiedzi</a> <span class="src">arkusze.pl</span></span></li><li><span class="ark">czerwiec 2023 (dodatkowa)</span> <span class="ile">33 zadania w zbiorach</span><span class="links"><a href="https://arkusze.pl/matura-matematyka-2023-czerwiec-poziom-podstawowy/">arkusz i odpowiedzi</a> <span class="src">arkusze.pl</span></span></li><li><span class="ark">maj 2023 (główna)</span> <span class="ile">31 zadań w zbiorach</span><span class="links"><a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2023/Matematyka/poziom_podstawowy/MMAP-P0-100-2305.pdf">arkusz</a> · <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2023/Matematyka/poziom_podstawowy/MMAP-P0-100-2305-zasady.pdf">zasady oceniania</a> <span class="src">CKE</span></span></li></ul>
+      <h3>2022</h3>
+      <ul class="arkusze"><li><span class="ark">grudzień 2022 (próbna)</span> <span class="ile">33 zadania w zbiorach</span><span class="links"><a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/diagnostyczne_12/matematyka/MMAP-P0-100-2212.pdf">arkusz</a> · <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/diagnostyczne_12/matematyka/MMAP-P0-100-200-300-400-700-Q00-Z00-MMAU-2212-zasady.pdf">zasady oceniania</a> <span class="src">CKE</span></span></li><li><span class="ark">wrzesień 2022 (próbna)</span> <span class="ile">26 zadań w zbiorach</span><span class="links"><a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/diagnostyczne/matematyka/MMAP-P0-100-2209.pdf">arkusz</a> · <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/diagnostyczne/matematyka/MMAP-P0-100-200-300-400-660-700-Q00-2209-zasady.pdf">zasady oceniania</a> <span class="src">CKE</span></span></li><li><span class="ark">arkusz przykładowy CKE (formuła 2023)</span> <span class="ile">30 zadań w zbiorach</span><span class="links"><a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/pokazowe/Matematyka_PP/MMAP-P0-100-2203.pdf">arkusz</a> · <a href="https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/pokazowe/Matematyka_PP/MMAP-P0-100-200-300-400-660-700-Q00-2203-zasady.pdf">zasady oceniania</a> <span class="src">CKE</span></span></li></ul>
+  </section>
+
+</main>
+
+<footer class="container">
+  <span>© <span id="y"></span> Michał Weiss · zadania i zasady oceniania: Centralna Komisja Egzaminacyjna</span>
+  <span><a href="../../materialy/">Materiały</a> · <a href="../../">Strona główna</a></span>
+</footer>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+(function () {
+  var D = {"meta":{"dzialy":["Liczby rzeczywiste","Wyrażenia algebraiczne","Równania i nierówności","Układy równań","Funkcje","Ciągi","Trygonometria","Planimetria","Geometria analityczna","Stereometria","Kombinatoryka","Prawdopodobieństwo i statystyka","Optymalizacja"],"tematy":["Potęgi, pierwiastki i działania","Logarytmy","Procent składany","Wartość bezwzględna i przedziały","Dowody podzielności","Wzory skróconego mnożenia","Wyrażenia wymierne","Wielomiany","Równania i nierówności liniowe","Nierówności kwadratowe","Równania wielomianowe","Równania wymierne","Układy równań i ich interpretacja","Zadania tekstowe","Własności funkcji i odczytywanie z wykresu","Funkcja liniowa","Funkcja kwadratowa","Inne funkcje (wykładnicza, logarytmiczna, proporcjonalność)","Ciąg określony wzorem lub rekurencyjnie","Ciąg arytmetyczny","Ciąg geometryczny","Definicje, tożsamości i wartości funkcji","Zastosowania w trójkątach i pole trójkąta","Kąty i okręgi","Podobieństwo","Trójkąty i czworokąty","Proste","Odległości, środek odcinka i figury","Okręgi","Graniastosłupy","Ostrosłupy","Bryły obrotowe","Zliczanie","Prawdopodobieństwo","Statystyka","Optymalizacja"],"pliki":[["zadania/01-liczby-rzeczywiste.pdf","rozwiazania/01-liczby-rzeczywiste-rozwiazania.pdf"],["zadania/02-wyrazenia-algebraiczne.pdf","rozwiazania/02-wyrazenia-algebraiczne-rozwiazania.pdf"],["zadania/03-rownania-i-nierownosci.pdf","rozwiazania/03-rownania-i-nierownosci-rozwiazania.pdf"],["zadania/04-uklady-rownan.pdf","rozwiazania/04-uklady-rownan-rozwiazania.pdf"],["zadania/05-funkcje.pdf","rozwiazania/05-funkcje-rozwiazania.pdf"],["zadania/06-ciagi.pdf","rozwiazania/06-ciagi-rozwiazania.pdf"],["zadania/07-trygonometria.pdf","rozwiazania/07-trygonometria-rozwiazania.pdf"],["zadania/08-planimetria.pdf","rozwiazania/08-planimetria-rozwiazania.pdf"],["zadania/09-geometria-analityczna.pdf","rozwiazania/09-geometria-analityczna-rozwiazania.pdf"],["zadania/10-stereometria.pdf","rozwiazania/10-stereometria-rozwiazania.pdf"],["zadania/11-kombinatoryka.pdf","rozwiazania/11-kombinatoryka-rozwiazania.pdf"],["zadania/12-prawdopodobienstwo-i-statystyka.pdf","rozwiazania/12-prawdopodobienstwo-i-statystyka-rozwiazania.pdf"],["zadania/13-optymalizacja.pdf","rozwiazania/13-optymalizacja-rozwiazania.pdf"]],"arkusze":["grudzień 2026 (próbna)","sierpień 2026 (poprawkowa)","czerwiec 2026 (dodatkowa)","maj 2026 (główna)","marzec 2026 (próbna)","sierpień 2025 (poprawkowa)","czerwiec 2025 (dodatkowa)","maj 2025 (główna)","grudzień 2024 (próbna)","sierpień 2024 (poprawkowa)","czerwiec 2024 (dodatkowa)","maj 2024 (główna)","grudzień 2023 (próbna)","sierpień 2023 (poprawkowa)","czerwiec 2023 (dodatkowa)","maj 2023 (główna)","grudzień 2022 (próbna)","wrzesień 2022 (próbna)","arkusz przykładowy CKE (formuła 2023)"]},"z":[["1/1",0,0,"grudzień 2026 (próbna)",1,1,"zamknięte","C",1,1],["1/2",0,0,"grudzień 2026 (próbna)",3,1,"zamknięte","B",1,1],["1/3",0,0,"sierpień 2026 (poprawkowa)",1,1,"zamknięte","A",1,1],["1/4",0,0,"sierpień 2026 (poprawkowa)",2,1,"zamknięte","B",1,1],["1/5",0,0,"czerwiec 2026 (dodatkowa)",1,1,"zamknięte","C",2,1],["1/6",0,0,"czerwiec 2026 (dodatkowa)",2,1,"zamknięte","C",2,1],["1/7",0,0,"maj 2026 (główna)",1,1,"zamknięte","C",2,1],["1/8",0,0,"maj 2026 (główna)",3,1,"zamknięte","C",2,1],["1/9",0,0,"marzec 2026 (próbna)",1,1,"zamknięte","D",3,1],["1/10",0,0,"marzec 2026 (próbna)",2,1,"zamknięte","B",3,1],["1/11",0,0,"marzec 2026 (próbna)",3,1,"zamknięte","B",3,1],["1/12",0,0,"sierpień 2025 (poprawkowa)",2,1,"zamknięte","D",3,2],["1/13",0,0,"sierpień 2025 (poprawkowa)",3,1,"zamknięte","C",3,2],["1/14",0,0,"czerwiec 2025 (dodatkowa)",2,1,"zamknięte","B",4,2],["1/15",0,0,"maj 2025 (główna)",1,1,"zamknięte","B",4,2],["1/16",0,0,"maj 2025 (główna)",2,1,"zamknięte","B",4,2],["1/17",0,0,"grudzień 2024 (próbna)",2,1,"zamknięte","A",4,2],["1/18",0,0,"sierpień 2024 (poprawkowa)",2,1,"zamknięte","C",4,2],["1/19",0,0,"sierpień 2024 (poprawkowa)",4,2,"zamknięte","CE",5,2],["1/20",0,0,"czerwiec 2024 (dodatkowa)",1,1,"zamknięte","D",5,2],["1/21",0,0,"maj 2024 (główna)",2,1,"zamknięte","B",5,2],["1/22",0,0,"grudzień 2023 (próbna)",1,1,"zamknięte","C",5,2],["1/23",0,0,"sierpień 2023 (poprawkowa)",2,1,"zamknięte","D",6,2],["1/24",0,0,"sierpień 2023 (poprawkowa)",5,1,"zamknięte","A",6,3],["1/25",0,0,"czerwiec 2023 (dodatkowa)",2,1,"zamknięte","A",6,3],["1/26",0,0,"maj 2023 (główna)",2,1,"zamknięte","A",6,3],["1/27",0,0,"arkusz przykładowy CKE (formuła 2023)",1,1,"zamknięte","B",6,3],["1/28",0,0,"grudzień 2022 (próbna)",1,1,"zamknięte","C",7,3],["1/29",0,0,"wrzesień 2022 (próbna)",1,1,"zamknięte","B",7,3],["1/30",0,1,"grudzień 2026 (próbna)",4,1,"zamknięte","C",7,3],["1/31",0,1,"sierpień 2026 (poprawkowa)",3,1,"zamknięte","B",7,3],["1/32",0,1,"czerwiec 2026 (dodatkowa)",3,1,"zamknięte","B",7,3],["1/33",0,1,"maj 2026 (główna)",4,1,"zamknięte","B",8,4],["1/34",0,1,"marzec 2026 (próbna)",4,1,"zamknięte","A",8,4],["1/35",0,1,"sierpień 2025 (poprawkowa)",4,1,"zamknięte","A",8,4],["1/36",0,1,"czerwiec 2025 (dodatkowa)",3,1,"zamknięte","PF",8,4],["1/37",0,1,"maj 2025 (główna)",3,1,"zamknięte","A",8,4],["1/38",0,1,"grudzień 2024 (próbna)",4,1,"zamknięte","D",9,4],["1/39",0,1,"czerwiec 2024 (dodatkowa)",2,1,"zamknięte","C",9,4],["1/40",0,1,"maj 2024 (główna)",4,1,"zamknięte","C",9,4],["1/41",0,1,"grudzień 2023 (próbna)",2,1,"zamknięte","D",9,4],["1/42",0,1,"sierpień 2023 (poprawkowa)",3,1,"zamknięte","A",9,4],["1/43",0,1,"czerwiec 2023 (dodatkowa)",5,1,"zamknięte","A",10,4],["1/44",0,1,"maj 2023 (główna)",4,1,"zamknięte","D",10,4],["1/45",0,1,"arkusz przykładowy CKE (formuła 2023)",2,1,"zamknięte","B",10,5],["1/46",0,1,"grudzień 2022 (próbna)",6,1,"zamknięte","B",10,5],["1/47",0,1,"wrzesień 2022 (próbna)",2,1,"zamknięte","A",10,5],["1/48",0,2,"maj 2026 (główna)",2,1,"zamknięte","B",11,5],["1/49",0,2,"grudzień 2024 (próbna)",5,1,"zamknięte","B",11,5],["1/50",0,2,"czerwiec 2024 (dodatkowa)",4,1,"zamknięte","A",11,5],["1/51",0,2,"grudzień 2023 (próbna)",3,1,"zamknięte","B",12,5],["1/52",0,2,"czerwiec 2023 (dodatkowa)",4,1,"zamknięte","D",12,5],["1/53",0,2,"arkusz przykładowy CKE (formuła 2023)",14,1,"zamknięte","D",12,5],["1/54",0,2,"grudzień 2022 (próbna)",2,1,"zamknięte","A",13,5],["1/55",0,3,"grudzień 2026 (próbna)",2,1,"zamknięte","A",13,6],["1/56",0,3,"sierpień 2025 (poprawkowa)",1,1,"zamknięte","C",13,6],["1/57",0,3,"czerwiec 2025 (dodatkowa)",1,1,"zamknięte","B",13,6],["1/58",0,3,"grudzień 2024 (próbna)",1,1,"zamknięte","B",14,6],["1/59",0,3,"sierpień 2024 (poprawkowa)",1,1,"zamknięte","C",14,6],["1/60",0,3,"maj 2024 (główna)",1,1,"zamknięte","B",14,6],["1/61",0,3,"grudzień 2023 (próbna)",4,1,"zamknięte","A",15,6],["1/62",0,3,"sierpień 2023 (poprawkowa)",1,1,"zamknięte","D",15,6],["1/63",0,3,"czerwiec 2023 (dodatkowa)",1,1,"zamknięte","A",16,6],["1/64",0,3,"maj 2023 (główna)",1,1,"zamknięte","B",16,6],["1/65",0,3,"arkusz przykładowy CKE (formuła 2023)",8,1,"zamknięte","A",16,6],["1/66",0,3,"wrzesień 2022 (próbna)",8,1,"zamknięte","C",17,7],["1/67",0,4,"grudzień 2026 (próbna)",25,2,"otwarte / z luką","zob. rozwiązania",17,7],["1/68",0,4,"sierpień 2026 (poprawkowa)",5,2,"otwarte / z luką","zob. rozwiązania",17,8],["1/69",0,4,"czerwiec 2026 (dodatkowa)",5,2,"otwarte / z luką","zob. rozwiązania",17,9],["1/70",0,4,"maj 2026 (główna)",5,1,"zamknięte","PP",17,9],["1/71",0,4,"maj 2026 (główna)",7,2,"otwarte / z luką","zob. rozwiązania",17,10],["1/72",0,4,"marzec 2026 (próbna)",5,2,"otwarte / z luką","zob. rozwiązania",17,11],["1/73",0,4,"sierpień 2025 (poprawkowa)",5,2,"otwarte / z luką","zob. rozwiązania",18,11],["1/74",0,4,"czerwiec 2025 (dodatkowa)",5,3,"otwarte / z luką","zob. rozwiązania",18,12],["1/75",0,4,"maj 2025 (główna)",5,2,"otwarte / z luką","zob. rozwiązania",18,13],["1/76",0,4,"grudzień 2024 (próbna)",3,2,"otwarte / z luką","zob. rozwiązania",18,14],["1/77",0,4,"sierpień 2024 (poprawkowa)",3,2,"otwarte / z luką","zob. rozwiązania",18,15],["1/78",0,4,"czerwiec 2024 (dodatkowa)",5,2,"otwarte / z luką","zob. rozwiązania",18,15],["1/79",0,4,"maj 2024 (główna)",3,2,"otwarte / z luką","zob. rozwiązania",18,16],["1/80",0,4,"grudzień 2023 (próbna)",5,2,"otwarte / z luką","zob. rozwiązania",18,16],["1/81",0,4,"sierpień 2023 (poprawkowa)",4,2,"otwarte / z luką","zob. rozwiązania",18,18],["1/82",0,4,"czerwiec 2023 (dodatkowa)",3,2,"otwarte / z luką","zob. rozwiązania",19,19],["1/83",0,4,"maj 2023 (główna)",3,2,"otwarte / z luką","zob. rozwiązania",19,20],["1/84",0,4,"arkusz przykładowy CKE (formuła 2023)",9,2,"otwarte / z luką","zob. rozwiązania",19,21],["1/85",0,4,"grudzień 2022 (próbna)",14,2,"otwarte / z luką","zob. rozwiązania",19,22],["1/86",0,4,"wrzesień 2022 (próbna)",26,2,"otwarte / z luką","zob. rozwiązania",19,23],["2/1",1,5,"grudzień 2026 (próbna)",5,1,"zamknięte","C",1,1],["2/2",1,5,"sierpień 2026 (poprawkowa)",4,1,"zamknięte","C",1,1],["2/3",1,5,"czerwiec 2026 (dodatkowa)",4,1,"zamknięte","A",1,1],["2/4",1,5,"maj 2026 (główna)",6,1,"zamknięte","A",2,1],["2/5",1,5,"sierpień 2025 (poprawkowa)",6,1,"zamknięte","A",2,1],["2/6",1,5,"czerwiec 2025 (dodatkowa)",4,1,"zamknięte","D",2,1],["2/7",1,5,"maj 2025 (główna)",4,1,"zamknięte","C",2,1],["2/8",1,5,"czerwiec 2024 (dodatkowa)",3,1,"zamknięte","D",2,1],["2/9",1,5,"maj 2024 (główna)",5,1,"zamknięte","B",3,1],["2/10",1,5,"sierpień 2023 (poprawkowa)",6,1,"zamknięte","B",3,1],["2/11",1,5,"czerwiec 2023 (dodatkowa)",6,1,"zamknięte","C",3,2],["2/12",1,5,"maj 2023 (główna)",5,1,"zamknięte","A",3,2],["2/13",1,5,"arkusz przykładowy CKE (formuła 2023)",4,1,"zamknięte","C",3,2],["2/14",1,5,"wrzesień 2022 (próbna)",5,2,"zamknięte","DF",4,2],["2/15",1,6,"grudzień 2026 (próbna)",6,1,"zamknięte","B",4,2],["2/16",1,6,"sierpień 2026 (poprawkowa)",8,1,"zamknięte","A",5,2],["2/17",1,6,"marzec 2026 (próbna)",6,1,"zamknięte","C",5,2],["2/18",1,6,"maj 2025 (główna)",8,1,"zamknięte","C",5,2],["2/19",1,6,"grudzień 2024 (próbna)",6,1,"zamknięte","B",6,2],["2/20",1,6,"czerwiec 2024 (dodatkowa)",8,1,"zamknięte","B",6,2],["2/21",1,6,"grudzień 2023 (próbna)",7,1,"zamknięte","C",6,3],["2/22",1,6,"sierpień 2023 (poprawkowa)",7,1,"zamknięte","C",6,3],["2/23",1,6,"czerwiec 2023 (dodatkowa)",7,1,"zamknięte","D",7,3],["2/24",1,6,"grudzień 2022 (próbna)",4,1,"zamknięte","C",7,3],["2/25",1,6,"wrzesień 2022 (próbna)",4,1,"zamknięte","B",7,3],["2/26",1,7,"czerwiec 2026 (dodatkowa)",6,1,"zamknięte","A",8,3],["2/27",1,7,"czerwiec 2024 (dodatkowa)",9,1,"otwarte / z luką","zob. rozwiązania",8,3],["2/28",1,7,"maj 2024 (główna)",8,1,"zamknięte","PF",8,3],["2/29",1,7,"grudzień 2023 (próbna)",8,1,"zamknięte","D",9,3],["2/30",1,7,"arkusz przykładowy CKE (formuła 2023)",6,1,"zamknięte","B",9,3],["2/31",1,7,"grudzień 2022 (próbna)",11,1,"zamknięte","B",9,3],["3/1",2,8,"sierpień 2026 (poprawkowa)",6,1,"zamknięte","C",1,1],["3/2",2,8,"sierpień 2025 (poprawkowa)",7,1,"zamknięte","A",1,1],["3/3",2,8,"czerwiec 2025 (dodatkowa)",6,1,"zamknięte","C",1,1],["3/4",2,8,"maj 2025 (główna)",6,1,"zamknięte","D",2,1],["3/5",2,8,"sierpień 2024 (poprawkowa)",5,1,"zamknięte","D",2,1],["3/6",2,8,"czerwiec 2024 (dodatkowa)",6,1,"zamknięte","A",2,1],["3/7",2,8,"maj 2024 (główna)",6,1,"zamknięte","D",3,1],["3/8",2,8,"maj 2023 (główna)",6,1,"zamknięte","C",3,1],["3/9",2,8,"grudzień 2022 (próbna)",13,1,"zamknięte","A",3,1],["3/10",2,9,"grudzień 2026 (próbna)",27,2,"otwarte / z luką","zob. rozwiązania",4,2],["3/11",2,9,"sierpień 2026 (poprawkowa)",9,2,"otwarte / z luką","zob. rozwiązania",4,2],["3/12",2,9,"czerwiec 2026 (dodatkowa)",7,1,"zamknięte","B",4,3],["3/13",2,9,"maj 2026 (główna)",10,2,"otwarte / z luką","zob. rozwiązania",4,3],["3/14",2,9,"marzec 2026 (próbna)",8,2,"otwarte / z luką","zob. rozwiązania",4,6],["3/15",2,9,"sierpień 2025 (poprawkowa)",9,2,"otwarte / z luką","zob. rozwiązania",5,7],["3/16",2,9,"czerwiec 2025 (dodatkowa)",9,2,"otwarte / z luką","zob. rozwiązania",5,8],["3/17",2,9,"maj 2025 (główna)",10,2,"otwarte / z luką","zob. rozwiązania",5,9],["3/18",2,9,"grudzień 2024 (próbna)",9,2,"otwarte / z luką","zob. rozwiązania",5,10],["3/19",2,9,"czerwiec 2023 (dodatkowa)",8,2,"otwarte / z luką","zob. rozwiązania",5,11],["3/20",2,9,"grudzień 2022 (próbna)",8,1,"zamknięte","B",5,12],["3/21",2,10,"grudzień 2026 (próbna)",26,2,"otwarte / z luką","zob. rozwiązania",6,12],["3/22",2,10,"sierpień 2026 (poprawkowa)",7,1,"zamknięte","B",6,12],["3/23",2,10,"maj 2026 (główna)",8,1,"zamknięte","C",6,12],["3/24",2,10,"marzec 2026 (próbna)",7,1,"zamknięte","C",6,12],["3/25",2,10,"sierpień 2025 (poprawkowa)",10,1,"zamknięte","C",7,12],["3/26",2,10,"czerwiec 2025 (dodatkowa)",7,1,"zamknięte","B",7,13],["3/27",2,10,"maj 2025 (główna)",7,1,"zamknięte","A",7,13],["3/28",2,10,"sierpień 2024 (poprawkowa)",7,3,"otwarte / z luką","zob. rozwiązania",7,13],["3/29",2,10,"czerwiec 2024 (dodatkowa)",10,3,"otwarte / z luką","zob. rozwiązania",7,15],["3/30",2,10,"maj 2024 (główna)",9,3,"otwarte / z luką","zob. rozwiązania",8,17],["3/31",2,10,"grudzień 2023 (próbna)",9,3,"otwarte / z luką","zob. rozwiązania",8,18],["3/32",2,10,"sierpień 2023 (poprawkowa)",9,3,"otwarte / z luką","zob. rozwiązania",8,21],["3/33",2,10,"czerwiec 2023 (dodatkowa)",9,3,"otwarte / z luką","zob. rozwiązania",8,23],["3/34",2,10,"maj 2023 (główna)",7,1,"zamknięte","D",8,24],["3/35",2,10,"maj 2023 (główna)",9,3,"otwarte / z luką","zob. rozwiązania",8,24],["3/36",2,10,"wrzesień 2022 (próbna)",6,3,"otwarte / z luką","zob. rozwiązania",8,26],["3/37",2,11,"czerwiec 2026 (dodatkowa)",8,3,"otwarte / z luką","zob. rozwiązania",9,26],["3/38",2,11,"maj 2026 (główna)",9,1,"zamknięte","D",9,27],["3/39",2,11,"sierpień 2025 (poprawkowa)",8,3,"otwarte / z luką","zob. rozwiązania",9,27],["3/40",2,11,"grudzień 2024 (próbna)",8,3,"otwarte / z luką","zob. rozwiązania",9,28],["3/41",2,11,"sierpień 2024 (poprawkowa)",6,1,"zamknięte","C",10,28],["3/42",2,11,"maj 2024 (główna)",7,1,"zamknięte","B",10,29],["3/43",2,11,"sierpień 2023 (poprawkowa)",8,1,"zamknięte","B",10,29],["3/44",2,11,"czerwiec 2023 (dodatkowa)",10,1,"zamknięte","B",11,29],["3/45",2,11,"maj 2023 (główna)",8,1,"zamknięte","A",11,29],["3/46",2,11,"arkusz przykładowy CKE (formuła 2023)",7,1,"zamknięte","A",11,29],["3/47",2,11,"grudzień 2022 (próbna)",12,1,"zamknięte","A",12,29],["3/48",2,11,"wrzesień 2022 (próbna)",7,1,"zamknięte","B",12,29],["4/1",3,12,"grudzień 2026 (próbna)",7,1,"zamknięte","B",1,1],["4/2",3,12,"marzec 2026 (próbna)",9,1,"zamknięte","PP",2,1],["4/3",3,12,"grudzień 2024 (próbna)",7,1,"zamknięte","A",2,1],["4/4",3,12,"sierpień 2024 (poprawkowa)",8,1,"zamknięte","B",3,1],["4/5",3,12,"czerwiec 2024 (dodatkowa)",7,1,"zamknięte","D",3,1],["4/6",3,12,"maj 2024 (główna)",11,1,"zamknięte","A",4,1],["4/7",3,12,"grudzień 2023 (próbna)",6,1,"zamknięte","C",5,1],["4/8",3,12,"sierpień 2023 (poprawkowa)",10,1,"zamknięte","D",5,1],["4/9",3,12,"maj 2023 (główna)",10,1,"zamknięte","D",6,1],["4/10",3,12,"arkusz przykładowy CKE (formuła 2023)",5,2,"zamknięte","BE",7,1],["4/11",3,12,"grudzień 2022 (próbna)",10,1,"zamknięte","A",8,1],["4/12",3,13,"sierpień 2026 (poprawkowa)",10,2,"otwarte / z luką","zob. rozwiązania",9,2],["4/13",3,13,"czerwiec 2026 (dodatkowa)",9,1,"zamknięte","D",9,2],["4/14",3,13,"maj 2026 (główna)",11,2,"otwarte / z luką","zob. rozwiązania",10,3],["4/15",3,13,"sierpień 2025 (poprawkowa)",11,2,"otwarte / z luką","zob. rozwiązania",10,4],["4/16",3,13,"czerwiec 2025 (dodatkowa)",8,2,"otwarte / z luką","zob. rozwiązania",10,4],["4/17",3,13,"maj 2025 (główna)",9,2,"otwarte / z luką","zob. rozwiązania",10,5],["4/18",3,13,"maj 2024 (główna)",10,1,"zamknięte","A",11,5],["4/19",3,13,"maj 2023 (główna)",11,2,"zamknięte","CE",11,5],["4/20",3,13,"grudzień 2022 (próbna)",3,1,"zamknięte","C",12,5],["4/21",3,13,"wrzesień 2022 (próbna)",9,1,"zamknięte","A",12,5],["5/1",4,14,"grudzień 2026 (próbna)",8,1,"zamknięte","FP",1,1],["5/2",4,14,"grudzień 2026 (próbna)",28,3,"otwarte / z luką","zob. rozwiązania",2,1],["5/3",4,14,"sierpień 2026 (poprawkowa)",11,3,"otwarte / z luką","zob. rozwiązania",3,1],["5/4",4,14,"czerwiec 2026 (dodatkowa)",12,4,"otwarte / z luką","12.1: zob. rozwiązania; 12.2: zob. rozwiązania",4,1],["5/5",4,14,"maj 2026 (główna)",12,4,"otwarte / z luką","12.1: zob. rozwiązania; 12.2: zob. rozwiązania",5,2],["5/6",4,14,"marzec 2026 (próbna)",11,5,"mieszane","11.1: FP; 11.2: zob. rozwiązania; 11.3: zob. rozwiązania",6,2],["5/7",4,14,"sierpień 2025 (poprawkowa)",12,4,"otwarte / z luką","12.1: zob. rozwiązania; 12.2: zob. rozwiązania",7,3],["5/8",4,14,"czerwiec 2025 (dodatkowa)",10,4,"otwarte / z luką","zob. rozwiązania",8,3],["5/9",4,14,"maj 2025 (główna)",11,4,"otwarte / z luką","zob. rozwiązania",9,4],["5/10",4,14,"grudzień 2024 (próbna)",10,4,"otwarte / z luką","zob. rozwiązania",10,4],["5/11",4,14,"sierpień 2024 (poprawkowa)",9,2,"zamknięte","DC",11,4],["5/12",4,14,"czerwiec 2024 (dodatkowa)",11,2,"mieszane","11.1: zob. rozwiązania; 11.2: A2",11,5],["5/13",4,14,"czerwiec 2024 (dodatkowa)",12,1,"zamknięte","FF",13,5],["5/14",4,14,"sierpień 2023 (poprawkowa)",12,1,"zamknięte","A",13,5],["5/15",4,14,"sierpień 2023 (poprawkowa)",14,3,"mieszane","14.1: B; 14.2: zob. rozwiązania; 14.3: B",13,5],["5/16",4,14,"sierpień 2023 (poprawkowa)",15,2,"zamknięte","AF",16,5],["5/17",4,14,"czerwiec 2023 (dodatkowa)",13,3,"mieszane","13.1: FA; 13.2: zob. rozwiązania",17,5],["5/18",4,14,"maj 2023 (główna)",12,3,"zamknięte","12.1: A; 12.2: C; 12.3: D",18,6],["5/19",4,14,"wrzesień 2022 (próbna)",10,3,"mieszane","10.1: zob. rozwiązania; 10.2: FP; 10.3: C",19,6],["5/20",4,15,"grudzień 2026 (próbna)",9,1,"zamknięte","C",20,6],["5/21",4,15,"sierpień 2026 (poprawkowa)",12,2,"otwarte / z luką","zob. rozwiązania",20,6],["5/22",4,15,"czerwiec 2026 (dodatkowa)",10,1,"zamknięte","PF",20,6],["5/23",4,15,"maj 2026 (główna)",13,2,"zamknięte","13.1: FF; 13.2: A",21,7],["5/24",4,15,"marzec 2026 (próbna)",10,1,"zamknięte","FP",22,7],["5/25",4,15,"sierpień 2025 (poprawkowa)",13,1,"zamknięte","A",22,7],["5/26",4,15,"czerwiec 2025 (dodatkowa)",11,1,"zamknięte","D",22,7],["5/27",4,15,"czerwiec 2025 (dodatkowa)",12,1,"zamknięte","A",23,7],["5/28",4,15,"maj 2025 (główna)",13,1,"zamknięte","C",23,7],["5/29",4,15,"grudzień 2024 (próbna)",11,1,"zamknięte","PF",24,7],["5/30",4,15,"sierpień 2024 (poprawkowa)",10,1,"otwarte / z luką","zob. rozwiązania",24,7],["5/31",4,15,"sierpień 2024 (poprawkowa)",11,3,"zamknięte","11.1: FP; 11.2: A; 11.3: D",25,7],["5/32",4,15,"czerwiec 2024 (dodatkowa)",13,1,"zamknięte","D",25,8],["5/33",4,15,"maj 2024 (główna)",12,1,"zamknięte","D",26,8],["5/34",4,15,"maj 2024 (główna)",13,1,"zamknięte","D",26,8],["5/35",4,15,"grudzień 2023 (próbna)",10,1,"zamknięte","PF",26,8],["5/36",4,15,"sierpień 2023 (poprawkowa)",11,1,"zamknięte","C",26,8],["5/37",4,15,"czerwiec 2023 (dodatkowa)",11,1,"zamknięte","A",27,8],["5/38",4,15,"czerwiec 2023 (dodatkowa)",12,1,"zamknięte","D",27,8],["5/39",4,15,"maj 2023 (główna)",13,1,"zamknięte","C",27,8],["5/40",4,15,"arkusz przykładowy CKE (formuła 2023)",11,1,"zamknięte","B",28,8],["5/41",4,15,"arkusz przykładowy CKE (formuła 2023)",12,1,"zamknięte","B",28,8],["5/42",4,15,"wrzesień 2022 (próbna)",12,3,"mieszane","12.1: B; 12.2: zob. rozwiązania",29,9],["5/43",4,16,"grudzień 2026 (próbna)",10,1,"zamknięte","A",29,9],["5/44",4,16,"grudzień 2026 (próbna)",29,2,"otwarte / z luką","zob. rozwiązania",30,10],["5/45",4,16,"sierpień 2026 (poprawkowa)",13,2,"zamknięte","13.1: FP; 13.2: D",30,10],["5/46",4,16,"czerwiec 2026 (dodatkowa)",11,1,"zamknięte","C",30,11],["5/47",4,16,"czerwiec 2026 (dodatkowa)",13,2,"zamknięte","13.1: A; 13.2: D",31,11],["5/48",4,16,"maj 2026 (główna)",14,4,"otwarte / z luką","zob. rozwiązania",31,12],["5/49",4,16,"marzec 2026 (próbna)",12,3,"otwarte / z luką","zob. rozwiązania",31,16],["5/50",4,16,"marzec 2026 (próbna)",32,2,"zamknięte","32.1: C; 32.2: A",32,16],["5/51",4,16,"sierpień 2025 (poprawkowa)",14,3,"zamknięte","14.1: C; 14.2: FF; 14.3: D",33,16],["5/52",4,16,"czerwiec 2025 (dodatkowa)",13,3,"otwarte / z luką","zob. rozwiązania",33,17],["5/53",4,16,"maj 2025 (główna)",12,4,"mieszane","12.1: zob. rozwiązania; 12.2: A; 12.3: zob. rozwiązania",34,20],["5/54",4,16,"grudzień 2024 (próbna)",12,4,"zamknięte","12.1: D; 12.2: BD; 12.3: FP",35,22],["5/55",4,16,"sierpień 2024 (poprawkowa)",12,3,"zamknięte","12.1: D; 12.2: A; 12.3: C",36,22],["5/56",4,16,"czerwiec 2024 (dodatkowa)",14,2,"otwarte / z luką","zob. rozwiązania",37,23],["5/57",4,16,"czerwiec 2024 (dodatkowa)",15,2,"zamknięte","15.1: B; 15.2: FP",37,24],["5/58",4,16,"maj 2024 (główna)",14,5,"mieszane","14.1: zob. rozwiązania; 14.2: B; 14.3: A; 14.4: A",38,24],["5/59",4,16,"grudzień 2023 (próbna)",11,5,"mieszane","11.1: C; 11.2: zob. rozwiązania; 11.3: AB; 11.4: B",41,24],["5/60",4,16,"sierpień 2023 (poprawkowa)",13,1,"zamknięte","D",42,24],["5/61",4,16,"czerwiec 2023 (dodatkowa)",14,1,"zamknięte","D",43,24],["5/62",4,16,"maj 2023 (główna)",14,1,"zamknięte","A",43,25],["5/63",4,16,"arkusz przykładowy CKE (formuła 2023)",10,5,"mieszane","10.1: D; 10.2: zob. rozwiązania; 10.3: zob. rozwiązania",44,25],["5/64",4,16,"grudzień 2022 (próbna)",7,3,"otwarte / z luką","7.1: zob. rozwiązania; 7.2: zob. rozwiązania",45,25],["5/65",4,16,"grudzień 2022 (próbna)",9,1,"zamknięte","B1",46,27],["5/66",4,16,"wrzesień 2022 (próbna)",13,2,"zamknięte","13.1: A; 13.2: A",46,27],["5/67",4,17,"grudzień 2026 (próbna)",11,1,"zamknięte","D",47,28],["5/68",4,17,"marzec 2026 (próbna)",13,1,"zamknięte","B",47,28],["5/69",4,17,"grudzień 2024 (próbna)",13,1,"zamknięte","FP",47,28],["5/70",4,17,"grudzień 2023 (próbna)",12,1,"zamknięte","D",48,28],["5/71",4,17,"czerwiec 2023 (dodatkowa)",15,2,"otwarte / z luką","15.1: zob. rozwiązania; 15.2: zob. rozwiązania",48,28],["5/72",4,17,"arkusz przykładowy CKE (formuła 2023)",13,4,"mieszane","13.1: A; 13.2: zob. rozwiązania",49,29],["6/1",5,18,"grudzień 2026 (próbna)",13,1,"zamknięte","B",1,1],["6/2",5,18,"czerwiec 2026 (dodatkowa)",14,2,"zamknięte","14.1: C; 14.2: PP",1,1],["6/3",5,18,"marzec 2026 (próbna)",14,3,"otwarte / z luką","zob. rozwiązania",2,2],["6/4",5,18,"marzec 2026 (próbna)",15,1,"zamknięte","C",2,2],["6/5",5,18,"sierpień 2025 (poprawkowa)",15,1,"zamknięte","C",2,2],["6/6",5,18,"czerwiec 2025 (dodatkowa)",14,2,"zamknięte","14.1: B; 14.2: FP",3,3],["6/7",5,18,"maj 2025 (główna)",14,2,"zamknięte","14.1: D; 14.2: FF",3,3],["6/8",5,18,"grudzień 2024 (próbna)",14,1,"zamknięte","FP",4,3],["6/9",5,18,"sierpień 2024 (poprawkowa)",13,1,"zamknięte","B",4,3],["6/10",5,18,"czerwiec 2024 (dodatkowa)",16,2,"zamknięte","16.1: C; 16.2: FF",4,3],["6/11",5,18,"maj 2024 (główna)",15,1,"zamknięte","PF",5,3],["6/12",5,18,"grudzień 2023 (próbna)",14,1,"zamknięte","PF",5,3],["6/13",5,18,"sierpień 2023 (poprawkowa)",16,1,"zamknięte","B",5,3],["6/14",5,18,"czerwiec 2023 (dodatkowa)",16,1,"zamknięte","B",5,3],["6/15",5,18,"maj 2023 (główna)",15,1,"zamknięte","D",6,4],["6/16",5,18,"arkusz przykładowy CKE (formuła 2023)",15,1,"zamknięte","PF",6,4],["6/17",5,18,"grudzień 2022 (próbna)",15,1,"zamknięte","FP",6,4],["6/18",5,18,"wrzesień 2022 (próbna)",16,3,"zamknięte","16.1: A3; 16.2: B; 16.3: A",7,4],["6/19",5,19,"grudzień 2026 (próbna)",30,2,"otwarte / z luką","zob. rozwiązania",7,5],["6/20",5,19,"sierpień 2026 (poprawkowa)",15,3,"otwarte / z luką","zob. rozwiązania",7,6],["6/21",5,19,"czerwiec 2026 (dodatkowa)",15,2,"otwarte / z luką","zob. rozwiązania",8,6],["6/22",5,19,"maj 2026 (główna)",16,1,"zamknięte","B",8,8],["6/23",5,19,"sierpień 2025 (poprawkowa)",16,1,"zamknięte","B",8,8],["6/24",5,19,"czerwiec 2025 (dodatkowa)",15,2,"zamknięte","15.1: A; 15.2: A",8,8],["6/25",5,19,"maj 2025 (główna)",15,3,"otwarte / z luką","zob. rozwiązania",9,9],["6/26",5,19,"grudzień 2024 (próbna)",15,1,"zamknięte","D",9,11],["6/27",5,19,"sierpień 2024 (poprawkowa)",15,1,"zamknięte","A2",9,11],["6/28",5,19,"czerwiec 2024 (dodatkowa)",17,1,"zamknięte","C",9,11],["6/29",5,19,"maj 2024 (główna)",17,2,"otwarte / z luką","zob. rozwiązania",10,12],["6/30",5,19,"grudzień 2023 (próbna)",13,1,"zamknięte","A",10,14],["6/31",5,19,"sierpień 2023 (poprawkowa)",18,2,"otwarte / z luką","zob. rozwiązania",10,15],["6/32",5,19,"czerwiec 2023 (dodatkowa)",17,1,"zamknięte","C",10,15],["6/33",5,19,"maj 2023 (główna)",17,2,"otwarte / z luką","zob. rozwiązania",10,15],["6/34",5,19,"grudzień 2022 (próbna)",16,1,"zamknięte","A",11,17],["6/35",5,20,"grudzień 2026 (próbna)",12,1,"zamknięte","D",11,17],["6/36",5,20,"sierpień 2026 (poprawkowa)",14,2,"zamknięte","14.1: C; 14.2: D",11,17],["6/37",5,20,"sierpień 2026 (poprawkowa)",16,1,"zamknięte","C",12,18],["6/38",5,20,"czerwiec 2026 (dodatkowa)",16,1,"zamknięte","C",12,18],["6/39",5,20,"maj 2026 (główna)",15,3,"otwarte / z luką","zob. rozwiązania",12,18],["6/40",5,20,"maj 2026 (główna)",17,1,"otwarte / z luką","zob. rozwiązania",12,18],["6/41",5,20,"marzec 2026 (próbna)",16,1,"zamknięte","A",12,18],["6/42",5,20,"sierpień 2025 (poprawkowa)",17,1,"zamknięte","B",13,19],["6/43",5,20,"sierpień 2025 (poprawkowa)",18,1,"zamknięte","B",13,19],["6/44",5,20,"czerwiec 2025 (dodatkowa)",16,1,"zamknięte","C",13,19],["6/45",5,20,"maj 2025 (główna)",16,1,"zamknięte","B",13,19],["6/46",5,20,"grudzień 2024 (próbna)",16,1,"zamknięte","C",14,19],["6/47",5,20,"sierpień 2024 (poprawkowa)",14,1,"zamknięte","A",14,19],["6/48",5,20,"czerwiec 2024 (dodatkowa)",18,1,"zamknięte","B",14,19],["6/49",5,20,"maj 2024 (główna)",16,1,"zamknięte","B2",15,19],["6/50",5,20,"grudzień 2023 (próbna)",15,1,"zamknięte","A",15,19],["6/51",5,20,"sierpień 2023 (poprawkowa)",17,1,"zamknięte","FP",15,19],["6/52",5,20,"czerwiec 2023 (dodatkowa)",18,1,"zamknięte","A",16,19],["6/53",5,20,"maj 2023 (główna)",16,1,"zamknięte","C",16,19],["6/54",5,20,"grudzień 2022 (próbna)",17,2,"zamknięte","AE",16,20],["6/55",5,20,"wrzesień 2022 (próbna)",14,2,"zamknięte","14.1: A; 14.2: PF",17,20],["7/1",6,21,"grudzień 2026 (próbna)",14,1,"zamknięte","D",1,1],["7/2",6,21,"sierpień 2026 (poprawkowa)",17,1,"zamknięte","C",1,1],["7/3",6,21,"czerwiec 2026 (dodatkowa)",17,1,"zamknięte","B",1,1],["7/4",6,21,"czerwiec 2026 (dodatkowa)",21,1,"zamknięte","A",2,1],["7/5",6,21,"maj 2026 (główna)",18,1,"zamknięte","C",2,1],["7/6",6,21,"maj 2026 (główna)",23,1,"zamknięte","D",2,1],["7/7",6,21,"marzec 2026 (próbna)",17,2,"otwarte / z luką","zob. rozwiązania",3,2],["7/8",6,21,"sierpień 2025 (poprawkowa)",19,1,"zamknięte","D",3,2],["7/9",6,21,"sierpień 2025 (poprawkowa)",20,1,"zamknięte","D",3,2],["7/10",6,21,"czerwiec 2025 (dodatkowa)",17,1,"zamknięte","C",3,2],["7/11",6,21,"czerwiec 2025 (dodatkowa)",18,1,"zamknięte","FP",4,2],["7/12",6,21,"maj 2025 (główna)",17,1,"zamknięte","C",4,2],["7/13",6,21,"maj 2025 (główna)",18,2,"zamknięte","18.1: D; 18.2: A",5,2],["7/14",6,21,"grudzień 2024 (próbna)",17,2,"zamknięte","17.1: D; 17.2: A",6,3],["7/15",6,21,"grudzień 2024 (próbna)",18,1,"zamknięte","A",6,3],["7/16",6,21,"sierpień 2024 (poprawkowa)",16,1,"zamknięte","B",7,3],["7/17",6,21,"czerwiec 2024 (dodatkowa)",19,1,"zamknięte","A",7,3],["7/18",6,21,"maj 2024 (główna)",18,2,"zamknięte","BF",7,3],["7/19",6,21,"maj 2024 (główna)",19,1,"zamknięte","B",8,3],["7/20",6,21,"grudzień 2023 (próbna)",16,2,"otwarte / z luką","zob. rozwiązania",9,3],["7/21",6,21,"grudzień 2023 (próbna)",17,1,"zamknięte","A",10,3],["7/22",6,21,"sierpień 2023 (poprawkowa)",19,1,"zamknięte","B",10,3],["7/23",6,21,"czerwiec 2023 (dodatkowa)",19,1,"zamknięte","A",10,3],["7/24",6,21,"maj 2023 (główna)",18,1,"zamknięte","D",11,4],["7/25",6,21,"maj 2023 (główna)",19,1,"zamknięte","A",11,4],["7/26",6,21,"arkusz przykładowy CKE (formuła 2023)",22,1,"zamknięte","A",11,4],["7/27",6,21,"grudzień 2022 (próbna)",18,1,"zamknięte","B",12,4],["7/28",6,21,"wrzesień 2022 (próbna)",18,1,"zamknięte","B",12,4],["7/29",6,22,"grudzień 2026 (próbna)",16,1,"zamknięte","C",12,4],["7/30",6,22,"sierpień 2026 (poprawkowa)",20,1,"zamknięte","C",12,4],["7/31",6,22,"marzec 2026 (próbna)",18,1,"zamknięte","C",13,4],["7/32",6,22,"sierpień 2025 (poprawkowa)",22,2,"zamknięte","22.1: B; 22.2: A",13,4],["7/33",6,22,"maj 2025 (główna)",21,1,"zamknięte","FP",14,5],["7/34",6,22,"sierpień 2024 (poprawkowa)",17,1,"zamknięte","B",14,5],["7/35",6,22,"sierpień 2024 (poprawkowa)",18,1,"zamknięte","A",14,5],["7/36",6,22,"czerwiec 2024 (dodatkowa)",20,1,"zamknięte","B",15,5],["7/37",6,22,"czerwiec 2023 (dodatkowa)",20,2,"zamknięte","CF",16,5],["7/38",6,22,"arkusz przykładowy CKE (formuła 2023)",16,1,"zamknięte","PP",16,5],["7/39",6,22,"arkusz przykładowy CKE (formuła 2023)",21,1,"zamknięte","A",17,5],["7/40",6,22,"grudzień 2022 (próbna)",24,2,"otwarte / z luką","zob. rozwiązania",17,6],["7/41",6,22,"wrzesień 2022 (próbna)",21,2,"otwarte / z luką","zob. rozwiązania",17,8],["8/1",7,23,"grudzień 2026 (próbna)",15,1,"zamknięte","PP",1,1],["8/2",7,23,"sierpień 2026 (poprawkowa)",18,1,"zamknięte","B",1,1],["8/3",7,23,"czerwiec 2026 (dodatkowa)",18,1,"zamknięte","C",2,1],["8/4",7,23,"maj 2026 (główna)",19,1,"zamknięte","C",3,1],["8/5",7,23,"marzec 2026 (próbna)",20,1,"zamknięte","C",4,1],["8/6",7,23,"sierpień 2025 (poprawkowa)",21,2,"zamknięte","21.1: D; 21.2: B",5,1],["8/7",7,23,"czerwiec 2025 (dodatkowa)",20,1,"zamknięte","C",6,1],["8/8",7,23,"maj 2025 (główna)",19,1,"zamknięte","C",7,1],["8/9",7,23,"grudzień 2024 (próbna)",20,1,"zamknięte","B",8,1],["8/10",7,23,"sierpień 2024 (poprawkowa)",19,1,"zamknięte","C",8,1],["8/11",7,23,"czerwiec 2024 (dodatkowa)",21,1,"zamknięte","C",9,2],["8/12",7,23,"maj 2024 (główna)",22,1,"zamknięte","C",9,2],["8/13",7,23,"grudzień 2023 (próbna)",22,1,"zamknięte","B",10,2],["8/14",7,23,"sierpień 2023 (poprawkowa)",21,1,"zamknięte","D",10,2],["8/15",7,23,"sierpień 2023 (poprawkowa)",22,1,"zamknięte","B",10,2],["8/16",7,23,"czerwiec 2023 (dodatkowa)",21,1,"zamknięte","C",11,2],["8/17",7,23,"czerwiec 2023 (dodatkowa)",23,1,"zamknięte","B",12,2],["8/18",7,23,"maj 2023 (główna)",21,1,"zamknięte","B",12,2],["8/19",7,23,"arkusz przykładowy CKE (formuła 2023)",24,1,"zamknięte","D",13,2],["8/20",7,23,"grudzień 2022 (próbna)",19,1,"zamknięte","A",13,2],["8/21",7,23,"grudzień 2022 (próbna)",21,1,"zamknięte","A",14,2],["8/22",7,23,"wrzesień 2022 (próbna)",20,1,"zamknięte","B",14,3],["8/23",7,24,"grudzień 2026 (próbna)",17,1,"zamknięte","A",15,3],["8/24",7,24,"sierpień 2026 (poprawkowa)",21,1,"zamknięte","C",15,3],["8/25",7,24,"czerwiec 2026 (dodatkowa)",19,1,"zamknięte","B",16,3],["8/26",7,24,"sierpień 2025 (poprawkowa)",23,1,"zamknięte","PF",17,3],["8/27",7,24,"czerwiec 2025 (dodatkowa)",21,1,"zamknięte","A",17,3],["8/28",7,24,"maj 2025 (główna)",20,1,"zamknięte","B",18,3],["8/29",7,24,"grudzień 2024 (próbna)",19,4,"otwarte / z luką","zob. rozwiązania",18,4],["8/30",7,24,"sierpień 2024 (poprawkowa)",20,2,"otwarte / z luką","zob. rozwiązania",19,7],["8/31",7,24,"czerwiec 2024 (dodatkowa)",22,2,"otwarte / z luką","zob. rozwiązania",19,8],["8/32",7,24,"grudzień 2023 (próbna)",24,2,"otwarte / z luką","zob. rozwiązania",20,15],["8/33",7,24,"sierpień 2023 (poprawkowa)",20,1,"zamknięte","A",20,16],["8/34",7,24,"czerwiec 2023 (dodatkowa)",22,1,"zamknięte","PP",21,16],["8/35",7,24,"czerwiec 2023 (dodatkowa)",24,1,"zamknięte","A2",21,16],["8/36",7,24,"maj 2023 (główna)",22,2,"otwarte / z luką","zob. rozwiązania",22,16],["8/37",7,24,"arkusz przykładowy CKE (formuła 2023)",18,1,"otwarte / z luką","zob. rozwiązania",22,18],["8/38",7,24,"arkusz przykładowy CKE (formuła 2023)",23,1,"zamknięte","A2",22,18],["8/39",7,24,"grudzień 2022 (próbna)",22,1,"zamknięte","A",23,19],["8/40",7,24,"grudzień 2022 (próbna)",23,2,"otwarte / z luką","zob. rozwiązania",23,19],["8/41",7,24,"grudzień 2022 (próbna)",26,1,"zamknięte","C",24,20],["8/42",7,25,"sierpień 2026 (poprawkowa)",19,4,"otwarte / z luką","zob. rozwiązania",24,21],["8/43",7,25,"czerwiec 2026 (dodatkowa)",20,2,"otwarte / z luką","zob. rozwiązania",24,25],["8/44",7,25,"maj 2026 (główna)",20,1,"zamknięte","B",25,25],["8/45",7,25,"maj 2026 (główna)",21,2,"otwarte / z luką","zob. rozwiązania",25,26],["8/46",7,25,"maj 2026 (główna)",22,1,"otwarte / z luką","zob. rozwiązania",26,27],["8/47",7,25,"marzec 2026 (próbna)",19,1,"zamknięte","A",26,27],["8/48",7,25,"marzec 2026 (próbna)",21,3,"otwarte / z luką","zob. rozwiązania",26,28],["8/49",7,25,"marzec 2026 (próbna)",22,1,"zamknięte","B",27,31],["8/50",7,25,"czerwiec 2025 (dodatkowa)",19,2,"zamknięte","19.1: B; 19.2: D",28,31],["8/51",7,25,"maj 2024 (główna)",20,1,"zamknięte","B",28,31],["8/52",7,25,"maj 2024 (główna)",21,1,"zamknięte","D",29,31],["8/53",7,25,"grudzień 2023 (próbna)",23,1,"zamknięte","C",29,31],["8/54",7,25,"sierpień 2023 (poprawkowa)",23,1,"zamknięte","C",29,31],["8/55",7,25,"sierpień 2023 (poprawkowa)",24,2,"otwarte / z luką","zob. rozwiązania",30,32],["8/56",7,25,"czerwiec 2023 (dodatkowa)",25,1,"zamknięte","A",30,32],["8/57",7,25,"maj 2023 (główna)",20,1,"zamknięte","B",30,33],["8/58",7,25,"grudzień 2022 (próbna)",25,2,"zamknięte","25.1: C; 25.2: B",31,33],["8/59",7,25,"wrzesień 2022 (próbna)",22,1,"zamknięte","D",32,33],["9/1",8,26,"grudzień 2026 (próbna)",19,1,"zamknięte","D",1,1],["9/2",8,26,"grudzień 2026 (próbna)",31,4,"otwarte / z luką","zob. rozwiązania",1,1],["9/3",8,26,"sierpień 2026 (poprawkowa)",22,2,"zamknięte","22.1: D; 22.2: A",2,6],["9/4",8,26,"sierpień 2026 (poprawkowa)",24,1,"zamknięte","C",2,6],["9/5",8,26,"czerwiec 2026 (dodatkowa)",22,3,"otwarte / z luką","zob. rozwiązania",2,6],["9/6",8,26,"maj 2026 (główna)",26,1,"zamknięte","D",3,10],["9/7",8,26,"marzec 2026 (próbna)",23,1,"zamknięte","D",3,10],["9/8",8,26,"sierpień 2025 (poprawkowa)",24,1,"otwarte / z luką","zob. rozwiązania",3,10],["9/9",8,26,"czerwiec 2025 (dodatkowa)",22,2,"otwarte / z luką","zob. rozwiązania",3,11],["9/10",8,26,"maj 2025 (główna)",23,1,"zamknięte","B",4,11],["9/11",8,26,"grudzień 2024 (próbna)",22,1,"zamknięte","B",4,11],["9/12",8,26,"sierpień 2024 (poprawkowa)",21,4,"otwarte / z luką","zob. rozwiązania",4,12],["9/13",8,26,"sierpień 2024 (poprawkowa)",22,1,"zamknięte","D",4,14],["9/14",8,26,"czerwiec 2024 (dodatkowa)",24,4,"otwarte / z luką","zob. rozwiązania",5,15],["9/15",8,26,"maj 2024 (główna)",23,1,"zamknięte","A",5,17],["9/16",8,26,"grudzień 2023 (próbna)",18,1,"zamknięte","D",5,17],["9/17",8,26,"grudzień 2023 (próbna)",19,1,"zamknięte","B",5,17],["9/18",8,26,"sierpień 2023 (poprawkowa)",25,1,"zamknięte","B",6,17],["9/19",8,26,"sierpień 2023 (poprawkowa)",27,1,"zamknięte","B2",6,17],["9/20",8,26,"czerwiec 2023 (dodatkowa)",26,1,"zamknięte","D",7,17],["9/21",8,26,"maj 2023 (główna)",23,1,"zamknięte","A2",7,17],["9/22",8,26,"maj 2023 (główna)",24,1,"zamknięte","D",8,17],["9/23",8,26,"arkusz przykładowy CKE (formuła 2023)",19,2,"otwarte / z luką","zob. rozwiązania",8,17],["9/24",8,26,"grudzień 2022 (próbna)",28,1,"zamknięte","B",8,17],["9/25",8,26,"grudzień 2022 (próbna)",29,1,"zamknięte","B",9,17],["9/26",8,26,"wrzesień 2022 (próbna)",15,1,"zamknięte","B",9,18],["9/27",8,26,"wrzesień 2022 (próbna)",17,1,"zamknięte","C",9,18],["9/28",8,27,"czerwiec 2026 (dodatkowa)",23,1,"zamknięte","B",10,18],["9/29",8,27,"maj 2026 (główna)",24,2,"zamknięte","24.1: B; 24.2: D",10,18],["9/30",8,27,"marzec 2026 (próbna)",24,4,"otwarte / z luką","zob. rozwiązania",10,19],["9/31",8,27,"maj 2025 (główna)",22,1,"zamknięte","C",11,19],["9/32",8,27,"grudzień 2024 (próbna)",21,1,"zamknięte","A",11,20],["9/33",8,27,"maj 2024 (główna)",24,2,"otwarte / z luką","zob. rozwiązania",11,20],["9/34",8,27,"grudzień 2023 (próbna)",21,1,"zamknięte","D",11,20],["9/35",8,27,"sierpień 2023 (poprawkowa)",28,1,"zamknięte","D",12,20],["9/36",8,27,"czerwiec 2023 (dodatkowa)",27,1,"zamknięte","C",12,21],["9/37",8,27,"czerwiec 2023 (dodatkowa)",28,1,"zamknięte","B",12,21],["9/38",8,27,"arkusz przykładowy CKE (formuła 2023)",20,1,"zamknięte","B",12,21],["9/39",8,28,"grudzień 2026 (próbna)",18,2,"zamknięte","18.1: A; 18.2: B",13,21],["9/40",8,28,"sierpień 2026 (poprawkowa)",23,2,"zamknięte","23.1: A; 23.2: A",14,21],["9/41",8,28,"czerwiec 2026 (dodatkowa)",24,1,"zamknięte","C",14,21],["9/42",8,28,"maj 2026 (główna)",25,1,"zamknięte","PF",15,21],["9/43",8,28,"sierpień 2025 (poprawkowa)",25,1,"zamknięte","PP",15,21],["9/44",8,28,"czerwiec 2025 (dodatkowa)",23,1,"zamknięte","D",15,21],["9/45",8,28,"maj 2025 (główna)",24,1,"zamknięte","B",16,21],["9/46",8,28,"grudzień 2024 (próbna)",23,1,"zamknięte","C",16,22],["9/47",8,28,"sierpień 2024 (poprawkowa)",23,1,"zamknięte","A",16,22],["9/48",8,28,"czerwiec 2024 (dodatkowa)",23,2,"zamknięte","23.1: PF; 23.2: D",17,22],["9/49",8,28,"grudzień 2023 (próbna)",20,1,"zamknięte","A",17,22],["9/50",8,28,"sierpień 2023 (poprawkowa)",26,1,"zamknięte","C",18,22],["9/51",8,28,"arkusz przykładowy CKE (formuła 2023)",17,1,"zamknięte","A",18,22],["9/52",8,28,"grudzień 2022 (próbna)",27,1,"zamknięte","A",18,22],["9/53",8,28,"wrzesień 2022 (próbna)",11,1,"zamknięte","B",19,22],["10/1",9,29,"sierpień 2026 (poprawkowa)",25,1,"zamknięte","D",1,1],["10/2",9,29,"marzec 2026 (próbna)",25,1,"zamknięte","B",1,1],["10/3",9,29,"sierpień 2025 (poprawkowa)",26,4,"otwarte / z luką","zob. rozwiązania",2,2],["10/4",9,29,"czerwiec 2025 (dodatkowa)",24,4,"otwarte / z luką","zob. rozwiązania",2,3],["10/5",9,29,"maj 2025 (główna)",26,1,"zamknięte","A",2,3],["10/6",9,29,"grudzień 2024 (próbna)",25,1,"zamknięte","D",3,3],["10/7",9,29,"sierpień 2024 (poprawkowa)",25,1,"zamknięte","A",3,4],["10/8",9,29,"sierpień 2024 (poprawkowa)",26,1,"zamknięte","C",4,4],["10/9",9,29,"czerwiec 2024 (dodatkowa)",26,1,"zamknięte","A",4,4],["10/10",9,29,"czerwiec 2024 (dodatkowa)",27,1,"zamknięte","C",5,4],["10/11",9,29,"maj 2024 (główna)",25,2,"zamknięte","25.1: C; 25.2: D",5,4],["10/12",9,29,"grudzień 2023 (próbna)",25,1,"zamknięte","A",7,4],["10/13",9,29,"sierpień 2023 (poprawkowa)",29,2,"mieszane","29.1: D; 29.2: zob. rozwiązania",7,4],["10/14",9,29,"czerwiec 2023 (dodatkowa)",30,1,"zamknięte","C",8,4],["10/15",9,29,"maj 2023 (główna)",25,1,"zamknięte","B",8,4],["10/16",9,29,"arkusz przykładowy CKE (formuła 2023)",25,1,"zamknięte","D",9,4],["10/17",9,29,"arkusz przykładowy CKE (formuła 2023)",27,1,"zamknięte","A",10,5],["10/18",9,29,"grudzień 2022 (próbna)",31,1,"zamknięte","D",11,5],["10/19",9,30,"grudzień 2026 (próbna)",32,3,"otwarte / z luką","zob. rozwiązania",11,5],["10/20",9,30,"sierpień 2026 (poprawkowa)",26,1,"zamknięte","D",11,8],["10/21",9,30,"sierpień 2026 (poprawkowa)",27,1,"zamknięte","D",11,8],["10/22",9,30,"czerwiec 2026 (dodatkowa)",25,1,"zamknięte","D",12,8],["10/23",9,30,"maj 2026 (główna)",27,2,"otwarte / z luką","zob. rozwiązania",12,9],["10/24",9,30,"marzec 2026 (próbna)",26,2,"otwarte / z luką","zob. rozwiązania",12,9],["10/25",9,30,"czerwiec 2025 (dodatkowa)",25,1,"zamknięte","A",12,10],["10/26",9,30,"grudzień 2024 (próbna)",24,1,"zamknięte","B",12,10],["10/27",9,30,"sierpień 2024 (poprawkowa)",24,1,"zamknięte","C",13,10],["10/28",9,30,"czerwiec 2024 (dodatkowa)",25,1,"zamknięte","C",13,10],["10/29",9,30,"maj 2024 (główna)",26,1,"otwarte / z luką","zob. rozwiązania",13,10],["10/30",9,30,"grudzień 2023 (próbna)",26,3,"otwarte / z luką","zob. rozwiązania",14,10],["10/31",9,30,"czerwiec 2023 (dodatkowa)",29,2,"mieszane","29.1: zob. rozwiązania; 29.2: A",14,15],["10/32",9,30,"maj 2023 (główna)",26,4,"otwarte / z luką","zob. rozwiązania",15,16],["10/33",9,30,"maj 2023 (główna)",27,1,"zamknięte","B",15,16],["10/34",9,30,"arkusz przykładowy CKE (formuła 2023)",26,1,"zamknięte","C",16,16],["10/35",9,30,"grudzień 2022 (próbna)",30,3,"mieszane","30.1: A; 30.2: zob. rozwiązania",17,16],["10/36",9,30,"wrzesień 2022 (próbna)",25,3,"otwarte / z luką","zob. rozwiązania",17,19],["10/37",9,31,"grudzień 2026 (próbna)",20,1,"zamknięte","D",18,19],["10/38",9,31,"grudzień 2026 (próbna)",21,1,"zamknięte","A",18,19],["10/39",9,31,"czerwiec 2026 (dodatkowa)",26,1,"zamknięte","PP",18,19],["10/40",9,31,"czerwiec 2026 (dodatkowa)",27,4,"otwarte / z luką","zob. rozwiązania",19,20],["10/41",9,31,"maj 2026 (główna)",28,1,"zamknięte","D",19,20],["10/42",9,31,"marzec 2026 (próbna)",27,1,"zamknięte","PP",19,20],["10/43",9,31,"sierpień 2025 (poprawkowa)",27,1,"zamknięte","D",20,20],["10/44",9,31,"czerwiec 2025 (dodatkowa)",26,1,"zamknięte","C",20,20],["10/45",9,31,"maj 2025 (główna)",25,3,"otwarte / z luką","zob. rozwiązania",20,21],["10/46",9,31,"grudzień 2024 (próbna)",26,2,"otwarte / z luką","zob. rozwiązania",20,24],["11/1",10,32,"grudzień 2026 (próbna)",22,1,"zamknięte","A",1,1],["11/2",10,32,"czerwiec 2026 (dodatkowa)",28,1,"zamknięte","A",1,1],["11/3",10,32,"maj 2026 (główna)",29,1,"zamknięte","A",1,1],["11/4",10,32,"marzec 2026 (próbna)",28,1,"zamknięte","A",2,1],["11/5",10,32,"sierpień 2025 (poprawkowa)",28,1,"zamknięte","C",2,1],["11/6",10,32,"czerwiec 2025 (dodatkowa)",28,1,"zamknięte","B",3,1],["11/7",10,32,"maj 2025 (główna)",27,1,"zamknięte","A",3,1],["11/8",10,32,"grudzień 2024 (próbna)",27,1,"zamknięte","B",3,1],["11/9",10,32,"sierpień 2024 (poprawkowa)",27,1,"zamknięte","C",3,1],["11/10",10,32,"czerwiec 2024 (dodatkowa)",29,1,"zamknięte","C",3,1],["11/11",10,32,"maj 2024 (główna)",27,1,"zamknięte","C",4,2],["11/12",10,32,"grudzień 2023 (próbna)",27,2,"otwarte / z luką","zob. rozwiązania",4,2],["11/13",10,32,"sierpień 2023 (poprawkowa)",30,1,"zamknięte","D",4,2],["11/14",10,32,"czerwiec 2023 (dodatkowa)",31,1,"zamknięte","D",4,2],["11/15",10,32,"maj 2023 (główna)",28,1,"zamknięte","C",4,2],["11/16",10,32,"arkusz przykładowy CKE (formuła 2023)",3,1,"zamknięte","C",5,2],["11/17",10,32,"grudzień 2022 (próbna)",5,1,"zamknięte","B",5,2],["11/18",10,32,"wrzesień 2022 (próbna)",3,1,"zamknięte","B",5,2],["12/1",11,33,"grudzień 2026 (próbna)",23,1,"zamknięte","A",1,1],["12/2",11,33,"sierpień 2026 (poprawkowa)",28,1,"zamknięte","C",1,1],["12/3",11,33,"czerwiec 2026 (dodatkowa)",31,2,"otwarte / z luką","zob. rozwiązania",1,2],["12/4",11,33,"maj 2026 (główna)",30,2,"otwarte / z luką","zob. rozwiązania",2,3],["12/5",11,33,"marzec 2026 (próbna)",29,1,"zamknięte","D",2,3],["12/6",11,33,"sierpień 2025 (poprawkowa)",29,2,"otwarte / z luką","zob. rozwiązania",2,4],["12/7",11,33,"czerwiec 2025 (dodatkowa)",27,2,"otwarte / z luką","zob. rozwiązania",2,5],["12/8",11,33,"maj 2025 (główna)",28,1,"zamknięte","D",3,6],["12/9",11,33,"grudzień 2024 (próbna)",28,2,"otwarte / z luką","zob. rozwiązania",3,7],["12/10",11,33,"sierpień 2024 (poprawkowa)",29,2,"otwarte / z luką","zob. rozwiązania",3,9],["12/11",11,33,"czerwiec 2024 (dodatkowa)",30,1,"zamknięte","B",3,10],["12/12",11,33,"czerwiec 2024 (dodatkowa)",31,2,"otwarte / z luką","zob. rozwiązania",4,11],["12/13",11,33,"maj 2024 (główna)",30,2,"otwarte / z luką","zob. rozwiązania",4,12],["12/14",11,33,"grudzień 2023 (próbna)",28,1,"zamknięte","C",4,13],["12/15",11,33,"sierpień 2023 (poprawkowa)",31,2,"otwarte / z luką","zob. rozwiązania",4,14],["12/16",11,33,"czerwiec 2023 (dodatkowa)",32,2,"otwarte / z luką","zob. rozwiązania",4,16],["12/17",11,33,"maj 2023 (główna)",30,2,"otwarte / z luką","zob. rozwiązania",5,16],["12/18",11,33,"arkusz przykładowy CKE (formuła 2023)",28,3,"otwarte / z luką","zob. rozwiązania",5,18],["12/19",11,33,"grudzień 2022 (próbna)",32,1,"zamknięte","C",5,18],["12/20",11,33,"wrzesień 2022 (próbna)",19,1,"zamknięte","A",5,18],["12/21",11,34,"grudzień 2026 (próbna)",24,1,"zamknięte","FP",6,18],["12/22",11,34,"grudzień 2026 (próbna)",33,2,"otwarte / z luką","zob. rozwiązania",6,19],["12/23",11,34,"sierpień 2026 (poprawkowa)",29,3,"otwarte / z luką","zob. rozwiązania",7,19],["12/24",11,34,"czerwiec 2026 (dodatkowa)",29,1,"zamknięte","A",7,19],["12/25",11,34,"czerwiec 2026 (dodatkowa)",30,1,"zamknięte","C",8,19],["12/26",11,34,"maj 2026 (główna)",31,1,"zamknięte","PP",9,19],["12/27",11,34,"maj 2026 (główna)",32,1,"zamknięte","C",9,19],["12/28",11,34,"marzec 2026 (próbna)",30,1,"zamknięte","C",10,20],["12/29",11,34,"marzec 2026 (próbna)",31,1,"zamknięte","B",10,20],["12/30",11,34,"sierpień 2025 (poprawkowa)",30,3,"otwarte / z luką","zob. rozwiązania",11,20],["12/31",11,34,"czerwiec 2025 (dodatkowa)",29,1,"zamknięte","C",11,20],["12/32",11,34,"czerwiec 2025 (dodatkowa)",30,3,"otwarte / z luką","zob. rozwiązania",12,20],["12/33",11,34,"maj 2025 (główna)",29,1,"zamknięte","C",12,20],["12/34",11,34,"maj 2025 (główna)",30,2,"otwarte / z luką","zob. rozwiązania",13,20],["12/35",11,34,"grudzień 2024 (próbna)",29,2,"otwarte / z luką","zob. rozwiązania",14,21],["12/36",11,34,"sierpień 2024 (poprawkowa)",28,1,"zamknięte","B",14,21],["12/37",11,34,"czerwiec 2024 (dodatkowa)",28,1,"zamknięte","B",15,21],["12/38",11,34,"maj 2024 (główna)",28,1,"zamknięte","A",15,21],["12/39",11,34,"maj 2024 (główna)",29,1,"zamknięte","C",16,21],["12/40",11,34,"grudzień 2023 (próbna)",29,2,"zamknięte","29.1: C; 29.2: A3",16,21],["12/41",11,34,"sierpień 2023 (poprawkowa)",32,1,"zamknięte","A",18,21],["12/42",11,34,"maj 2023 (główna)",29,2,"otwarte / z luką","zob. rozwiązania",19,21],["12/43",11,34,"arkusz przykładowy CKE (formuła 2023)",30,2,"zamknięte","30.1: PP; 30.2: B",20,21],["12/44",11,34,"grudzień 2022 (próbna)",33,2,"otwarte / z luką","zob. rozwiązania",21,22],["12/45",11,34,"wrzesień 2022 (próbna)",24,3,"zamknięte","24.1: A; 24.2: B; 24.3: A",22,22],["13/1",12,35,"grudzień 2026 (próbna)",34,3,"otwarte / z luką","zob. rozwiązania",1,1],["13/2",12,35,"sierpień 2026 (poprawkowa)",30,4,"otwarte / z luką","zob. rozwiązania",1,4],["13/3",12,35,"czerwiec 2026 (dodatkowa)",32,3,"otwarte / z luką","zob. rozwiązania",2,5],["13/4",12,35,"maj 2026 (główna)",33,2,"zamknięte","33.1: D; 33.2: A",3,5],["13/5",12,35,"sierpień 2025 (poprawkowa)",31,2,"otwarte / z luką","zob. rozwiązania",3,6],["13/6",12,35,"czerwiec 2025 (dodatkowa)",31,1,"zamknięte","A",4,6],["13/7",12,35,"maj 2025 (główna)",31,4,"otwarte / z luką","zob. rozwiązania",4,7],["13/8",12,35,"grudzień 2024 (próbna)",30,4,"otwarte / z luką","zob. rozwiązania",5,9],["13/9",12,35,"sierpień 2024 (poprawkowa)",30,3,"otwarte / z luką","zob. rozwiązania",5,10],["13/10",12,35,"czerwiec 2024 (dodatkowa)",32,2,"otwarte / z luką","zob. rozwiązania",6,11],["13/11",12,35,"maj 2024 (główna)",31,4,"otwarte / z luką","zob. rozwiązania",6,12],["13/12",12,35,"grudzień 2023 (próbna)",30,4,"otwarte / z luką","zob. rozwiązania",7,18],["13/13",12,35,"sierpień 2023 (poprawkowa)",33,4,"otwarte / z luką","zob. rozwiązania",7,21],["13/14",12,35,"czerwiec 2023 (dodatkowa)",33,4,"otwarte / z luką","zob. rozwiązania",8,22],["13/15",12,35,"maj 2023 (główna)",31,3,"mieszane","31.1: FP; 31.2: zob. rozwiązania",8,24],["13/16",12,35,"arkusz przykładowy CKE (formuła 2023)",29,4,"otwarte / z luką","zob. rozwiązania",9,26],["13/17",12,35,"grudzień 2022 (próbna)",20,4,"otwarte / z luką","zob. rozwiązania",9,27],["13/18",12,35,"wrzesień 2022 (próbna)",23,4,"otwarte / z luką","zob. rozwiązania",10,29]]};
+  var M = D.meta, Z = D.z;
+  // wiersz: [nr, dzial, temat, arkusz, zadanie w arkuszu, pkt, typ, odpowiedź, strona zadania, strona rozwiązania]
+  var $ = function (id) { return document.getElementById(id); };
+  var fD = $('f-dzial'), fT = $('f-temat'), fA = $('f-ark'), fY = $('f-typ'), tb = $('wyniki');
+
+  function opt(sel, value, text) { var o = document.createElement('option'); o.value = value; o.textContent = text; sel.appendChild(o); }
+  M.dzialy.forEach(function (d, i) { opt(fD, i, (i + 1) + '. ' + d); });
+  M.arkusze.forEach(function (a) { opt(fA, a, a); });
+  ['zamknięte', 'otwarte / z luką', 'mieszane'].forEach(function (t) { opt(fY, t, t); });
+
+  function tematy() {
+    var d = fD.value, seen = {};
+    fT.length = 1;
+    Z.forEach(function (z) {
+      if ((d === '' || z[1] == d) && !seen[z[2]]) { seen[z[2]] = 1; opt(fT, z[2], M.tematy[z[2]]); }
+    });
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function odpowiedz(z) {
+    var o = z[7], fr = M.pliki[z[1]][1] + '#page=' + z[9];
+    if (o === 'zob. rozwiązania') return '<a href="' + fr + '">w rozwiązaniach</a>';
+    o = esc(o).replace(/zob\. rozwiązania/g, 'w rozwiązaniach');
+    return '<button type="button" data-o="' + o + '" aria-label="Pokaż odpowiedź do zadania ' + z[0] + '">Pokaż</button>';
+  }
+
+  var widoczne = [];
+  function pokaz() {
+    var d = fD.value, t = fT.value, a = fA.value, y = fY.value;
+    widoczne = Z.filter(function (z) {
+      return (d === '' || z[1] == d) && (t === '' || z[2] == t) && (a === '' || z[3] === a) && (y === '' || z[6] === y);
+    });
+    tb.innerHTML = widoczne.map(function (z, i) {
+      var p = M.pliki[z[1]];
+      return '<tr id="z-' + z[0].replace('/', '-') + '"><td class="nr">' + z[0] + '</td>' +
+        '<td class="tem">' + esc(M.tematy[z[2]]) + '<small>' + esc(M.dzialy[z[1]]) + ' · ' + z[6] + '</small></td>' +
+        '<td class="ark">' + esc(z[3]) + ', zad. ' + z[4] + '</td>' +
+        '<td class="pk">' + z[5] + '</td>' +
+        '<td class="odp">' + odpowiedz(z) + '</td>' +
+        '<td class="gdzie"><a href="' + p[0] + '#page=' + z[8] + '">zadanie</a><a href="' + p[1] + '#page=' + z[9] + '">rozwiązanie</a></td></tr>';
+    }).join('');
+    var n = widoczne.length;
+    $('ile').textContent = 'Pokazuję ' + n + ' z ' + Z.length + ' zadań.';
+  }
+
+  tb.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-o]');
+    if (!b) return;
+    var s = document.createElement('span'); s.className = 'wynik'; s.textContent = b.getAttribute('data-o').replace(/&amp;/g, '&');
+    b.replaceWith(s);
+  });
+  fD.addEventListener('change', function () { tematy(); pokaz(); });
+  [fT, fA, fY].forEach(function (s) { s.addEventListener('change', pokaz); });
+  $('wyczysc').addEventListener('click', function () { fD.value = fA.value = fY.value = ''; tematy(); pokaz(); });
+  $('losuj').addEventListener('click', function () {
+    if (!widoczne.length) return;
+    var z = widoczne[Math.floor(Math.random() * widoczne.length)];
+    var tr = $('z-' + z[0].replace('/', '-'));
+    document.querySelectorAll('tr.los').forEach(function (r) { r.classList.remove('los'); });
+    tr.classList.add('los');
+    tr.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    var a = tr.querySelector('.gdzie a'); if (a) a.focus({ preventScroll: true });
+  });
+  tematy(); pokaz();
+})();
+</script>
+</body>
+</html>
